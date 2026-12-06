@@ -15,12 +15,30 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css" />
 
-  <!-- Google Tag Manager & gtag -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <!-- Deferred GTM / gtag Loader to reduce initial main-thread contention -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    (function () {
+      var loaded = false;
+      function loadGtm() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+        document.head.appendChild(s);
+      }
+      if (document.readyState === 'complete') {
+        setTimeout(loadGtm, 1200);
+      } else {
+        window.addEventListener('load', function () {
+          setTimeout(loadGtm, 1200);
+        }, { once: true });
+      }
+      setTimeout(loadGtm, 3500);
+    })();
   </script>
 
   <!-- Google AdSense Script (Enable after approval; replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
@@ -101,12 +119,12 @@
     </section>
     -->
 
-    <!-- Dynamic Tools Grid -->
+    <!-- Dynamic Tools Grid (Reserved min-height prevents CLS shift) -->
     <section class="tools-section" id="tools-section">
       <div class="container">
         <div class="section-header">
           <h2 id="toolsHeading">All Tools</h2>
-          <p id="toolsCount" class="tools-count" aria-live="polite"></p>
+          <p id="toolsCount" class="tools-count" aria-live="polite">Loading tools...</p>
         </div>
 
         <div id="toolsGrid" class="tools-grid" aria-live="polite">

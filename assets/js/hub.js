@@ -40,7 +40,7 @@
     if (!elements.categoryBar) return;
 
     const categories = getCategories(state.tools);
-    elements.categoryBar.innerHTML = "";
+    const fragment = document.createDocumentFragment();
 
     categories.forEach((category) => {
       const btn = document.createElement("button");
@@ -50,13 +50,16 @@
       btn.setAttribute("aria-pressed", String(state.activeCategory === category));
 
       btn.addEventListener("click", () => {
+        if (state.activeCategory === category) return;
         state.activeCategory = category;
         renderCategories();
         renderTools();
       });
 
-      elements.categoryBar.appendChild(btn);
+      fragment.appendChild(btn);
     });
+
+    elements.categoryBar.replaceChildren(fragment);
   }
 
   function getFilteredTools() {
@@ -135,12 +138,13 @@
     if (!elements.toolsGrid) return;
 
     const filtered = getFilteredTools();
-    elements.toolsGrid.innerHTML = "";
+    const fragment = document.createDocumentFragment();
 
     filtered.forEach((tool) => {
-      elements.toolsGrid.appendChild(createToolCard(tool));
+      fragment.appendChild(createToolCard(tool));
     });
 
+    elements.toolsGrid.replaceChildren(fragment);
     updateHeadingAndCount(filtered.length, state.tools.length);
 
     if (elements.emptyState) {
@@ -162,7 +166,7 @@
     bindEvents();
 
     try {
-      const response = await fetch(DATA_URL, { cache: "no-cache" });
+      const response = await fetch(DATA_URL, { cache: "default" });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }

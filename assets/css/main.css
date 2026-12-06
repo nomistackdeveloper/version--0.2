@@ -80,7 +80,7 @@ input {
 }
 
 /* ==========================================================================
-   Clean Sticky Header & Brand Logo (Lightweight Desktop Rendering)
+   Clean Sticky Header & Brand Logo
    ========================================================================== */
 
 .site-header {
@@ -90,7 +90,6 @@ input {
   min-height: var(--header-height);
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
-  contain: layout style;
 }
 
 .header-inner {
@@ -148,7 +147,6 @@ input {
 .hero-section {
   padding: 32px 0 20px;
   text-align: center;
-  contain: layout style;
 }
 
 .hero-inner {
@@ -216,6 +214,7 @@ input {
   justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-height: 36px;
 }
 
 .category-btn {
@@ -242,12 +241,11 @@ input {
 }
 
 /* ==========================================================================
-   Google AdSense Boxes (Stable Heights to Prevent CLS)
+   Google AdSense Boxes
    ========================================================================== */
 
 .ad-section {
   padding: 10px 0;
-  contain: layout style;
 }
 
 .ad-box {
@@ -283,12 +281,12 @@ input {
 }
 
 /* ==========================================================================
-   Tools Section & Cards
+   Tools Section & Cards (Reserved min-height avoids large desktop CLS)
    ========================================================================== */
 
 .tools-section {
   padding: 20px 0 28px;
-  contain: layout style;
+  min-height: 1200px;
 }
 
 .section-header {
@@ -297,6 +295,7 @@ input {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
+  min-height: 32px;
   flex-wrap: wrap;
 }
 
@@ -310,23 +309,24 @@ input {
   margin: 0;
   font-size: 0.9rem;
   color: var(--text-muted);
+  min-width: 140px;
+  text-align: right;
 }
 
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 14px;
-  content-visibility: auto;
-  contain-intrinsic-size: 900px;
+  min-height: 1050px;
 }
 
-/* Lightweight hover transition to avoid expensive desktop paint/compositing */
 .tool-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
   padding: 16px;
+  min-height: 158px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
@@ -415,7 +415,6 @@ input {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-color);
   padding: 22px 0;
-  contain: layout style;
 }
 
 .footer-inner {
@@ -505,6 +504,11 @@ input {
 
   .hero-section {
     padding: 24px 0 16px;
+  }
+
+  .tools-section,
+  .tools-grid {
+    min-height: auto;
   }
 
   .tools-grid {

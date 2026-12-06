@@ -1,0 +1,194 @@
+[
+  {
+    "id": "age-calculator",
+    "name": "Age Calculator",
+    "category": "Calculators",
+    "description": "Calculate exact age in years, months, and days along with upcoming birthday details.",
+    "icon": "🎂",
+    "url": "tools/age-calculator/index.html"
+  },
+  {
+    "id": "ai-caption-builder",
+    "name": "AI Caption Builder",
+    "category": "AI & Writing",
+    "description": "Generate catchy captions for posts, updates, and social content in seconds.",
+    "icon": "✨",
+    "url": "tools/ai-caption-builder/index.html"
+  },
+  {
+    "id": "ai-resume-builder",
+    "name": "AI Resume Builder",
+    "category": "AI & Writing",
+    "description": "Create and structure a clean, modern resume directly in your browser.",
+    "icon": "📄",
+    "url": "tools/ai-resume-builder/index.html"
+  },
+  {
+    "id": "bmi-calculator",
+    "name": "BMI Calculator",
+    "category": "Calculators",
+    "description": "Compute your Body Mass Index and check standard weight category ranges.",
+    "icon": "⚖️",
+    "url": "tools/bmi-calculator/index.html"
+  },
+  {
+    "id": "currency-converter",
+    "name": "Currency Converter",
+    "category": "Converters",
+    "description": "Convert amounts between currencies quickly with clear exchange calculations.",
+    "icon": "💱",
+    "url": "tools/currency-converter/index.html"
+  },
+  {
+    "id": "grammar-checker",
+    "name": "Grammar Checker",
+    "category": "Text & Web",
+    "description": "Review text for common grammar, punctuation, and clarity improvements.",
+    "icon": "✍️",
+    "url": "tools/grammar-checker/index.html"
+  },
+  {
+    "id": "image-compressor",
+    "name": "Image Compressor",
+    "category": "Media & PDF",
+    "description": "Reduce image file sizes to save bandwidth and speed up page loads.",
+    "icon": "🗜️",
+    "url": "tools/image-compressor/index.html"
+  },
+  {
+    "id": "image-to-pdf",
+    "name": "Image to PDF",
+    "category": "Media & PDF",
+    "description": "Combine one or more images into a clean, downloadable PDF document.",
+    "icon": "🖼️",
+    "url": "tools/image-to-pdf/index.html"
+  },
+  {
+    "id": "invoice-generator",
+    "name": "Invoice Generator",
+    "category": "Calculators",
+    "description": "Build itemized invoices with totals, taxes, and print/download options.",
+    "icon": "🧾",
+    "url": "tools/invoice-generator/index.html"
+  },
+  {
+    "id": "loan-calculator",
+    "name": "Loan Calculator",
+    "category": "Calculators",
+    "description": "Estimate monthly loan payments, total interest, and repayment breakdowns.",
+    "icon": "🏦",
+    "url": "tools/loan-calculator/index.html"
+  },
+  {
+    "id": "name-generator",
+    "name": "Name Generator",
+    "category": "Generators",
+    "description": "Generate creative name ideas for projects, brands, characters, and handles.",
+    "icon": "🏷️",
+    "url": "tools/name-generator/index.html"
+  },
+  {
+    "id": "password-generator",
+    "name": "Password Generator",
+    "category": "Generators",
+    "description": "Create strong, customizable passwords with letters, numbers, and symbols.",
+    "icon": "🔐",
+    "url": "tools/password-generator/index.html"
+  },
+  {
+    "id": "pdf-editor",
+    "name": "PDF Editor",
+    "category": "Media & PDF",
+    "description": "Annotate, crop, preview, and edit PDF pages directly in your browser.",
+    "icon": "🛠️",
+    "url": "tools/pdf-editor/index.html"
+  },
+  {
+    "id": "pdf-to-word",
+    "name": "PDF to Word",
+    "category": "Media & PDF",
+    "description": "Extract and convert PDF content into an editable Word-compatible document.",
+    "icon": "📝",
+    "url": "tools/pdf-to-word/index.html"
+  },
+  {
+    "id": "plagiarism-checker",
+    "name": "Plagiarism Checker",
+    "category": "Text & Web",
+    "description": "Inspect passages of text to check originality and spot overlapping phrasing.",
+    "icon": "🔍",
+    "url": "tools/plagiarism-checker/index.html"
+  },
+  {
+    "id": "png-to-svg-vectorizer",
+    "name": "PNG to SVG Vectorizer",
+    "category": "Media & PDF",
+    "description": "Convert raster PNG graphics into scalable SVG vector paths.",
+    "icon": "📐",
+    "url": "tools/png-to-svg-vectorizer/index.html"
+  },
+  {
+    "id": "qr-code-generator",
+    "name": "QR Code Generator",
+    "category": "Generators",
+    "description": "Generate scannable QR codes for URLs, text, and quick sharing.",
+    "icon": "📱",
+    "url": "tools/qr-code-generator/index.html"
+  },
+  {
+    "id": "salary-calculator",
+    "name": "Salary Calculator",
+    "category": "Calculators",
+    "description": "Calculate hourly, monthly, and annual pay breakdowns quickly.",
+    "icon": "💼",
+    "url": "tools/salary-calculator/index.html"
+  },
+  {
+    "id": "unit-converter",
+    "name": "Unit Converter",
+    "category": "Converters",
+    "description": "Convert length, weight, temperature, volume, and other common units.",
+    "icon": "📏",
+    "url": "tools/unit-converter/index.html"
+  },
+  {
+    "id": "video-compressor",
+    "name": "Video Compressor",
+    "category": "Media & PDF",
+    "description": "Compress video files in the browser to reduce file size for sharing.",
+    "icon": "🎬",
+    "url": "tools/video-compressor/index.html"
+  },
+  {
+    "id": "website-speed-checker",
+    "name": "Website Speed Checker",
+    "category": "Text & Web",
+    "description": "Analyze page loading performance and inspect key speed metrics.",
+    "icon": "⚡",
+    "url": "tools/website-speed-checker/index.html"
+  },
+  {
+    "id": "word-editor",
+    "name": "Word Editor",
+    "category": "Text & Web",
+    "description": "Draft, format, and edit rich text documents online without setup.",
+    "icon": "📃",
+    "url": "tools/word-editor/index.html"
+  },
+  {
+    "id": "xlsx-editor",
+    "name": "XLSX Spreadsheet Editor",
+    "category": "Text & Web",
+    "description": "View and edit spreadsheet cells and tabular data right in your browser.",
+    "icon": "📊",
+    "url": "tools/xlsx-editor/index.html"
+  },
+  {
+    "id": "youtube-thumbnail-downloader",
+    "name": "YouTube Thumbnail Downloader",
+    "category": "Media & PDF",
+    "description": "Fetch and preview available thumbnail sizes from a YouTube video link.",
+    "icon": "▶️",
+    "url": "tools/youtube-thumbnail-downloader/index.html"
+  }
+]

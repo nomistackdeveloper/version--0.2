@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Generator — OryoHub</title>
+  <meta name="description" content="Create clean, customizable invoices with line items, taxes, discounts, live preview, and print/PDF export on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="no-print sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradInv" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradInv)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Invoice Generator</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Title + Top Action Bar -->
+    <div class="no-print flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+          Billing &amp; Document Utility
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Invoice Generator
+        </h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Build professional invoices with live item calculations, discounts, taxes, and one-click PDF/Print export.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Currency Switcher -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800">
+          <button type="button" data-curr="Rs " class="curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">PKR</button>
+          <button type="button" data-curr="$" class="curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">USD</button>
+          <button type="button" data-curr="€" class="curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">EUR</button>
+          <button type="button" data-curr="£" class="curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">GBP</button>
+        </div>
+
+        <button
+          id="printBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
+
+        <button
+          id="resetInvoiceBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Editor & Preview -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Invoice Form Editor (6 cols) -->
+      <section aria-label="Invoice form" class="no-print lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
+          Invoice Details
+        </h2>
+
+        <!-- Invoice Number & Dates -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="invNumberInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Invoice #</label>
+            <input id="invNumberInput" type="text" value="INV-001" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="invDateInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Issue Date</label>
+            <input id="invDateInput" type="date" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="dueDateInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Due Date</label>
+            <input id="dueDateInput" type="date" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- From & Bill To -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="space-y-2">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">From (Your Business)</span>
+            <input id="fromNameInput" type="text" placeholder="Business or Your Name" value="OryoHub Studio" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="fromContactInput" type="text" placeholder="Email / Phone / Address" value="hello@oryohub.com • Punjab, PK" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bill To (Client)</span>
+            <input id="toNameInput" type="text" placeholder="Client Name or Company" value="Acme Digital Solutions" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="toContactInput" type="text" placeholder="Client Email / Address" value="billing@acmedigital.com" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Line Items</span>
+            <button
+              id="addItemBtn"
+              type="button"
+              class="px-3 py-1 rounded-lg text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors cursor-pointer"
+            >
+              + Add Item
+            </button>
+          </div>
+
+          <div id="itemsEditorList" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Tax (%) & Discount (%) -->
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div>
+            <label for="taxRateInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Tax Rate (%)</label>
+            <input id="taxRateInput" type="number" min="0" max="100" step="0.5" value="0" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="discountRateInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Discount (%)</label>
+            <input id="discountRateInput" type="number" min="0" max="100" step="0.5" value="0" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div>
+          <label for="notesInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Payment Terms &amp; Notes</label>
+          <textarea
+            id="notesInput"
+            rows="2"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >Thank you for your business. Payment is due within 14 days.</textarea>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Printable Invoice Sheet (6 cols) -->
+      <section aria-label="Live invoice preview" class="lg:col-span-6">
+        <div id="invoiceSheet" class="print-only-sheet bg-white text-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6">
+          <!-- Invoice Top Header -->
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-900 p-1.5 flex items-center justify-center shrink-0">
+                <img
+                  src="../../assets/images/icon.svg"
+                  alt="Logo"
+                  class="w-full h-full object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="22" stroke="#38bdf8" stroke-width="7"/>
+                </svg>
+              </div>
+              <div>
+                <p id="prevFromName" class="text-base sm:text-lg font-extrabold text-slate-900">OryoHub Studio</p>
+                <p id="prevFromContact" class="text-xs text-slate-500">hello@oryohub.com • Punjab, PK</p>
+              </div>
+            </div>
+
+            <div class="text-left sm:text-right">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-blue-600">INVOICE</span>
+              <p id="prevInvNumber" class="font-mono text-sm font-bold text-slate-800 mt-0.5">INV-001</p>
+              <p class="text-xs text-slate-500 mt-0.5">Issued: <span id="prevInvDate" class="font-mono">—</span></p>
+              <p class="text-xs text-slate-500">Due: <span id="prevDueDate" class="font-mono">—</span></p>
+            </div>
+          </div>
+
+          <!-- Bill To -->
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bill To</span>
+            <p id="prevToName" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">Acme Digital Solutions</p>
+            <p id="prevToContact" class="text-xs text-slate-500">billing@acmedigital.com</p>
+          </div>
+
+          <!-- Line Items Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-400">
+                  <th class="py-2 pr-2 font-semibold">Description</th>
+                  <th class="py-2 px-2 font-semibold text-right">Qty</th>
+                  <th class="py-2 px-2 font-semibold text-right">Rate</th>
+                  <th class="py-2 pl-2 font-semibold text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="prevItemsBody" class="divide-y divide-slate-100 font-mono text-xs">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Totals Summary -->
+          <div class="flex justify-end pt-2">
+            <div class="w-full sm:w-64 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between text-slate-600">
+                <span>Subtotal</span>
+                <span id="prevSubtotal" class="font-mono font-semibold">Rs 0.00</span>
+              </div>
+              <div id="prevDiscountRow" class="hidden flex justify-between text-emerald-600">
+                <span>Discount (<span id="prevDiscountPct">0</span>%)</span>
+                <span id="prevDiscountAmt" class="font-mono font-semibold">-Rs 0.00</span>
+              </div>
+              <div id="prevTaxRow" class="hidden flex justify-between text-slate-600">
+                <span>Tax (<span id="prevTaxPct">0</span>%)</span>
+                <span id="prevTaxAmt" class="font-mono font-semibold">+Rs 0.00</span>
+              </div>
+              <div class="flex justify-between items-baseline pt-2.5 border-t-2 border-slate-900 text-slate-900 font-extrabold text-base">
+                <span>Total Due</span>
+                <span id="prevGrandTotal" class="font-mono text-blue-600">Rs 0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="pt-4 border-t border-slate-100">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Notes</span>
+            <p id="prevNotes" class="text-xs text-slate-600 leading-relaxed">Thank you for your business. Payment is due within 14 days.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="no-print border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>100% client-side invoice builder.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function todayISO(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      const defaultItems = () => [
+        { id: 1, desc: 'Web Development & UI Setup', qty: 1, rate: 25000 },
+        { id: 2, desc: 'API Integration & Testing', qty: 2, rate: 7500 }
+      ];
+
+      const state = {
+        currency: 'Rs ',
+        invNumber: 'INV-001',
+        invDate: todayISO(0),
+        dueDate: todayISO(14),
+        fromName: 'OryoHub Studio',
+        fromContact: 'hello@oryohub.com • Punjab, PK',
+        toName: 'Acme Digital Solutions',
+        toContact: 'billing@acmedigital.com',
+        taxRate: 0,
+        discountRate: 0,
+        notes: 'Thank you for your business. Payment is due within 14 days.',
+        items: defaultItems(),
+        nextId: 3
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        currBtns: document.querySelectorAll('.curr-btn'),
+        printBtn: document.getElementById('printBtn'),
+        resetInvoiceBtn: document.getElementById('resetInvoiceBtn'),
+
+        invNumberInput: document.getElementById('invNumberInput'),
+        invDateInput: document.getElementById('invDateInput'),
+        dueDateInput: document.getElementById('dueDateInput'),
+        fromNameInput: document.getElementById('fromNameInput'),
+        fromContactInput: document.getElementById('fromContactInput'),
+        toNameInput: document.getElementById('toNameInput'),
+        toContactInput: document.getElementById('toContactInput'),
+        addItemBtn: document.getElementById('addItemBtn'),
+        itemsEditorList: document.getElementById('itemsEditorList'),
+        taxRateInput: document.getElementById('taxRateInput'),
+        discountRateInput: document.getElementById('discountRateInput'),
+        notesInput: document.getElementById('notesInput'),
+
+        prevFromName: document.getElementById('prevFromName'),
+        prevFromContact: document.getElementById('prevFromContact'),
+        prevInvNumber: document.getElementById('prevInvNumber'),
+        prevInvDate: document.getElementById('prevInvDate'),
+        prevDueDate: document.getElementById('prevDueDate'),
+        prevToName: document.getElementById('prevToName'),
+        prevToContact: document.getElementById('prevToContact'),
+        prevItemsBody: document.getElementById('prevItemsBody'),
+        prevSubtotal: document.getElementById('prevSubtotal'),
+        prevDiscountRow: document.getElementById('prevDiscountRow'),
+        prevDiscountPct: document.getElementById('prevDiscountPct'),
+        prevDiscountAmt: document.getElementById('prevDiscountAmt'),
+        prevTaxRow: document.getElementById('prevTaxRow'),
+        prevTaxPct: document.getElementById('prevTaxPct'),
+        prevTaxAmt: document.getElementById('prevTaxAmt'),
+        prevGrandTotal: document.getElementById('prevGrandTotal'),
+        prevNotes: document.getElementById('prevNotes')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function formatMoney(num) {
+        const n = Number.isFinite(num) ? num : 0;
+        return `${state.currency}${n.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+      }
+
+      function escapeAttr(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderEditorItems() {
+        el.itemsEditorList.innerHTML = state.items
+          .map(
+            (item) => `
+              <div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <input
+                  type="text"
+                  data-id="${item.id}"
+                  data-field="desc"
+                  value="${escapeAttr(item.desc)}"
+                  placeholder="Item description"
+                  class="item-input col-span-12 sm:col-span-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  data-id="${item.id}"
+                  data-field="qty"
+                  value="${item.qty}"
+                  placeholder="Qty"
+                  class="item-input col-span-4 sm:col-span-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-mono text-right text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  data-id="${item.id}"
+                  data-field="rate"
+                  value="${item.rate}"
+                  placeholder="Rate"
+                  class="item-input col-span-6 sm:col-span-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-mono text-right text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <button
+                  type="button"
+                  data-remove-id="${item.id}"
+                  title="Remove item"
+                  class="remove-item-btn col-span-2 sm:col-span-1 py-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-bold text-xs text-center cursor-pointer"
+                >
+                  ×
+                </button>
+              </div>
+            `
+          )
+          .join('');
+
+        el.itemsEditorList.querySelectorAll('.item-input').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const id = Number(e.target.dataset.id);
+            const field = e.target.dataset.field;
+            const target = state.items.find((x) => x.id === id);
+            if (!target) return;
+            if (field === 'desc') {
+              target.desc = e.target.value;
+            } else {
+              const num = parseFloat(e.target.value);
+              target[field] = Number.isFinite(num) && num >= 0 ? num : 0;
+            }
+            renderPreview();
+          });
+        });
+
+        el.itemsEditorList.querySelectorAll('.remove-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.items.length <= 1) return;
+            const id = Number(btn.dataset.removeId);
+            state.items = state.items.filter((x) => x.id !== id);
+            renderEditorItems();
+            renderPreview();
+          });
+        });
+      }
+
+      function renderPreview() {
+        el.prevFromName.textContent = state.fromName || 'Your Business';
+        el.prevFromContact.textContent = state.fromContact || '';
+        el.prevInvNumber.textContent = state.invNumber || 'INV-001';
+        el.prevInvDate.textContent = state.invDate || '—';
+        el.prevDueDate.textContent = state.dueDate || '—';
+        el.prevToName.textContent = state.toName || 'Client Name';
+        el.prevToContact.textContent = state.toContact || '';
+        el.prevNotes.textContent = state.notes || '';
+
+        let subtotal = 0;
+
+        el.prevItemsBody.innerHTML = state.items
+          .map((item) => {
+            const lineTotal = (Number(item.qty) || 0) * (Number(item.rate) || 0);
+            subtotal += lineTotal;
+            return `
+              <tr>
+                <td class="py-2.5 pr-2 font-sans font-medium text-slate-800">${escapeAttr(item.desc || 'Item')}</td>
+                <td class="py-2.5 px-2 text-right text-slate-600">${item.qty}</td>
+                <td class="py-2.5 px-2 text-right text-slate-600">${formatMoney(item.rate)}</td>
+                <td class="py-2.5 pl-2 text-right font-semibold text-slate-900">${formatMoney(lineTotal)}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        const discountPct = Math.min(100, Math.max(0, state.discountRate));
+        const taxPct = Math.min(100, Math.max(0, state.taxRate));
+
+        const discountAmt = subtotal * (discountPct / 100);
+        const afterDiscount = Math.max(0, subtotal - discountAmt);
+        const taxAmt = afterDiscount * (taxPct / 100);
+        const grandTotal = afterDiscount + taxAmt;
+
+        el.prevSubtotal.textContent = formatMoney(subtotal);
+
+        if (discountPct > 0) {
+          el.prevDiscountRow.classList.remove('hidden');
+          el.prevDiscountPct.textContent = String(discountPct);
+          el.prevDiscountAmt.textContent = `-${formatMoney(discountAmt)}`;
+        } else {
+          el.prevDiscountRow.classList.add('hidden');
+        }
+
+        if (taxPct > 0) {
+          el.prevTaxRow.classList.remove('hidden');
+          el.prevTaxPct.textContent = String(taxPct);
+          el.prevTaxAmt.textContent = `+${formatMoney(taxAmt)}`;
+        } else {
+          el.prevTaxRow.classList.add('hidden');
+        }
+
+        el.prevGrandTotal.textContent = formatMoney(grandTotal);
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.printBtn.addEventListener('click', () => window.print());
+
+      el.currBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currency = btn.dataset.curr;
+          el.currBtns.forEach((b) => {
+            const active = b.dataset.curr === state.currency;
+            b.className = active
+              ? 'curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer'
+              : 'curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+          });
+          renderPreview();
+        });
+      });
+
+      el.invNumberInput.addEventListener('input', (e) => { state.invNumber = e.target.value; renderPreview(); });
+      el.invDateInput.addEventListener('input', (e) => { state.invDate = e.target.value; renderPreview(); });
+      el.dueDateInput.addEventListener('input', (e) => { state.dueDate = e.target.value; renderPreview(); });
+      el.fromNameInput.addEventListener('input', (e) => { state.fromName = e.target.value; renderPreview(); });
+      el.fromContactInput.addEventListener('input', (e) => { state.fromContact = e.target.value; renderPreview(); });
+      el.toNameInput.addEventListener('input', (e) => { state.toName = e.target.value; renderPreview(); });
+      el.toContactInput.addEventListener('input', (e) => { state.toContact = e.target.value; renderPreview(); });
+      el.notesInput.addEventListener('input', (e) => { state.notes = e.target.value; renderPreview(); });
+
+      el.taxRateInput.addEventListener('input', (e) => {
+        state.taxRate = parseFloat(e.target.value) || 0;
+        renderPreview();
+      });
+
+      el.discountRateInput.addEventListener('input', (e) => {
+        state.discountRate = parseFloat(e.target.value) || 0;
+        renderPreview();
+      });
+
+      el.addItemBtn.addEventListener('click', () => {
+        state.items.push({ id: state.nextId++, desc: 'New Service Item', qty: 1, rate: 1000 });
+        renderEditorItems();
+        renderPreview();
+      });
+
+      el.resetInvoiceBtn.addEventListener('click', () => {
+        state.invNumber = 'INV-001';
+        state.invDate = todayISO(0);
+        state.dueDate = todayISO(14);
+        state.fromName = 'OryoHub Studio';
+        state.fromContact = 'hello@oryohub.com • Punjab, PK';
+        state.toName = 'Acme Digital Solutions';
+        state.toContact = 'billing@acmedigital.com';
+        state.taxRate = 0;
+        state.discountRate = 0;
+        state.notes = 'Thank you for your business. Payment is due within 14 days.';
+        state.items = defaultItems();
+        state.nextId = 3;
+
+        el.invNumberInput.value = state.invNumber;
+        el.invDateInput.value = state.invDate;
+        el.dueDateInput.value = state.dueDate;
+        el.fromNameInput.value = state.fromName;
+        el.fromContactInput.value = state.fromContact;
+        el.toNameInput.value = state.toName;
+        el.toContactInput.value = state.toContact;
+        el.taxRateInput.value = '0';
+        el.discountRateInput.value = '0';
+        el.notesInput.value = state.notes;
+
+        renderEditorItems();
+        renderPreview();
+      });
+
+      initTheme();
+      el.invDateInput.value = state.invDate;
+      el.dueDateInput.value = state.dueDate;
+      renderEditorItems();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

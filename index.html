@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OryoHub — Free online browser tools, calculators, converters, generators, and editors." />
+  <title>OryoHub — Free Online Tools & Utilities</title>
+
+  <!-- Brand Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+  <!-- Google AdSense Script (Replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!--
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+          crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="assets/images/logo.svg"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="148"
+          height="36"
+          decoding="async"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#tools-section">Tools</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/privacy-policy.html">Privacy</a>
+        <a href="pages/terms.html">Terms</a>
+        <a href="pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero & Search -->
+    <section class="hero-section">
+      <div class="container hero-inner">
+        <h1 class="hero-title">Fast, Free Online Tools</h1>
+        <p class="hero-subtitle">
+          Calculators, converters, generators, and editors that run right in your browser.
+        </p>
+
+        <div class="search-controls">
+          <label for="toolSearchInput" class="visually-hidden">Search tools</label>
+          <input
+            type="search"
+            id="toolSearchInput"
+            class="search-input"
+            placeholder="Search tools (e.g., PDF, BMI, QR, Loan, Image)..."
+            autocomplete="off"
+          />
+          <div id="categoryFilterBar" class="category-bar" role="group" aria-label="Filter tools by category">
+            <!-- Category buttons rendered by assets/js/hub.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Ad Box -->
+    <section class="ad-section" aria-label="Advertisement">
+      <div class="container">
+        <div class="ad-box ad-box--top" data-ad-slot="top-banner">
+          <span class="ad-label">Advertisement</span>
+          <!-- Paste Google AdSense <ins> code here once approved -->
+          <!--
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="1111111111"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Tools Grid -->
+    <section class="tools-section" id="tools-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="toolsHeading">All Tools</h2>
+          <p id="toolsCount" class="tools-count" aria-live="polite"></p>
+        </div>
+
+        <div id="toolsGrid" class="tools-grid" aria-live="polite">
+          <!-- Tool cards rendered from assets/data/tools.json via assets/js/hub.js -->
+        </div>
+
+        <p id="emptyToolsState" class="empty-state" hidden>
+          No matching tools found. Try a different keyword or category.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Ad Box -->
+    <section class="ad-section" aria-label="Advertisement">
+      <div class="container">
+        <div class="ad-box ad-box--bottom" data-ad-slot="bottom-banner">
+          <span class="ad-label">Advertisement</span>
+          <!-- Paste Google AdSense <ins> code here once approved -->
+          <!--
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="2222222222"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/privacy-policy.html">Privacy Policy</a>
+        <a href="pages/terms.html">Terms of Service</a>
+        <a href="pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Main Hub Logic (reads assets/data/tools.json) -->
+  <script src="assets/js/hub.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Speed Checker — OryoHub</title>
+  <meta name="description" content="Check website response time, estimate page load speeds across 3G/4G/Fiber networks, and review performance tips locally in your browser on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradSpd" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradSpd)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Website Speed Checker</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span class="hidden sm:inline">All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        Performance &amp; Web Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Website Speed Checker
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Measure browser response timing, simulate load times across 3G/4G/Fiber networks, and check page-weight performance.
+      </p>
+    </div>
+
+    <!-- URL Probe Bar -->
+    <section aria-label="Target URL probe" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+      <form id="speedForm" class="flex flex-col sm:flex-row gap-3">
+        <div class="flex-1 relative">
+          <input
+            id="urlInput"
+            type="text"
+            value="https://oryohub.com"
+            placeholder="https://example.com"
+            aria-label="Website URL"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <button
+          id="runCheckBtn"
+          type="submit"
+          class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span id="runCheckText">Run Speed Test</span>
+        </button>
+      </form>
+
+      <!-- Quick Presets + Status -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-slate-400 mr-1">Quick URLs:</span>
+          <button type="button" data-preset="https://oryohub.com" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-mono cursor-pointer">oryohub.com</button>
+          <button type="button" data-preset="https://developer.mozilla.org" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-mono cursor-pointer">developer.mozilla.org</button>
+          <button type="button" data-preset="https://web.dev" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-mono cursor-pointer">web.dev</button>
+        </div>
+
+        <span id="probeStatusText" class="font-mono text-slate-500 dark:text-slate-400">Ready</span>
+      </div>
+    </section>
+
+    <!-- Key Metrics Cards -->
+    <section aria-label="Speed metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Probe Response</span>
+        <span id="probeLatencyDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-blue-600 dark:text-sky-400 mt-1">—</span>
+        <span id="probeModeSub" class="block text-[11px] text-slate-400 font-mono mt-1">Browser fetch timing</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Est. 4G Load Time</span>
+        <span id="est4gDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-1">0.85s</span>
+        <span id="payloadSub" class="block text-[11px] text-slate-400 font-mono mt-1">Based on 1.2 MB page</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Est. 3G Load Time</span>
+        <span id="est3gDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400 mt-1">3.20s</span>
+        <span class="block text-[11px] text-slate-400 font-mono mt-1">~3 Mbps mobile</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Speed Grade</span>
+        <span id="speedGradeDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-violet-600 dark:text-violet-400 mt-1">A</span>
+        <span id="gradeNoteSub" class="block text-[11px] text-slate-400 font-mono mt-1">Fast &amp; lightweight</span>
+      </div>
+    </section>
+
+    <!-- 2-Column Simulator & Checklist -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Page Size & Network Simulator (6 cols) -->
+      <section aria-label="Page weight and network simulator" class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Page Weight &amp; Network Simulator</h2>
+          <button
+            id="copySpeedReportBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            <span id="copySpeedReportText">Copy Summary</span>
+          </button>
+        </div>
+
+        <!-- Total Page Weight Input -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <label for="pageSizeMbInput" class="font-semibold text-slate-700 dark:text-slate-200">Total Page Size (MB)</label>
+            <span id="pageSizeLabel" class="font-mono font-bold text-blue-600 dark:text-sky-400">1.20 MB</span>
+          </div>
+          <input
+            id="pageSizeMbInput"
+            type="number"
+            min="0.05"
+            max="100"
+            step="0.05"
+            value="1.20"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p class="text-[11px] text-slate-400">
+            Includes HTML, CSS, JS, images, and fonts. Typical fast static/web pages are under 1.5 MB.
+          </p>
+        </div>
+
+        <!-- Network Speeds Breakdown Table -->
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">Connection</th>
+                <th class="py-2.5 px-3 font-semibold">Bandwidth</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Est. Download</th>
+              </tr>
+            </thead>
+            <tbody id="networkTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-xs">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right Column: Speed Optimization Checklist (6 cols) -->
+      <section aria-label="Optimization checklist" class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Speed Optimization Checklist</h2>
+        </div>
+
+        <ul class="space-y-3 text-xs sm:text-sm">
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-sky-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <p class="font-semibold text-slate-800 dark:text-slate-100">Compress &amp; Modernize Images</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Use WebP or SVG where possible and size images to match display dimensions.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-sky-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <p class="font-semibold text-slate-800 dark:text-slate-100">Minimize Render-Blocking Scripts</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Keep critical CSS inline or minimal and avoid heavy unused third-party scripts.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-sky-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <p class="font-semibold text-slate-800 dark:text-slate-100">Use Edge Caching &amp; CDN</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Serve static assets from edge locations with proper cache headers to cut latency.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-sky-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div>
+              <p class="font-semibold text-slate-800 dark:text-slate-100">Keep Total Page Weight Lean</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aim for fast first paint and sub-2-second loads on mobile connections.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>Client-side timing &amp; network load estimator.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const NETWORKS = [
+        { name: 'Slow 3G Mobile', mbps: 0.75, rttSec: 0.40 },
+        { name: 'Regular 3G / 4G Edge', mbps: 3.0, rttSec: 0.15 },
+        { name: 'Standard 4G LTE', mbps: 12.0, rttSec: 0.06 },
+        { name: 'Home Broadband', mbps: 50.0, rttSec: 0.025 },
+        { name: 'Fiber / Gigabit', mbps: 200.0, rttSec: 0.01 }
+      ];
+
+      const state = {
+        url: 'https://oryohub.com',
+        pageSizeMb: 1.2,
+        probeMs: null,
+        summaryText: ''
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+
+        speedForm: document.getElementById('speedForm'),
+        urlInput: document.getElementById('urlInput'),
+        runCheckBtn: document.getElementById('runCheckBtn'),
+        runCheckText: document.getElementById('runCheckText'),
+        presetBtns: document.querySelectorAll('.preset-btn'),
+        probeStatusText: document.getElementById('probeStatusText'),
+
+        probeLatencyDisplay: document.getElementById('probeLatencyDisplay'),
+        probeModeSub: document.getElementById('probeModeSub'),
+        est4gDisplay: document.getElementById('est4gDisplay'),
+        payloadSub: document.getElementById('payloadSub'),
+        est3gDisplay: document.getElementById('est3gDisplay'),
+        speedGradeDisplay: document.getElementById('speedGradeDisplay'),
+        gradeNoteSub: document.getElementById('gradeNoteSub'),
+
+        pageSizeMbInput: document.getElementById('pageSizeMbInput'),
+        pageSizeLabel: document.getElementById('pageSizeLabel'),
+        networkTableBody: document.getElementById('networkTableBody'),
+        copySpeedReportBtn: document.getElementById('copySpeedReportBtn'),
+        copySpeedReportText: document.getElementById('copySpeedReportText')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function normalizeUrl(raw) {
+        let trimmed = (raw || '').trim();
+        if (!trimmed) return 'https://oryohub.com';
+        if (!/^https?:\/\//i.test(trimmed)) {
+          trimmed = `https://${trimmed}`;
+        }
+        try {
+          const parsed = new URL(trimmed);
+          return parsed.href;
+        } catch (_) {
+          return trimmed;
+        }
+      }
+
+      function estimateLoadSeconds(sizeMb, net) {
+        // Convert MB (megabytes) to Megabits (1 MB = 8 Mb), apply ~0.82 TCP/protocol efficiency
+        const megabits = Math.max(0.01, sizeMb) * 8;
+        const transferSec = megabits / (net.mbps * 0.82);
+        return net.rttSec * 3 + transferSec;
+      }
+
+      function renderSimulator() {
+        const sizeMb = Math.max(0.01, state.pageSizeMb);
+        el.pageSizeLabel.textContent = `${sizeMb.toFixed(2)} MB`;
+        el.payloadSub.textContent = `Based on ${sizeMb.toFixed(2)} MB page`;
+
+        const rows = NETWORKS.map((net) => {
+          const sec = estimateLoadSeconds(sizeMb, net);
+          return { ...net, sec };
+        });
+
+        const threeG = rows.find((r) => r.name.includes('Regular 3G')) || rows[1];
+        const fourG = rows.find((r) => r.name.includes('Standard 4G')) || rows[2];
+
+        el.est3gDisplay.textContent = `${threeG.sec.toFixed(2)}s`;
+        el.est4gDisplay.textContent = `${fourG.sec.toFixed(2)}s`;
+
+        // Grade based on 4G load time
+        let grade = 'A+';
+        let note = 'Ultra-fast load';
+        if (fourG.sec > 4.0) {
+          grade = 'D';
+          note = 'Heavy payload on mobile';
+        } else if (fourG.sec > 2.5) {
+          grade = 'C';
+          note = 'Moderate optimization needed';
+        } else if (fourG.sec > 1.3) {
+          grade = 'B';
+          note = 'Good performance';
+        }
+
+        el.speedGradeDisplay.textContent = grade;
+        el.gradeNoteSub.textContent = note;
+
+        el.networkTableBody.innerHTML = rows
+          .map((r) => {
+            const colorCls =
+              r.sec <= 1.2
+                ? 'text-emerald-600 dark:text-emerald-400'
+                : r.sec <= 3.0
+                ? 'text-blue-600 dark:text-sky-400'
+                : 'text-amber-600 dark:text-amber-400';
+            return `
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-2.5 px-3 font-sans font-semibold text-slate-700 dark:text-slate-200">${r.name}</td>
+                <td class="py-2.5 px-3 text-slate-500 dark:text-slate-400">${r.mbps} Mbps</td>
+                <td class="py-2.5 px-3 text-right font-bold ${colorCls}">${r.sec.toFixed(2)}s</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        const probeStr = state.probeMs !== null ? `${Math.round(state.probeMs)} ms` : 'N/A';
+        state.summaryText =
+          `Speed Check (${state.url}): Probe ${probeStr} | Size ${sizeMb.toFixed(2)} MB | ` +
+          `Est. 4G: ${fourG.sec.toFixed(2)}s | Est. 3G: ${threeG.sec.toFixed(2)}s | Grade: ${grade}`;
+      }
+
+      async function probeTargetUrl() {
+        const target = normalizeUrl(el.urlInput.value);
+        state.url = target;
+        el.urlInput.value = target;
+
+        el.runCheckBtn.disabled = true;
+        el.runCheckText.textContent = 'Testing...';
+        el.probeStatusText.textContent = `Probing ${target}...`;
+
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 7000) : null;
+
+        const start = performance.now();
+        try {
+          await fetch(target, {
+            mode: 'no-cors',
+            cache: 'no-store',
+            signal: controller ? controller.signal : undefined
+          });
+          const elapsed = performance.now() - start;
+          state.probeMs = elapsed;
+          el.probeLatencyDisplay.textContent = `${Math.round(elapsed)} ms`;
+          el.probeModeSub.textContent = 'Reachable (no-cors RTT)';
+          el.probeStatusText.textContent = `Completed in ${Math.round(elapsed)} ms`;
+        } catch (_) {
+          const elapsed = performance.now() - start;
+          state.probeMs = null;
+          el.probeLatencyDisplay.textContent = 'Blocked / Timeout';
+          el.probeModeSub.textContent = `Attempted in ${Math.round(elapsed)} ms`;
+          el.probeStatusText.textContent = 'Direct browser probe blocked or timed out — use simulator below.';
+        } finally {
+          if (timer) clearTimeout(timer);
+          el.runCheckBtn.disabled = false;
+          el.runCheckText.textContent = 'Run Speed Test';
+          renderSimulator();
+        }
+      }
+
+      function copySummary() {
+        if (!state.summaryText) return;
+        const ta = document.createElement('textarea');
+        ta.value = state.summaryText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copySpeedReportText.textContent = 'Copied!';
+          setTimeout(() => {
+            el.copySpeedReportText.textContent = 'Copy Summary';
+          }, 1500);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.copySpeedReportBtn.addEventListener('click', copySummary);
+
+      el.speedForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        probeTargetUrl();
+      });
+
+      el.presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          el.urlInput.value = btn.dataset.preset;
+          probeTargetUrl();
+        });
+      });
+
+      el.pageSizeMbInput.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        state.pageSizeMb = Number.isFinite(val) && val > 0 ? val : 1.2;
+        renderSimulator();
+      });
+
+      initTheme();
+      renderSimulator();
+      probeTargetUrl();
+    })();
+  </script>
+</body>
+</html>

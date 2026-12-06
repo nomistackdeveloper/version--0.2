@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit Converter — OryoHub</title>
+  <meta name="description" content="Convert Length, Weight, Temperature, Area, Volume, Speed, Digital Storage, and Time units instantly in your browser on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradUnit" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradUnit)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Unit Converter</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        Measurement &amp; Conversion Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Unit Converter
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Convert across 8 measurement categories with instant two-way input and full-table comparison.
+      </p>
+    </div>
+
+    <!-- Category Selector Pills -->
+    <nav aria-label="Unit categories" class="flex flex-wrap gap-2" id="categoryTabs">
+      <!-- Populated dynamically -->
+    </nav>
+
+    <!-- Primary Conversion Card -->
+    <section aria-label="Unit conversion workspace" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+        <h2 id="activeCategoryTitle" class="text-base font-bold text-slate-900 dark:text-white">Length Converter</h2>
+        <div class="flex items-center gap-2">
+          <button
+            id="clearBtn"
+            type="button"
+            class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+          >
+            Reset to 1
+          </button>
+        </div>
+      </div>
+
+      <!-- From / Swap / To Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+        <!-- FROM BOX (5 cols) -->
+        <div class="md:col-span-5 space-y-2">
+          <label for="fromValueInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">From</label>
+          <input
+            id="fromValueInput"
+            type="number"
+            step="any"
+            value="1"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl sm:text-2xl font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <select
+            id="fromUnitSelect"
+            aria-label="From unit"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+          ></select>
+        </div>
+
+        <!-- SWAP BUTTON (1 col) -->
+        <div class="md:col-span-1 flex justify-center md:pt-5">
+          <button
+            id="swapUnitsBtn"
+            type="button"
+            title="Swap units"
+            aria-label="Swap From and To units"
+            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-violet-600 text-white shadow-sm hover:scale-105 active:scale-95 transition-transform flex items-center justify-center cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- TO BOX (5 cols) -->
+        <div class="md:col-span-5 space-y-2">
+          <label for="toValueInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">To</label>
+          <input
+            id="toValueInput"
+            type="number"
+            step="any"
+            value="100"
+            class="w-full rounded-xl border border-blue-200/80 dark:border-blue-800/70 bg-blue-50/40 dark:bg-blue-950/30 px-4 py-3 text-xl sm:text-2xl font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <select
+            id="toUnitSelect"
+            aria-label="To unit"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+          ></select>
+        </div>
+      </div>
+
+      <!-- Formula Banner + Copy Result -->
+      <div class="rounded-xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Conversion Formula</span>
+          <p id="formulaDisplay" class="text-xs sm:text-sm font-mono font-semibold text-slate-700 dark:text-slate-200 mt-0.5 truncate">
+            1 Meter = 100 Centimeters
+          </p>
+        </div>
+
+        <button
+          id="copyResultBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white text-xs font-semibold shadow-sm transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="copyResultText">Copy Result</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- All Units Breakdown Grid -->
+    <section aria-label="All units comparison" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">All Equivalent Units</h3>
+        <span id="allUnitsSublabel" class="text-xs font-mono text-slate-400">Based on 1 Meter</span>
+      </div>
+
+      <div id="allUnitsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>Instant client-side unit conversion.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Unit Definitions (linear factors relative to each category's base unit, plus custom handlers for Temperature)
+      const CATEGORIES = {
+        length: {
+          label: 'Length',
+          defaultFrom: 'm',
+          defaultTo: 'cm',
+          units: {
+            mm: { name: 'Millimeter (mm)', symbol: 'mm', factor: 0.001 },
+            cm: { name: 'Centimeter (cm)', symbol: 'cm', factor: 0.01 },
+            m: { name: 'Meter (m)', symbol: 'm', factor: 1 },
+            km: { name: 'Kilometer (km)', symbol: 'km', factor: 1000 },
+            in: { name: 'Inch (in)', symbol: 'in', factor: 0.0254 },
+            ft: { name: 'Foot (ft)', symbol: 'ft', factor: 0.3048 },
+            yd: { name: 'Yard (yd)', symbol: 'yd', factor: 0.9144 },
+            mi: { name: 'Mile (mi)', symbol: 'mi', factor: 1609.344 }
+          }
+        },
+        weight: {
+          label: 'Weight / Mass',
+          defaultFrom: 'kg',
+          defaultTo: 'lb',
+          units: {
+            mg: { name: 'Milligram (mg)', symbol: 'mg', factor: 0.000001 },
+            g: { name: 'Gram (g)', symbol: 'g', factor: 0.001 },
+            kg: { name: 'Kilogram (kg)', symbol: 'kg', factor: 1 },
+            t: { name: 'Metric Ton (t)', symbol: 't', factor: 1000 },
+            oz: { name: 'Ounce (oz)', symbol: 'oz', factor: 0.028349523125 },
+            lb: { name: 'Pound (lb)', symbol: 'lb', factor: 0.45359237 },
+            st: { name: 'Stone (st)', symbol: 'st', factor: 6.35029318 }
+          }
+        },
+        temperature: {
+          label: 'Temperature',
+          defaultFrom: 'c',
+          defaultTo: 'f',
+          isTemperature: true,
+          units: {
+            c: { name: 'Celsius (°C)', symbol: '°C' },
+            f: { name: 'Fahrenheit (°F)', symbol: '°F' },
+            k: { name: 'Kelvin (K)', symbol: 'K' }
+          }
+        },
+        area: {
+          label: 'Area',
+          defaultFrom: 'sqm',
+          defaultTo: 'sqft',
+          units: {
+            sqcm: { name: 'Square Centimeter (cm²)', symbol: 'cm²', factor: 0.0001 },
+            sqm: { name: 'Square Meter (m²)', symbol: 'm²', factor: 1 },
+            sqkm: { name: 'Square Kilometer (km²)', symbol: 'km²', factor: 1000000 },
+            sqft: { name: 'Square Foot (ft²)', symbol: 'ft²', factor: 0.09290304 },
+            sqyd: { name: 'Square Yard (yd²)', symbol: 'yd²', factor: 0.83612736 },
+            acre: { name: 'Acre (ac)', symbol: 'ac', factor: 4046.8564224 },
+            ha: { name: 'Hectare (ha)', symbol: 'ha', factor: 10000 },
+            marla: { name: 'Marla (PK - 272.25 ft²)', symbol: 'Marla', factor: 25.29285264 },
+            kanal: { name: 'Kanal (20 Marla)', symbol: 'Kanal', factor: 505.8570528 }
+          }
+        },
+        volume: {
+          label: 'Volume',
+          defaultFrom: 'l',
+          defaultTo: 'gal',
+          units: {
+            ml: { name: 'Milliliter (mL)', symbol: 'mL', factor: 0.001 },
+            l: { name: 'Liter (L)', symbol: 'L', factor: 1 },
+            m3: { name: 'Cubic Meter (m³)', symbol: 'm³', factor: 1000 },
+            tsp: { name: 'US Teaspoon (tsp)', symbol: 'tsp', factor: 0.00492892 },
+            tbsp: { name: 'US Tablespoon (tbsp)', symbol: 'tbsp', factor: 0.0147868 },
+            cup: { name: 'US Cup (cup)', symbol: 'cup', factor: 0.236588 },
+            floz: { name: 'US Fluid Ounce (fl oz)', symbol: 'fl oz', factor: 0.0295735 },
+            gal: { name: 'US Gallon (gal)', symbol: 'gal', factor: 3.785411784 }
+          }
+        },
+        speed: {
+          label: 'Speed',
+          defaultFrom: 'kmh',
+          defaultTo: 'mph',
+          units: {
+            ms: { name: 'Meters / Second (m/s)', symbol: 'm/s', factor: 1 },
+            kmh: { name: 'Kilometers / Hour (km/h)', symbol: 'km/h', factor: 0.277777778 },
+            mph: { name: 'Miles / Hour (mph)', symbol: 'mph', factor: 0.44704 },
+            kn: { name: 'Knot (kn)', symbol: 'kn', factor: 0.514444 },
+            fps: { name: 'Feet / Second (ft/s)', symbol: 'ft/s', factor: 0.3048 }
+          }
+        },
+        storage: {
+          label: 'Digital Storage',
+          defaultFrom: 'gb',
+          defaultTo: 'mb',
+          units: {
+            b: { name: 'Byte (B)', symbol: 'B', factor: 1 },
+            kb: { name: 'Kilobyte (KB - 1024 B)', symbol: 'KB', factor: 1024 },
+            mb: { name: 'Megabyte (MB)', symbol: 'MB', factor: 1048576 },
+            gb: { name: 'Gigabyte (GB)', symbol: 'GB', factor: 1073741824 },
+            tb: { name: 'Terabyte (TB)', symbol: 'TB', factor: 1099511627776 },
+            pb: { name: 'Petabyte (PB)', symbol: 'PB', factor: 1125899906842624 }
+          }
+        },
+        time: {
+          label: 'Time',
+          defaultFrom: 'hr',
+          defaultTo: 'min',
+          units: {
+            ms: { name: 'Millisecond (ms)', symbol: 'ms', factor: 0.001 },
+            sec: { name: 'Second (s)', symbol: 's', factor: 1 },
+            min: { name: 'Minute (min)', symbol: 'min', factor: 60 },
+            hr: { name: 'Hour (hr)', symbol: 'hr', factor: 3600 },
+            day: { name: 'Day (d)', symbol: 'd', factor: 86400 },
+            wk: { name: 'Week (wk)', symbol: 'wk', factor: 604800 },
+            yr: { name: 'Year (365 days)', symbol: 'yr', factor: 31536000 }
+          }
+        }
+      };
+
+      const state = {
+        category: 'length',
+        fromUnit: 'm',
+        toUnit: 'cm',
+        fromValue: 1,
+        copyString: ''
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        categoryTabs: document.getElementById('categoryTabs'),
+        activeCategoryTitle: document.getElementById('activeCategoryTitle'),
+        clearBtn: document.getElementById('clearBtn'),
+
+        fromValueInput: document.getElementById('fromValueInput'),
+        toValueInput: document.getElementById('toValueInput'),
+        fromUnitSelect: document.getElementById('fromUnitSelect'),
+        toUnitSelect: document.getElementById('toUnitSelect'),
+        swapUnitsBtn: document.getElementById('swapUnitsBtn'),
+
+        formulaDisplay: document.getElementById('formulaDisplay'),
+        copyResultBtn: document.getElementById('copyResultBtn'),
+        copyResultText: document.getElementById('copyResultText'),
+        allUnitsSublabel: document.getElementById('allUnitsSublabel'),
+        allUnitsGrid: document.getElementById('allUnitsGrid')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function formatNumber(num) {
+        if (!Number.isFinite(num)) return '0';
+        if (num === 0) return '0';
+        const abs = Math.abs(num);
+        if (abs >= 1e12 || (abs < 1e-6 && abs > 0)) {
+          return num.toExponential(6).replace(/\.?0+e/, 'e');
+        }
+        return parseFloat(num.toPrecision(8)).toString();
+      }
+
+      function convertValue(val, fromKey, toKey, catKey) {
+        const cat = CATEGORIES[catKey];
+        if (!cat || !Number.isFinite(val)) return 0;
+
+        if (cat.isTemperature) {
+          let celsius = val;
+          if (fromKey === 'f') celsius = (val - 32) * (5 / 9);
+          else if (fromKey === 'k') celsius = val - 273.15;
+
+          if (toKey === 'c') return celsius;
+          if (toKey === 'f') return celsius * (9 / 5) + 32;
+          if (toKey === 'k') return celsius + 273.15;
+          return celsius;
+        }
+
+        const fromFactor = cat.units[fromKey].factor;
+        const toFactor = cat.units[toKey].factor;
+        return (val * fromFactor) / toFactor;
+      }
+
+      function renderCategoryTabs() {
+        el.categoryTabs.innerHTML = Object.entries(CATEGORIES)
+          .map(([key, cfg]) => {
+            const active = key === state.category;
+            const cls = active
+              ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 text-white shadow-xs cursor-pointer'
+              : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-400 dark:hover:border-sky-500 transition-colors cursor-pointer';
+            return `<button type="button" data-cat="${key}" class="${cls}">${cfg.label}</button>`;
+          })
+          .join('');
+
+        el.categoryTabs.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => selectCategory(btn.dataset.cat));
+        });
+      }
+
+      function selectCategory(catKey) {
+        state.category = catKey;
+        const cat = CATEGORIES[catKey];
+        state.fromUnit = cat.defaultFrom;
+        state.toUnit = cat.defaultTo;
+        state.fromValue = 1;
+        el.fromValueInput.value = '1';
+
+        el.activeCategoryTitle.textContent = `${cat.label} Converter`;
+
+        const optionsHtml = Object.entries(cat.units)
+          .map(([uKey, uObj]) => `<option value="${uKey}">${uObj.name}</option>`)
+          .join('');
+
+        el.fromUnitSelect.innerHTML = optionsHtml;
+        el.toUnitSelect.innerHTML = optionsHtml;
+        el.fromUnitSelect.value = state.fromUnit;
+        el.toUnitSelect.value = state.toUnit;
+
+        renderCategoryTabs();
+        updateFromLeft();
+      }
+
+      function updateFromLeft() {
+        const raw = parseFloat(el.fromValueInput.value);
+        state.fromValue = Number.isFinite(raw) ? raw : 0;
+        const converted = convertValue(state.fromValue, state.fromUnit, state.toUnit, state.category);
+        el.toValueInput.value = el.fromValueInput.value === '' ? '' : formatNumber(converted);
+        updateFormulaAndGrid();
+      }
+
+      function updateFromRight() {
+        const raw = parseFloat(el.toValueInput.value);
+        const rightVal = Number.isFinite(raw) ? raw : 0;
+        const reversed = convertValue(rightVal, state.toUnit, state.fromUnit, state.category);
+        state.fromValue = reversed;
+        el.fromValueInput.value = el.toValueInput.value === '' ? '' : formatNumber(reversed);
+        updateFormulaAndGrid();
+      }
+
+      function updateFormulaAndGrid() {
+        const cat = CATEGORIES[state.category];
+        const fromObj = cat.units[state.fromUnit];
+        const toObj = cat.units[state.toUnit];
+
+        const oneUnitConv = convertValue(1, state.fromUnit, state.toUnit, state.category);
+        el.formulaDisplay.textContent = `1 ${fromObj.symbol} = ${formatNumber(oneUnitConv)} ${toObj.symbol}`;
+
+        const currentConverted = convertValue(state.fromValue, state.fromUnit, state.toUnit, state.category);
+        state.copyString = `${formatNumber(state.fromValue)} ${fromObj.symbol} = ${formatNumber(currentConverted)} ${toObj.symbol} (OryoHub)`;
+
+        el.allUnitsSublabel.textContent = `Based on ${formatNumber(state.fromValue)} ${fromObj.symbol}`;
+
+        el.allUnitsGrid.innerHTML = Object.entries(cat.units)
+          .map(([uKey, uObj]) => {
+            const val = convertValue(state.fromValue, state.fromUnit, uKey, state.category);
+            const isTarget = uKey === state.toUnit;
+            const cardCls = isTarget
+              ? 'p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70'
+              : 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800';
+            return `
+              <div class="${cardCls}">
+                <span class="block text-[11px] font-semibold text-slate-400 truncate">${uObj.name}</span>
+                <span class="block text-sm sm:text-base font-bold font-mono text-slate-900 dark:text-white mt-1 truncate">
+                  ${formatNumber(val)} <span class="text-xs font-normal text-slate-500 dark:text-slate-400">${uObj.symbol}</span>
+                </span>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function copyResult() {
+        if (!state.copyString) return;
+        const ta = document.createElement('textarea');
+        ta.value = state.copyString;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copyResultText.textContent = 'Copied!';
+          setTimeout(() => {
+            el.copyResultText.textContent = 'Copy Result';
+          }, 1800);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.fromValueInput.addEventListener('input', updateFromLeft);
+      el.toValueInput.addEventListener('input', updateFromRight);
+
+      el.fromUnitSelect.addEventListener('change', (e) => {
+        state.fromUnit = e.target.value;
+        updateFromLeft();
+      });
+
+      el.toUnitSelect.addEventListener('change', (e) => {
+        state.toUnit = e.target.value;
+        updateFromLeft();
+      });
+
+      el.swapUnitsBtn.addEventListener('click', () => {
+        const temp = state.fromUnit;
+        state.fromUnit = state.toUnit;
+        state.toUnit = temp;
+        el.fromUnitSelect.value = state.fromUnit;
+        el.toUnitSelect.value = state.toUnit;
+        updateFromLeft();
+      });
+
+      el.clearBtn.addEventListener('click', () => {
+        el.fromValueInput.value = '1';
+        updateFromLeft();
+      });
+
+      el.copyResultBtn.addEventListener('click', copyResult);
+
+      // Initialize
+      initTheme();
+      selectCategory('length');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator — OryoHub</title>
+  <meta name="description" content="Calculate your exact age in years, months, and days, next birthday countdown, total days lived, and zodiac sign on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradAge" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradAge)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Age Calculator</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+        Date &amp; Time Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Age Calculator
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Find your exact age in years, months, and days, track your next birthday, and view life milestones.
+      </p>
+    </div>
+
+    <!-- Error / Status Notice -->
+    <div id="errorNotice" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-medium bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300">
+      Please select a valid birth date on or before the target date.
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Date Controls (5 cols) -->
+      <section aria-label="Date inputs" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Birth &amp; Target Dates</h2>
+          <button
+            id="todayBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            Set Target Today
+          </button>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="space-y-1.5">
+          <label for="dobInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Date of Birth
+          </label>
+          <input
+            id="dobInput"
+            type="date"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <!-- Age at Target Date -->
+        <div class="space-y-1.5">
+          <label for="targetDateInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Calculate Age As Of
+          </label>
+          <input
+            id="targetDateInput"
+            type="date"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="space-y-2 pt-1">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Quick Sample Birthdays
+          </span>
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              data-preset="1998-05-15"
+              class="preset-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              May 15, 1998
+            </button>
+            <button
+              type="button"
+              data-preset="2004-08-21"
+              class="preset-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              Aug 21, 2004
+            </button>
+            <button
+              type="button"
+              data-preset="2015-01-10"
+              class="preset-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              Jan 10, 2015
+            </button>
+          </div>
+        </div>
+
+        <!-- Copy Summary CTA -->
+        <div class="pt-2">
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySummaryText">Copy Age Summary</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Exact Age & Life Breakdown (7 cols) -->
+      <section aria-label="Calculated age results" class="lg:col-span-7 space-y-6">
+        <!-- Main Age Banner Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Exact Age Breakdown</span>
+            <span id="bornDayBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border border-violet-200/70 dark:border-violet-800/60">
+              Born on Monday
+            </span>
+          </div>
+
+          <!-- 3 Big Blocks: Years / Months / Days -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div class="rounded-2xl p-4 bg-gradient-to-br from-sky-500/10 to-blue-600/10 dark:from-sky-500/15 dark:to-blue-600/15 border border-blue-200/60 dark:border-blue-800/50 text-center">
+              <span id="yearsDisplay" class="block text-3xl sm:text-5xl font-extrabold font-mono text-blue-600 dark:text-sky-400">22</span>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Years</span>
+            </div>
+
+            <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-center">
+              <span id="monthsDisplay" class="block text-3xl sm:text-5xl font-extrabold font-mono text-slate-900 dark:text-white">3</span>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Months</span>
+            </div>
+
+            <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-center">
+              <span id="daysDisplay" class="block text-3xl sm:text-5xl font-extrabold font-mono text-slate-900 dark:text-white">9</span>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Days</span>
+            </div>
+          </div>
+
+          <!-- Next Birthday Countdown -->
+          <div class="rounded-xl p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Next Birthday</span>
+              <p id="nextBirthdayDate" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">August 21, 2027</p>
+            </div>
+            <div class="sm:text-right">
+              <span id="nextBirthdayCountdown" class="inline-block px-3 py-1 rounded-xl text-xs font-mono font-bold bg-blue-600 text-white">
+                264 days left
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total Time Lived & Profile Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Months</span>
+            <span id="totalMonthsDisplay" class="block text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">267</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Weeks</span>
+            <span id="totalWeeksDisplay" class="block text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">1,162</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Days</span>
+            <span id="totalDaysDisplay" class="block text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">8,137</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Hours</span>
+            <span id="totalHoursDisplay" class="block text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">195,288</span>
+          </div>
+        </div>
+
+        <!-- Zodiac & Generation Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center text-lg font-bold shrink-0">
+              ✦
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Western Zodiac</span>
+              <span id="zodiacDisplay" class="block text-sm sm:text-base font-bold text-slate-900 dark:text-white">Leo</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-sm font-mono font-bold shrink-0">
+              GEN
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Generation</span>
+              <span id="generationDisplay" class="block text-sm sm:text-base font-bold text-slate-900 dark:text-white">Gen Z</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>Calculated locally in your browser.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        dobInput: document.getElementById('dobInput'),
+        targetDateInput: document.getElementById('targetDateInput'),
+        todayBtn: document.getElementById('todayBtn'),
+        errorNotice: document.getElementById('errorNotice'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        copySummaryText: document.getElementById('copySummaryText'),
+
+        bornDayBadge: document.getElementById('bornDayBadge'),
+        yearsDisplay: document.getElementById('yearsDisplay'),
+        monthsDisplay: document.getElementById('monthsDisplay'),
+        daysDisplay: document.getElementById('daysDisplay'),
+        nextBirthdayDate: document.getElementById('nextBirthdayDate'),
+        nextBirthdayCountdown: document.getElementById('nextBirthdayCountdown'),
+
+        totalMonthsDisplay: document.getElementById('totalMonthsDisplay'),
+        totalWeeksDisplay: document.getElementById('totalWeeksDisplay'),
+        totalDaysDisplay: document.getElementById('totalDaysDisplay'),
+        totalHoursDisplay: document.getElementById('totalHoursDisplay'),
+        zodiacDisplay: document.getElementById('zodiacDisplay'),
+        generationDisplay: document.getElementById('generationDisplay'),
+        presetBtns: document.querySelectorAll('.preset-btn')
+      };
+
+      let latestSummary = '';
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function toInputDateString(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseInputDate(str) {
+        if (!str) return null;
+        const parts = str.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function getZodiacSign(month, day) {
+        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 'Aquarius';
+        if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return 'Pisces';
+        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 'Aries';
+        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 'Taurus';
+        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 'Gemini';
+        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 'Cancer';
+        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 'Leo';
+        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 'Virgo';
+        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 'Libra';
+        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 'Scorpio';
+        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 'Sagittarius';
+        return 'Capricorn';
+      }
+
+      function getGeneration(birthYear) {
+        if (birthYear <= 1945) return 'Silent Generation';
+        if (birthYear <= 1964) return 'Baby Boomers';
+        if (birthYear <= 1980) return 'Generation X';
+        if (birthYear <= 1996) return 'Millennials (Gen Y)';
+        if (birthYear <= 2012) return 'Generation Z';
+        return 'Generation Alpha';
+      }
+
+      function calculateAge() {
+        const dob = parseInputDate(el.dobInput.value);
+        const target = parseInputDate(el.targetDateInput.value);
+
+        if (!dob || !target || dob > target) {
+          el.errorNotice.classList.remove('hidden');
+          return;
+        }
+        el.errorNotice.classList.add('hidden');
+
+        // Exact years, months, days
+        let years = target.getFullYear() - dob.getFullYear();
+        let months = target.getMonth() - dob.getMonth();
+        let days = target.getDate() - dob.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+          days += prevMonthLastDay;
+        }
+
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        // Total elapsed time
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const utcDob = Date.UTC(dob.getFullYear(), dob.getMonth(), dob.getDate());
+        const utcTarget = Date.UTC(target.getFullYear(), target.getMonth(), target.getDate());
+        const totalDays = Math.floor((utcTarget - utcDob) / msPerDay);
+        const totalWeeks = Math.floor(totalDays / 7);
+        const totalMonths = Math.max(0, years * 12 + months);
+        const totalHours = totalDays * 24;
+
+        // Next birthday relative to target date
+        let nextBday = new Date(target.getFullYear(), dob.getMonth(), dob.getDate());
+        // Handle Feb 29 on non-leap years gracefully
+        if (dob.getMonth() === 1 && dob.getDate() === 29 && nextBday.getMonth() !== 1) {
+          nextBday = new Date(target.getFullYear(), 1, 28);
+        }
+        if (nextBday < target) {
+          nextBday = new Date(target.getFullYear() + 1, dob.getMonth(), dob.getDate());
+          if (dob.getMonth() === 1 && dob.getDate() === 29 && nextBday.getMonth() !== 1) {
+            nextBday = new Date(target.getFullYear() + 1, 1, 28);
+          }
+        }
+
+        const utcNextBday = Date.UTC(nextBday.getFullYear(), nextBday.getMonth(), nextBday.getDate());
+        const daysUntilBday = Math.round((utcNextBday - utcTarget) / msPerDay);
+
+        const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        el.bornDayBadge.textContent = `Born on ${dayNames[dob.getDay()]}`;
+
+        el.yearsDisplay.textContent = String(years);
+        el.monthsDisplay.textContent = String(months);
+        el.daysDisplay.textContent = String(days);
+
+        el.totalMonthsDisplay.textContent = totalMonths.toLocaleString();
+        el.totalWeeksDisplay.textContent = totalWeeks.toLocaleString();
+        el.totalDaysDisplay.textContent = totalDays.toLocaleString();
+        el.totalHoursDisplay.textContent = totalHours.toLocaleString();
+
+        el.nextBirthdayDate.textContent = nextBday.toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        });
+
+        el.nextBirthdayCountdown.textContent =
+          daysUntilBday === 0 ? 'Happy Birthday!' : `${daysUntilBday.toLocaleString()} ${daysUntilBday === 1 ? 'day' : 'days'} left`;
+
+        el.zodiacDisplay.textContent = getZodiacSign(dob.getMonth() + 1, dob.getDate());
+        el.generationDisplay.textContent = getGeneration(dob.getFullYear());
+
+        latestSummary = `Age (OryoHub): ${years} years, ${months} months, ${days} days (${totalDays.toLocaleString()} total days) | Next Birthday: ${el.nextBirthdayDate.textContent} (${el.nextBirthdayCountdown.textContent})`;
+      }
+
+      function copySummary() {
+        if (!latestSummary) return;
+        const ta = document.createElement('textarea');
+        ta.value = latestSummary;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copySummaryText.textContent = 'Copied to Clipboard!';
+          setTimeout(() => {
+            el.copySummaryText.textContent = 'Copy Age Summary';
+          }, 1800);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.dobInput.addEventListener('change', calculateAge);
+      el.dobInput.addEventListener('input', calculateAge);
+      el.targetDateInput.addEventListener('change', calculateAge);
+      el.targetDateInput.addEventListener('input', calculateAge);
+      el.copySummaryBtn.addEventListener('click', copySummary);
+
+      el.todayBtn.addEventListener('click', () => {
+        el.targetDateInput.value = toInputDateString(new Date());
+        calculateAge();
+      });
+
+      el.presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          el.dobInput.value = btn.dataset.preset;
+          calculateAge();
+        });
+      });
+
+      // Initialize defaults
+      initTheme();
+      const today = new Date();
+      el.targetDateInput.value = toInputDateString(today);
+      el.dobInput.value = '2004-08-21';
+      calculateAge();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Image to PDF Converter — Free Online PNG, JPG &amp; WebP to PDF | OryoHub</title>
+  <meta name="description" content="Convert and combine multiple PNG, JPEG, and WebP images into a single downloadable PDF document locally in your browser on OryoHub. Crop, zoom, preview pages, manage target PDF size, and export with zero server uploads." />
+  <meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, webp to pdf, crop image to pdf, combine images into pdf, free pdf converter, oryohub, client side pdf generator" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/image-to-pdf/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:url" content="https://oryohub.com/tools/image-to-pdf/" />
+  <meta property="og:title" content="Image to PDF Converter — Free Online PNG, JPG &amp; WebP to PDF | OryoHub" />
+  <meta property="og:description" content="Combine PNG, JPEG, and WebP images into a clean multi-page PDF right in your browser. Crop, zoom, preview, and export with zero file uploads." />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Image to PDF Converter — OryoHub" />
+  <meta name="twitter:description" content="Convert, crop, zoom, and preview PNG, JPG, and WebP images as a PDF locally in your browser with zero uploads." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Image to PDF Converter — OryoHub",
+      "url": "https://oryohub.com/tools/image-to-pdf/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Runs locally in browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "OryoHub",
+        "url": "https://oryohub.com"
+      }
+    }
+  </script>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+
+  <!-- Google AdSense Script (Uncomment when ready and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!--
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"
+  ></script>
+  -->
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    input[type="range"].oryo-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+
+    .dark input[type="range"].oryo-slider {
+      background: #334155;
+    }
+
+    input[type="range"].oryo-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].oryo-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].oryo-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 overflow-x-hidden">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-K94ZNMXV"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+    ></iframe>
+  </noscript>
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2 sm:gap-2.5 group focus:outline-none min-w-0">
+        <img
+          src="../../assets/images/logo.svg"
+          alt="OryoHub Logo"
+          class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105 shrink-0"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div style="display:none" class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 items-center justify-center p-1.5 shadow-sm shrink-0">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradPdf" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradPdf)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <span class="text-xs font-medium text-slate-400 dark:text-slate-500 truncate">/ Image to PDF</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span class="hidden sm:inline">All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-8">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+        Document &amp; Converter Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Image to PDF Converter
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Combine PNG, JPEG, and WebP images into a clean multi-page PDF locally in your browser—crop and zoom each page, manage PDF size safely, preview, and export with zero server uploads.
+      </p>
+    </div>
+
+    <!-- AdSense Portion 1: Top Banner Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored banner" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-center">
+      <p class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Advertisement</p>
+      <div class="min-h-[70px] flex items-center justify-center overflow-hidden">
+        <ins
+          class="adsbygoogle block w-full"
+          style="display:block"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="1111111111"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </section>
+    -->
+
+    <!-- 2-Column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+      <!-- Left Column: PDF Layout & Export Settings (5 cols) -->
+      <section aria-label="PDF export settings" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">PDF Settings</h2>
+          <button
+            id="resetSettingsBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline py-1 px-1.5 cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Upload Dropzone -->
+        <label
+          id="dropzoneLabel"
+          class="flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-sky-400 bg-slate-50/80 dark:bg-slate-950/60 text-center transition-colors cursor-pointer"
+        >
+          <svg class="w-8 h-8 text-blue-600 dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+            Tap to add images or drag &amp; drop
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">Select multiple PNG, JPG, or WEBP files</span>
+          <input id="imagesFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/*" multiple class="hidden" />
+        </label>
+
+        <!-- Page Size & Orientation -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pageSizeSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Page Size</label>
+            <select
+              id="pageSizeSelect"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="a4" selected>A4 (210 × 297 mm)</option>
+              <option value="letter">US Letter (8.5 × 11 in)</option>
+              <option value="fit">Fit to Image Size</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="orientationSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Orientation</label>
+            <select
+              id="orientationSelect"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="auto" selected>Auto (Match Image)</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Margin & Fit Mode -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="marginSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Page Margin</label>
+            <select
+              id="marginSelect"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="0">None (Full Bleed)</option>
+              <option value="10" selected>Small (10 mm)</option>
+              <option value="20">Medium (20 mm)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fitModeSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Image Scaling</label>
+            <select
+              id="fitModeSelect"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="contain" selected>Fit Inside Page (No Crop)</option>
+              <option value="cover">Fill Page (Crop Excess)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Smart PDF Target Size (MB / GB) with Quality Guardrails -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between gap-2">
+            <label for="targetSizeModeSelect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              PDF File Size Target
+            </label>
+            <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">Quality Guard Protected</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <select
+              id="targetSizeModeSelect"
+              class="sm:col-span-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="auto" selected>Auto (Best Quality)</option>
+              <option value="max_mb">Up To Size (MB)</option>
+              <option value="max_gb">Up To Size (GB)</option>
+            </select>
+
+            <div id="targetSizeInputWrap" class="sm:col-span-7 hidden items-center gap-2">
+              <input
+                id="targetSizeValueInput"
+                type="number"
+                min="0.2"
+                max="5000"
+                step="0.5"
+                value="5"
+                aria-label="Target PDF size"
+                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <span id="targetSizeUnitBadge" class="text-xs font-mono font-bold px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                MB
+              </span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            Keeps image clarity intact first. If a requested size is too small to preserve readable quality, the tool stops at the safe quality floor and notifies you rather than ruining your images.
+          </p>
+        </div>
+
+        <!-- Image Compression Quality -->
+        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <label for="pdfQualitySlider" class="font-semibold text-slate-700 dark:text-slate-200">Base Image Quality</label>
+            <span id="pdfQualityLabel" class="font-mono font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400">85%</span>
+          </div>
+          <input id="pdfQualitySlider" type="range" min="45" max="100" step="5" value="85" class="oryo-slider w-full" />
+          <div class="flex justify-between text-[10px] font-mono text-slate-400">
+            <span>45% (Safe Min)</span>
+            <span>85% (Balanced)</span>
+            <span>100% (Crisp)</span>
+          </div>
+        </div>
+
+        <!-- Output Filename -->
+        <div>
+          <label for="pdfFilenameInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">PDF File Name</label>
+          <div class="relative">
+            <input
+              id="pdfFilenameInput"
+              type="text"
+              value="oryohub-images"
+              placeholder="document-name"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3.5 pr-12 py-2.5 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-400">.pdf</span>
+          </div>
+        </div>
+
+        <!-- Preview & Generate/Download PDF CTAs -->
+        <div class="pt-1 space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              id="previewPdfBtn"
+              type="button"
+              disabled
+              class="w-full py-3 px-4 rounded-xl border border-blue-200 dark:border-sky-800/80 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/60 disabled:opacity-45 disabled:pointer-events-none text-blue-700 dark:text-sky-300 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span id="previewPdfText">Preview PDF</span>
+            </button>
+
+            <button
+              id="generatePdfBtn"
+              type="button"
+              disabled
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 disabled:opacity-45 disabled:pointer-events-none text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span id="generatePdfText">Download PDF</span>
+            </button>
+          </div>
+          <p id="statusMsgText" class="text-center text-xs font-mono text-slate-400">Add one or more images to begin.</p>
+        </div>
+      </section>
+
+      <!-- Right Column: Selected Pages Queue (7 cols) -->
+      <section aria-label="Selected image pages" class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">PDF Pages Queue</h2>
+            <span id="pageCountBadge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400">0 pages</span>
+          </div>
+
+          <button
+            id="clearAllImagesBtn"
+            type="button"
+            class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline py-1 px-1.5 cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+
+        <div id="pagesListContainer" class="space-y-3">
+          <div class="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            No images added yet. Upload PNG, JPEG, or WebP files on the left—each image becomes a page in your PDF.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- AdSense Portion 2: Bottom Content Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored placement" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-center">
+      <p class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Advertisement</p>
+      <div class="min-h-[80px] flex items-center justify-center overflow-hidden">
+        <ins
+          class="adsbygoogle block w-full"
+          style="display:block"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="2222222222"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </section>
+    -->
+
+    <!-- Trust & Usage FAQ Section (Below Workspace, Above Footer) -->
+    <section aria-labelledby="faqHeading" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-3.5">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+          Trust &amp; Help Center
+        </span>
+        <h2 id="faqHeading" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Clear answers about privacy, image quality, PDF file size control, mobile use, and document workflows.
+        </p>
+      </div>
+
+      <div id="faqAccordion" class="divide-y divide-slate-200/80 dark:divide-slate-800">
+        <!-- Q1: Open by default -->
+        <details open class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>1. Are my images saved anywhere or could my data leak or get lost?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            No. Everything runs 100% locally inside your own web browser. Your photos, documents, and generated PDFs are never uploaded to an external server, never stored in a database on OryoHub, and cannot be leaked from our servers. Because processing happens in your browser session, be sure to tap <strong>Download PDF</strong> before closing or refreshing the tab.
+          </p>
+        </details>
+
+        <!-- Q2 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>2. How many images can I add into one PDF at a time?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            There is no artificial page-count cap set by the tool—you can add one image or dozens of images into a single PDF. The practical limit depends on your device's available memory (RAM) and total image resolution. On phones or lower-RAM devices with very large high-resolution photos, adding images in batches keeps the browser fast and smooth.
+          </p>
+        </details>
+
+        <!-- Q3 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>3. Will image quality drop when converting images to PDF?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            You stay in control of clarity. Set <strong>Base Image Quality</strong> higher (such as 85%–100%) and choose <strong>Fit Inside Page (No Crop)</strong> with <strong>Fit to Image Size</strong> or A4/Letter to preserve crisp details. Lowering quality reduces file size, while our quality guardrails prevent extreme compression that would make text or photos unreadable.
+          </p>
+        </details>
+
+        <!-- Q4 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>4. Can I control the PDF file size (MB or GB), and how do the size limits work?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            Yes. Under <strong>PDF File Size Target</strong>, you can pick <strong>Auto (Best Quality)</strong> or set a target limit in <strong>MB</strong> or <strong>GB</strong>. The tool first optimizes safely while protecting image clarity—it will not crush your images into blurry ruins just to force an unrealistic tiny size. If a target size is smaller than what is possible at a healthy quality floor, it stops at the safe quality limit and lets you know.
+          </p>
+        </details>
+
+        <!-- Q5 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>5. Is this Image to PDF converter completely free to use?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            Yes, it is completely free to use with no sign-up or paywall required.
+          </p>
+        </details>
+
+        <!-- Q6 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>6. Does this tool work well on mobile phones?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            Yes. The layout is designed for mobile screens as well as tablets and desktops, with responsive controls, touch-friendly buttons, per-image crop and zoom editing, and a modal preview. Note that some mobile browsers open generated Blob PDFs in an external viewer or download manager rather than inside an inline frame—if the embedded frame looks blank on your phone, tap <strong>Open Tab</strong> or <strong>Download</strong> in the preview modal.
+          </p>
+        </details>
+
+        <!-- Q7 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>7. How does this tool work step by step?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            First, select or drag-and-drop your PNG, JPG, or WebP images. Second, reorder pages with the up/down arrows or tap <strong>Crop / Zoom</strong> on any image to frame it cleanly. Third, choose your page size, orientation, margins, quality, and optional MB/GB target. Finally, tap <strong>Preview PDF</strong> to inspect your document or <strong>Download PDF</strong> to save it.
+          </p>
+        </details>
+
+        <!-- Q8 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>8. Can I use this for school, college, and other documents?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            Yes. Students, teachers, and everyday users commonly use it to bundle handwritten assignments, lecture notes, textbook snapshots, certificates, receipts, forms, and scanned document pages into one organized PDF. Always check your institution or portal's specific upload rules (such as page order, file size limits, or official formatting requirements) before submitting.
+          </p>
+        </details>
+
+        <!-- Q9 -->
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white select-none">
+            <span>9. What should I do if I add the wrong photo by mistake?</span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-mono shrink-0 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-2">
+            No problem at all. In the <strong>PDF Pages Queue</strong>, tap the red <strong>✕</strong> button on any unwanted image to remove just that page, use <strong>↑ / ↓</strong> to fix page order, tap <strong>Crop / Zoom</strong> to adjust framing, or tap <strong>Clear All</strong> to start fresh. You can also tap <strong>Preview PDF</strong> anytime to double-check every page before downloading.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Crop & Zoom Modal -->
+  <div
+    id="imageCropModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cropModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-2xl max-h-[92vh] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="cropModalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+            Crop &amp; Zoom Image
+          </h3>
+          <p id="cropModalSubtitle" class="text-[11px] font-mono text-slate-400 truncate">
+            Drag box or corners to crop • Adjust zoom
+          </p>
+        </div>
+        <button
+          id="closeCropModalBtn"
+          type="button"
+          aria-label="Close crop and zoom editor"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold leading-none cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 overflow-y-auto space-y-4">
+        <!-- Zoom & Aspect Ratio Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="cropZoomSlider" class="font-semibold text-slate-700 dark:text-slate-200">Zoom Level</label>
+              <span id="cropZoomLabel" class="font-mono font-bold text-blue-600 dark:text-sky-400">100%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="zoomOutBtn"
+                type="button"
+                title="Zoom Out"
+                class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold cursor-pointer"
+              >
+                −
+              </button>
+              <input id="cropZoomSlider" type="range" min="100" max="300" step="5" value="100" class="oryo-slider flex-1" />
+              <button
+                id="zoomInBtn"
+                type="button"
+                title="Zoom In"
+                class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold cursor-pointer"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Crop Aspect</span>
+            <div class="flex flex-wrap gap-1.5" id="aspectRatioButtons">
+              <button type="button" data-ratio="free" class="crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white cursor-pointer">Free</button>
+              <button type="button" data-ratio="1" class="crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">1:1</button>
+              <button type="button" data-ratio="1.4142" class="crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">A4</button>
+              <button type="button" data-ratio="1.3333" class="crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">4:3</button>
+              <button type="button" data-ratio="1.7777" class="crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">16:9</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Crop Stage -->
+        <div
+          id="cropStage"
+          class="relative w-full h-72 sm:h-96 rounded-xl bg-slate-950 overflow-hidden flex items-center justify-center select-none touch-none border border-slate-800"
+        >
+          <div id="cropCanvasWrap" class="relative inline-block max-w-full max-h-full">
+            <img
+              id="cropTargetImage"
+              src=""
+              alt="Crop preview"
+              draggable="false"
+              class="block max-h-72 sm:max-h-96 max-w-full w-auto h-auto object-contain pointer-events-none select-none"
+            />
+            <!-- Crop Selection Box -->
+            <div
+              id="cropSelectionBox"
+              class="absolute border-2 border-sky-400 bg-sky-400/10 shadow-[0_0_0_9999px_rgba(2,6,23,0.58)] cursor-move"
+              style="left: 10%; top: 10%; width: 80%; height: 80%;"
+            >
+              <!-- Resize Handle (Bottom-Right) -->
+              <div
+                id="cropResizeHandle"
+                title="Drag to resize crop"
+                class="absolute -right-2.5 -bottom-2.5 w-6 h-6 rounded-full bg-sky-500 border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white cursor-nwse-resize"
+              >
+                ↘
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <button
+          id="resetCropBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
+        >
+          Reset Crop &amp; Zoom
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="cancelCropBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            id="applyCropBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm cursor-pointer"
+          >
+            Apply Crop &amp; Zoom
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Preview Modal -->
+  <div
+    id="pdfPreviewModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="previewModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-4xl h-[88vh] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="previewModalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+            PDF Preview
+          </h3>
+          <p id="previewMetaText" class="text-[11px] font-mono text-slate-400 truncate">
+            Generated locally in browser
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            id="openPreviewNewTabLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+          >
+            Open Tab
+          </a>
+          <button
+            id="modalDownloadBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
+          >
+            Download
+          </button>
+          <button
+            id="closePreviewModalBtn"
+            type="button"
+            aria-label="Close PDF preview"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold leading-none cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Viewer -->
+      <div class="flex-1 bg-slate-100 dark:bg-slate-950 relative overflow-hidden">
+        <iframe
+          id="pdfPreviewFrame"
+          title="Generated PDF Preview"
+          class="w-full h-full border-0 bg-white"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-8">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>100% client-side PDF generation — images never leave your device.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        pages: [], // { id, name, sizeBytes, width, height, dataUrl, originalDataUrl, originalWidth, originalHeight }
+        nextId: 1,
+        previewBlobUrl: null,
+        previewFilename: 'oryohub-images.pdf',
+        crop: {
+          pageIndex: -1,
+          zoom: 1, // 1.0 to 3.0
+          aspectRatio: null, // null = free, or number
+          // Normalized [0..1] box relative to displayed image bounds
+          x: 0.1,
+          y: 0.1,
+          w: 0.8,
+          h: 0.8,
+          dragMode: null, // 'move' | 'resize' | null
+          startX: 0,
+          startY: 0,
+          startBox: null
+        }
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        resetSettingsBtn: document.getElementById('resetSettingsBtn'),
+
+        dropzoneLabel: document.getElementById('dropzoneLabel'),
+        imagesFileInput: document.getElementById('imagesFileInput'),
+        pageSizeSelect: document.getElementById('pageSizeSelect'),
+        orientationSelect: document.getElementById('orientationSelect'),
+        marginSelect: document.getElementById('marginSelect'),
+        fitModeSelect: document.getElementById('fitModeSelect'),
+
+        targetSizeModeSelect: document.getElementById('targetSizeModeSelect'),
+        targetSizeInputWrap: document.getElementById('targetSizeInputWrap'),
+        targetSizeValueInput: document.getElementById('targetSizeValueInput'),
+        targetSizeUnitBadge: document.getElementById('targetSizeUnitBadge'),
+
+        pdfQualitySlider: document.getElementById('pdfQualitySlider'),
+        pdfQualityLabel: document.getElementById('pdfQualityLabel'),
+        pdfFilenameInput: document.getElementById('pdfFilenameInput'),
+
+        previewPdfBtn: document.getElementById('previewPdfBtn'),
+        previewPdfText: document.getElementById('previewPdfText'),
+        generatePdfBtn: document.getElementById('generatePdfBtn'),
+        generatePdfText: document.getElementById('generatePdfText'),
+        statusMsgText: document.getElementById('statusMsgText'),
+
+        pageCountBadge: document.getElementById('pageCountBadge'),
+        clearAllImagesBtn: document.getElementById('clearAllImagesBtn'),
+        pagesListContainer: document.getElementById('pagesListContainer'),
+
+        // Crop Modal
+        imageCropModal: document.getElementById('imageCropModal'),
+        cropModalTitle: document.getElementById('cropModalTitle'),
+        cropModalSubtitle: document.getElementById('cropModalSubtitle'),
+        closeCropModalBtn: document.getElementById('closeCropModalBtn'),
+        cancelCropBtn: document.getElementById('cancelCropBtn'),
+        resetCropBtn: document.getElementById('resetCropBtn'),
+        applyCropBtn: document.getElementById('applyCropBtn'),
+        cropZoomSlider: document.getElementById('cropZoomSlider'),
+        cropZoomLabel: document.getElementById('cropZoomLabel'),
+        zoomInBtn: document.getElementById('zoomInBtn'),
+        zoomOutBtn: document.getElementById('zoomOutBtn'),
+        cropCanvasWrap: document.getElementById('cropCanvasWrap'),
+        cropTargetImage: document.getElementById('cropTargetImage'),
+        cropSelectionBox: document.getElementById('cropSelectionBox'),
+        cropResizeHandle: document.getElementById('cropResizeHandle'),
+
+        // Preview Modal
+        pdfPreviewModal: document.getElementById('pdfPreviewModal'),
+        previewModalTitle: document.getElementById('previewModalTitle'),
+        previewMetaText: document.getElementById('previewMetaText'),
+        openPreviewNewTabLink: document.getElementById('openPreviewNewTabLink'),
+        modalDownloadBtn: document.getElementById('modalDownloadBtn'),
+        closePreviewModalBtn: document.getElementById('closePreviewModalBtn'),
+        pdfPreviewFrame: document.getElementById('pdfPreviewFrame')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getSanitizedFilename() {
+        const rawName = (el.pdfFilenameInput.value || 'oryohub-images')
+          .trim()
+          .replace(/\.pdf$/i, '')
+          .replace(/[^a-zA-Z0-9_-]+/g, '-') || 'oryohub-images';
+        return `${rawName}.pdf`;
+      }
+
+      function revokePreviewUrl() {
+        if (state.previewBlobUrl) {
+          try {
+            URL.revokeObjectURL(state.previewBlobUrl);
+          } catch (_) {}
+          state.previewBlobUrl = null;
+        }
+      }
+
+      function readImageFile(file) {
+        return new Promise((resolve) => {
+          if (!file || !file.type.startsWith('image/')) {
+            resolve(null);
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = String(ev.target.result || '');
+            const img = new Image();
+            img.onload = () => {
+              const w = img.naturalWidth || img.width || 800;
+              const h = img.naturalHeight || img.height || 600;
+              resolve({
+                id: state.nextId++,
+                name: file.name,
+                sizeBytes: file.size,
+                width: w,
+                height: h,
+                dataUrl,
+                originalDataUrl: dataUrl,
+                originalWidth: w,
+                originalHeight: h
+              });
+            };
+            img.onerror = () => resolve(null);
+            img.src = dataUrl;
+          };
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+
+        el.statusMsgText.textContent = `Loading ${files.length} image(s)...`;
+        const loaded = await Promise.all(files.map(readImageFile));
+        const valid = loaded.filter(Boolean);
+
+        state.pages.push(...valid);
+        renderPagesQueue();
+      }
+
+      function renderPagesQueue() {
+        const count = state.pages.length;
+        el.pageCountBadge.textContent = `${count} ${count === 1 ? 'page' : 'pages'}`;
+        el.generatePdfBtn.disabled = count === 0;
+        el.previewPdfBtn.disabled = count === 0;
+        el.statusMsgText.textContent = count > 0
+          ? `Ready to edit, preview, or export ${count} ${count === 1 ? 'page' : 'pages'}.`
+          : 'Add one or more images to begin.';
+
+        if (count === 0) {
+          el.pagesListContainer.innerHTML = `
+            <div class="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              No images added yet. Upload PNG, JPEG, or WebP files on the left—each image becomes a page in your PDF.
+            </div>
+          `;
+          return;
+        }
+
+        el.pagesListContainer.innerHTML = state.pages
+          .map(
+            (page, idx) => `
+              <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="flex items-center gap-3 min-w-0 w-full sm:w-auto">
+                  <span class="w-6 h-6 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                    ${idx + 1}
+                  </span>
+                  <img
+                    src="${page.dataUrl}"
+                    alt="${escapeHtml(page.name)}"
+                    class="w-12 h-12 rounded-lg object-cover border border-slate-200 dark:border-slate-700 bg-white shrink-0"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">${escapeHtml(page.name)}</p>
+                    <p class="text-[11px] font-mono text-slate-400 mt-0.5 truncate">${page.width} × ${page.height} px • ${formatBytes(page.sizeBytes)}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0 flex-wrap">
+                  <button
+                    type="button"
+                    data-edit-idx="${idx}"
+                    title="Crop or zoom image"
+                    class="edit-page-btn px-2.5 py-1.5 rounded-lg border border-blue-200 dark:border-sky-800/70 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-sky-300 text-xs font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/50 cursor-pointer"
+                  >
+                    Crop / Zoom
+                  </button>
+                  <button
+                    type="button"
+                    data-move-up="${idx}"
+                    ${idx === 0 ? 'disabled' : ''}
+                    title="Move page up"
+                    class="move-up-btn px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-xs font-bold disabled:opacity-35 hover:border-blue-500 cursor-pointer"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    data-move-down="${idx}"
+                    ${idx === count - 1 ? 'disabled' : ''}
+                    title="Move page down"
+                    class="move-down-btn px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-xs font-bold disabled:opacity-35 hover:border-blue-500 cursor-pointer"
+                  >
+                    ↓
+                  </button>
+                  <button
+                    type="button"
+                    data-remove-idx="${idx}"
+                    title="Remove page"
+                    class="remove-page-btn px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-bold text-xs cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+
+        el.pagesListContainer.querySelectorAll('.edit-page-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openCropModal(Number(btn.dataset.editIdx));
+          });
+        });
+
+        el.pagesListContainer.querySelectorAll('.move-up-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.moveUp);
+            if (idx <= 0) return;
+            const tmp = state.pages[idx - 1];
+            state.pages[idx - 1] = state.pages[idx];
+            state.pages[idx] = tmp;
+            renderPagesQueue();
+          });
+        });
+
+        el.pagesListContainer.querySelectorAll('.move-down-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.moveDown);
+            if (idx >= state.pages.length - 1) return;
+            const tmp = state.pages[idx + 1];
+            state.pages[idx + 1] = state.pages[idx];
+            state.pages[idx] = tmp;
+            renderPagesQueue();
+          });
+        });
+
+        el.pagesListContainer.querySelectorAll('.remove-page-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.removeIdx);
+            state.pages.splice(idx, 1);
+            renderPagesQueue();
+          });
+        });
+      }
+
+      // Crop & Zoom Modal Logic
+      function updateCropVisuals() {
+        el.cropZoomSlider.value = String(Math.round(state.crop.zoom * 100));
+        el.cropZoomLabel.textContent = `${Math.round(state.crop.zoom * 100)}%`;
+        el.cropTargetImage.style.transform = `scale(${state.crop.zoom})`;
+        el.cropTargetImage.style.transformOrigin = 'center center';
+
+        el.cropSelectionBox.style.left = `${(state.crop.x * 100).toFixed(2)}%`;
+        el.cropSelectionBox.style.top = `${(state.crop.y * 100).toFixed(2)}%`;
+        el.cropSelectionBox.style.width = `${(state.crop.w * 100).toFixed(2)}%`;
+        el.cropSelectionBox.style.height = `${(state.crop.h * 100).toFixed(2)}%`;
+      }
+
+      function setZoom(newZoom) {
+        const clamped = Math.min(3, Math.max(1, Number(newZoom) || 1));
+        state.crop.zoom = clamped;
+        updateCropVisuals();
+      }
+
+      function resetCropState() {
+        state.crop.zoom = 1;
+        state.crop.aspectRatio = null;
+        state.crop.x = 0.08;
+        state.crop.y = 0.08;
+        state.crop.w = 0.84;
+        state.crop.h = 0.84;
+
+        document.querySelectorAll('.crop-ratio-btn').forEach((btn) => {
+          const isFree = btn.dataset.ratio === 'free';
+          btn.className = isFree
+            ? 'crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white cursor-pointer'
+            : 'crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+        });
+
+        updateCropVisuals();
+      }
+
+      function openCropModal(pageIndex) {
+        const page = state.pages[pageIndex];
+        if (!page) return;
+        state.crop.pageIndex = pageIndex;
+        el.cropModalTitle.textContent = `Crop & Zoom — ${page.name}`;
+        el.cropModalSubtitle.textContent = `Current: ${page.width} × ${page.height} px • Drag selection or resize handle`;
+        el.cropTargetImage.src = page.originalDataUrl || page.dataUrl;
+        resetCropState();
+
+        el.imageCropModal.classList.remove('hidden');
+        el.imageCropModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeCropModal() {
+        el.imageCropModal.classList.add('hidden');
+        el.imageCropModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        state.crop.pageIndex = -1;
+        state.crop.dragMode = null;
+      }
+
+      function applyCropAndZoom() {
+        const idx = state.crop.pageIndex;
+        const page = state.pages[idx];
+        if (!page) return;
+
+        const srcImg = new Image();
+        srcImg.onload = () => {
+          const natW = srcImg.naturalWidth || page.originalWidth || page.width;
+          const natH = srcImg.naturalHeight || page.originalHeight || page.height;
+          const zoom = state.crop.zoom || 1;
+
+          // Account for centered zoom scale around center (0.5, 0.5)
+          const visibleSpan = 1 / zoom;
+          const visOriginX = 0.5 - visibleSpan / 2;
+          const visOriginY = 0.5 - visibleSpan / 2;
+
+          const normX = Math.max(0, Math.min(1, visOriginX + state.crop.x * visibleSpan));
+          const normY = Math.max(0, Math.min(1, visOriginY + state.crop.y * visibleSpan));
+          const normW = Math.max(0.05, Math.min(1 - normX, state.crop.w * visibleSpan));
+          const normH = Math.max(0.05, Math.min(1 - normY, state.crop.h * visibleSpan));
+
+          const sx = Math.round(normX * natW);
+          const sy = Math.round(normY * natH);
+          const sw = Math.max(16, Math.round(normW * natW));
+          const sh = Math.max(16, Math.round(normH * natH));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = sw;
+          canvas.height = sh;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(srcImg, sx, sy, sw, sh, 0, 0, sw, sh);
+
+          const editedDataUrl = canvas.toDataURL('image/png');
+          const approxBytes = Math.round((editedDataUrl.length - 'data:image/png;base64,'.length) * 0.75);
+
+          page.dataUrl = editedDataUrl;
+          page.width = sw;
+          page.height = sh;
+          page.sizeBytes = Math.max(1024, approxBytes);
+
+          closeCropModal();
+          renderPagesQueue();
+          el.statusMsgText.textContent = `Updated page ${idx + 1} (${sw} × ${sh} px).`;
+        };
+        srcImg.src = page.originalDataUrl || page.dataUrl;
+      }
+
+      // Pointer drag/resize inside crop box
+      function startCropInteraction(e, mode) {
+        e.preventDefault();
+        e.stopPropagation();
+        const pt = e.touches ? e.touches[0] : e;
+        state.crop.dragMode = mode;
+        state.crop.startX = pt.clientX;
+        state.crop.startY = pt.clientY;
+        state.crop.startBox = {
+          x: state.crop.x,
+          y: state.crop.y,
+          w: state.crop.w,
+          h: state.crop.h
+        };
+      }
+
+      function moveCropInteraction(e) {
+        if (!state.crop.dragMode || !state.crop.startBox) return;
+        const rect = el.cropTargetImage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = (pt.clientX - state.crop.startX) / rect.width;
+        const dy = (pt.clientY - state.crop.startY) / rect.height;
+        const sb = state.crop.startBox;
+        const minSize = 0.12;
+
+        if (state.crop.dragMode === 'move') {
+          state.crop.x = Math.max(0, Math.min(1 - sb.w, sb.x + dx));
+          state.crop.y = Math.max(0, Math.min(1 - sb.h, sb.y + dy));
+        } else if (state.crop.dragMode === 'resize') {
+          let newW = Math.max(minSize, Math.min(1 - sb.x, sb.w + dx));
+          let newH = Math.max(minSize, Math.min(1 - sb.y, sb.h + dy));
+
+          if (state.crop.aspectRatio) {
+            const targetRatio = state.crop.aspectRatio * (rect.height / rect.width);
+            newH = newW / targetRatio;
+            if (sb.y + newH > 1) {
+              newH = 1 - sb.y;
+              newW = newH * targetRatio;
+            }
+            if (sb.x + newW > 1) {
+              newW = 1 - sb.x;
+              newH = newW / targetRatio;
+            }
+          }
+
+          state.crop.w = Math.max(minSize, newW);
+          state.crop.h = Math.max(minSize, newH);
+        }
+
+        updateCropVisuals();
+      }
+
+      function endCropInteraction() {
+        state.crop.dragMode = null;
+        state.crop.startBox = null;
+      }
+
+      function normalizeImageToJpeg(page, quality, maxDimPx = null) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            let targetW = page.width;
+            let targetH = page.height;
+
+            if (maxDimPx && (targetW > maxDimPx || targetH > maxDimPx)) {
+              const scale = Math.min(maxDimPx / targetW, maxDimPx / targetH);
+              targetW = Math.max(120, Math.round(targetW * scale));
+              targetH = Math.max(120, Math.round(targetH * scale));
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(page.dataUrl);
+          img.src = page.dataUrl;
+        });
+      }
+
+      async function renderDocAtConfig(quality, maxDimPx) {
+        const { jsPDF } = window.jspdf;
+        const pageSizeMode = el.pageSizeSelect.value;
+        const orientMode = el.orientationSelect.value;
+        const marginMm = Number(el.marginSelect.value) || 0;
+        const fitMode = el.fitModeSelect.value;
+
+        let doc = null;
+
+        for (let i = 0; i < state.pages.length; i++) {
+          const page = state.pages[i];
+          const jpegData = await normalizeImageToJpeg(page, quality, maxDimPx);
+
+          const isLandscapeImg = page.width > page.height;
+          const pageOrient =
+            orientMode === 'auto'
+              ? isLandscapeImg
+                ? 'landscape'
+                : 'portrait'
+              : orientMode;
+
+          if (pageSizeMode === 'fit') {
+            const pxToMm = 25.4 / 96;
+            const wMm = Math.max(20, page.width * pxToMm + marginMm * 2);
+            const hMm = Math.max(20, page.height * pxToMm + marginMm * 2);
+
+            if (i === 0) {
+              doc = new jsPDF({
+                orientation: wMm > hMm ? 'landscape' : 'portrait',
+                unit: 'mm',
+                format: [wMm, hMm]
+              });
+            } else {
+              doc.addPage([wMm, hMm], wMm > hMm ? 'landscape' : 'portrait');
+            }
+
+            doc.addImage(
+              jpegData,
+              'JPEG',
+              marginMm,
+              marginMm,
+              wMm - marginMm * 2,
+              hMm - marginMm * 2,
+              undefined,
+              'FAST'
+            );
+          } else {
+            if (i === 0) {
+              doc = new jsPDF({
+                orientation: pageOrient,
+                unit: 'mm',
+                format: pageSizeMode
+              });
+            } else {
+              doc.addPage(pageSizeMode, pageOrient);
+            }
+
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+            const availW = Math.max(10, pageW - marginMm * 2);
+            const availH = Math.max(10, pageH - marginMm * 2);
+
+            const imgRatio = page.width / page.height;
+            const boxRatio = availW / availH;
+
+            let drawW = availW;
+            let drawH = availH;
+
+            if (fitMode === 'contain') {
+              if (imgRatio > boxRatio) {
+                drawW = availW;
+                drawH = availW / imgRatio;
+              } else {
+                drawH = availH;
+                drawW = availH * imgRatio;
+              }
+            } else {
+              if (imgRatio > boxRatio) {
+                drawH = availH;
+                drawW = availH * imgRatio;
+              } else {
+                drawW = availW;
+                drawH = availW / imgRatio;
+              }
+            }
+
+            const x = marginMm + (availW - drawW) / 2;
+            const y = marginMm + (availH - drawH) / 2;
+
+            doc.addImage(jpegData, 'JPEG', x, y, drawW, drawH, undefined, 'FAST');
+          }
+        }
+
+        return doc;
+      }
+
+      function getTargetLimitBytes() {
+        const mode = el.targetSizeModeSelect.value;
+        if (mode === 'auto') return null;
+        const val = Number(el.targetSizeValueInput.value);
+        if (!Number.isFinite(val) || val <= 0) return null;
+        return mode === 'max_gb' ? val * 1024 * 1024 * 1024 : val * 1024 * 1024;
+      }
+
+      async function buildPdfDocumentWithSizeGuard() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          throw new Error('PDF library still loading');
+        }
+
+        const baseQuality = Math.min(1, Math.max(0.45, (Number(el.pdfQualitySlider.value) || 85) / 100));
+        const targetBytes = getTargetLimitBytes();
+
+        // Auto mode: single pass at user-selected base quality & full resolution
+        if (!targetBytes) {
+          const doc = await renderDocAtConfig(baseQuality, null);
+          return {
+            doc,
+            note: 'Best quality mode'
+          };
+        }
+
+        // Guardrailed search: never go below 0.52 JPEG quality or 1100px max dimension
+        const qualitySteps = [
+          baseQuality,
+          Math.min(baseQuality, 0.78),
+          Math.min(baseQuality, 0.68),
+          Math.min(baseQuality, 0.58),
+          0.52
+        ].filter((q, i, arr) => q >= 0.45 && arr.indexOf(q) === i).sort((a, b) => b - a);
+
+        const dimSteps = [null, 2200, 1600, 1200];
+
+        let bestDoc = null;
+        let bestBlob = null;
+        let hitTarget = false;
+
+        for (const dim of dimSteps) {
+          for (const q of qualitySteps) {
+            const candidateDoc = await renderDocAtConfig(q, dim);
+            const candidateBlob = candidateDoc.output('blob');
+            bestDoc = candidateDoc;
+            bestBlob = candidateBlob;
+
+            if (candidateBlob.size <= targetBytes) {
+              hitTarget = true;
+              break;
+            }
+          }
+          if (hitTarget) break;
+        }
+
+        if (hitTarget) {
+          return {
+            doc: bestDoc,
+            blob: bestBlob,
+            note: `Fit within target (${formatBytes(bestBlob.size)}) with quality protected`
+          };
+        }
+
+        return {
+          doc: bestDoc,
+          blob: bestBlob,
+          note: `Capped at safe quality floor (${formatBytes(bestBlob ? bestBlob.size : 0)}) to protect image clarity`
+        };
+      }
+
+      async function previewPdf() {
+        if (!state.pages.length) return;
+
+        el.previewPdfBtn.disabled = true;
+        el.generatePdfBtn.disabled = true;
+        el.previewPdfText.textContent = 'Preparing...';
+        el.statusMsgText.textContent = 'Generating live PDF preview...';
+
+        try {
+          const built = await buildPdfDocumentWithSizeGuard();
+          const filename = getSanitizedFilename();
+          const blob = built.blob || built.doc.output('blob');
+
+          revokePreviewUrl();
+          const url = URL.createObjectURL(blob);
+          state.previewBlobUrl = url;
+          state.previewFilename = filename;
+
+          el.previewModalTitle.textContent = `Preview — ${filename}`;
+          el.previewMetaText.textContent = `${state.pages.length} ${state.pages.length === 1 ? 'page' : 'pages'} • ${formatBytes(blob.size)} • ${built.note}`;
+          el.openPreviewNewTabLink.href = url;
+          el.pdfPreviewFrame.src = url;
+
+          el.pdfPreviewModal.classList.remove('hidden');
+          el.pdfPreviewModal.classList.add('flex');
+          document.body.classList.add('overflow-hidden');
+
+          el.statusMsgText.textContent = `${built.note} — ${filename}`;
+        } catch (err) {
+          el.statusMsgText.textContent = 'Could not preview PDF. Please check your image files or library connection.';
+        } finally {
+          el.previewPdfBtn.disabled = state.pages.length === 0;
+          el.generatePdfBtn.disabled = state.pages.length === 0;
+          el.previewPdfText.textContent = 'Preview PDF';
+        }
+      }
+
+      function closePreviewModal() {
+        el.pdfPreviewModal.classList.add('hidden');
+        el.pdfPreviewModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        el.pdfPreviewFrame.src = 'about:blank';
+      }
+
+      async function generateAndDownloadPdf() {
+        if (!state.pages.length) return;
+
+        el.generatePdfBtn.disabled = true;
+        el.previewPdfBtn.disabled = true;
+        el.generatePdfText.textContent = 'Building PDF...';
+        el.statusMsgText.textContent = 'Rendering pages in browser...';
+
+        try {
+          const built = await buildPdfDocumentWithSizeGuard();
+          const filename = getSanitizedFilename();
+          built.doc.save(filename);
+          el.statusMsgText.textContent = `Downloaded ${filename} (${built.note}).`;
+        } catch (err) {
+          el.statusMsgText.textContent = 'Could not generate PDF. Please check your image files.';
+        } finally {
+          el.generatePdfBtn.disabled = state.pages.length === 0;
+          el.previewPdfBtn.disabled = state.pages.length === 0;
+          el.generatePdfText.textContent = 'Download PDF';
+        }
+      }
+
+      // Sync target size UI
+      function syncTargetSizeUI() {
+        const mode = el.targetSizeModeSelect.value;
+        if (mode === 'auto') {
+          el.targetSizeInputWrap.classList.add('hidden');
+          el.targetSizeInputWrap.classList.remove('flex');
+        } else {
+          el.targetSizeInputWrap.classList.remove('hidden');
+          el.targetSizeInputWrap.classList.add('flex');
+          el.targetSizeUnitBadge.textContent = mode === 'max_gb' ? 'GB' : 'MB';
+        }
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.targetSizeModeSelect.addEventListener('change', syncTargetSizeUI);
+      el.previewPdfBtn.addEventListener('click', previewPdf);
+      el.generatePdfBtn.addEventListener('click', generateAndDownloadPdf);
+
+      el.closePreviewModalBtn.addEventListener('click', closePreviewModal);
+      el.modalDownloadBtn.addEventListener('click', generateAndDownloadPdf);
+
+      el.pdfPreviewModal.addEventListener('click', (e) => {
+        if (e.target === el.pdfPreviewModal) {
+          closePreviewModal();
+        }
+      });
+
+      // Crop Modal Events
+      el.closeCropModalBtn.addEventListener('click', closeCropModal);
+      el.cancelCropBtn.addEventListener('click', closeCropModal);
+      el.resetCropBtn.addEventListener('click', resetCropState);
+      el.applyCropBtn.addEventListener('click', applyCropAndZoom);
+
+      el.imageCropModal.addEventListener('click', (e) => {
+        if (e.target === el.imageCropModal) {
+          closeCropModal();
+        }
+      });
+
+      el.cropZoomSlider.addEventListener('input', (e) => {
+        setZoom(Number(e.target.value) / 100);
+      });
+
+      el.zoomInBtn.addEventListener('click', () => {
+        setZoom(state.crop.zoom + 0.15);
+      });
+
+      el.zoomOutBtn.addEventListener('click', () => {
+        setZoom(state.crop.zoom - 0.15);
+      });
+
+      document.querySelectorAll('.crop-ratio-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.ratio;
+          state.crop.aspectRatio = val === 'free' ? null : Number(val);
+
+          document.querySelectorAll('.crop-ratio-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white cursor-pointer'
+              : 'crop-ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+          });
+
+          if (state.crop.aspectRatio) {
+            const rect = el.cropTargetImage.getBoundingClientRect();
+            if (rect.width && rect.height) {
+              const targetRatio = state.crop.aspectRatio * (rect.height / rect.width);
+              let h = state.crop.w / targetRatio;
+              let w = state.crop.w;
+              if (state.crop.y + h > 1) {
+                h = 1 - state.crop.y;
+                w = h * targetRatio;
+              }
+              if (state.crop.x + w > 1) {
+                w = 1 - state.crop.x;
+                h = w / targetRatio;
+              }
+              state.crop.w = Math.max(0.12, w);
+              state.crop.h = Math.max(0.12, h);
+              updateCropVisuals();
+            }
+          }
+        });
+      });
+
+      el.cropSelectionBox.addEventListener('mousedown', (e) => startCropInteraction(e, 'move'));
+      el.cropSelectionBox.addEventListener('touchstart', (e) => startCropInteraction(e, 'move'), { passive: false });
+
+      el.cropResizeHandle.addEventListener('mousedown', (e) => startCropInteraction(e, 'resize'));
+      el.cropResizeHandle.addEventListener('touchstart', (e) => startCropInteraction(e, 'resize'), { passive: false });
+
+      window.addEventListener('mousemove', moveCropInteraction);
+      window.addEventListener('touchmove', moveCropInteraction, { passive: false });
+      window.addEventListener('mouseup', endCropInteraction);
+      window.addEventListener('touchend', endCropInteraction);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!el.imageCropModal.classList.contains('hidden')) {
+            closeCropModal();
+          } else if (!el.pdfPreviewModal.classList.contains('hidden')) {
+            closePreviewModal();
+          }
+        }
+      });
+
+      el.imagesFileInput.addEventListener('change', (e) => {
+        if (e.target.files) {
+          handleFiles(e.target.files);
+          e.target.value = '';
+        }
+      });
+
+      el.dropzoneLabel.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        el.dropzoneLabel.classList.add('border-blue-500');
+      });
+
+      el.dropzoneLabel.addEventListener('dragleave', () => {
+        el.dropzoneLabel.classList.remove('border-blue-500');
+      });
+
+      el.dropzoneLabel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        el.dropzoneLabel.classList.remove('border-blue-500');
+        if (e.dataTransfer && e.dataTransfer.files) {
+          handleFiles(e.dataTransfer.files);
+        }
+      });
+
+      el.pdfQualitySlider.addEventListener('input', (e) => {
+        el.pdfQualityLabel.textContent = `${e.target.value}%`;
+      });
+
+      el.clearAllImagesBtn.addEventListener('click', () => {
+        state.pages = [];
+        revokePreviewUrl();
+        renderPagesQueue();
+      });
+
+      el.resetSettingsBtn.addEventListener('click', () => {
+        el.pageSizeSelect.value = 'a4';
+        el.orientationSelect.value = 'auto';
+        el.marginSelect.value = '10';
+        el.fitModeSelect.value = 'contain';
+        el.targetSizeModeSelect.value = 'auto';
+        el.targetSizeValueInput.value = '5';
+        syncTargetSizeUI();
+        el.pdfQualitySlider.value = '85';
+        el.pdfQualityLabel.textContent = '85%';
+        el.pdfFilenameInput.value = 'oryohub-images';
+      });
+
+      window.addEventListener('beforeunload', revokePreviewUrl);
+
+      initTheme();
+      syncTargetSizeUI();
+      renderPagesQueue();
+    })();
+  </script>
+</body>
+</html>

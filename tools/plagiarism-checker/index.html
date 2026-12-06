@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plagiarism Checker — OryoHub</title>
+  <meta name="description" content="Check text overlap, phrase similarity, and sentence-level matches between your draft and reference sources locally in your browser on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradPlag" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradPlag)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Plagiarism Checker</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="sampleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+        >
+          Try Sample
+        </button>
+
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span class="hidden sm:inline">All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+        Text &amp; Writing Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Plagiarism Checker
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Compare your text against reference or source material to detect matching phrases, sentence similarity, and originality score.
+      </p>
+    </div>
+
+    <!-- Summary Score Bar -->
+    <section aria-label="Similarity summary" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Matched / Overlap</span>
+        <span id="similarityScoreDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-rose-600 dark:text-rose-400 mt-1">0%</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Unique / Original</span>
+        <span id="uniqueScoreDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-1">100%</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Flagged Sentences</span>
+        <span id="flaggedCountDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400 mt-1">0</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Your Word Count</span>
+        <span id="wordCountDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">0</span>
+      </div>
+    </section>
+
+    <!-- 2-Column Text Inputs -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Your Text -->
+      <section aria-label="Text to check" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label for="sourceTextInput" class="text-sm font-bold text-slate-900 dark:text-white">Your Text (Draft)</label>
+          <div class="flex items-center gap-2">
+            <label class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">
+              Upload .txt
+              <input id="draftFileInput" type="file" accept=".txt,.md,text/plain" class="hidden" />
+            </label>
+            <button id="clearDraftBtn" type="button" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">Clear</button>
+          </div>
+        </div>
+        <textarea
+          id="sourceTextInput"
+          rows="8"
+          placeholder="Paste or type the text you want to check for similarity..."
+          class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
+        ></textarea>
+      </section>
+
+      <!-- Reference / Source Text -->
+      <section aria-label="Reference source text" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label for="referenceTextInput" class="text-sm font-bold text-slate-900 dark:text-white">Reference / Source Text</label>
+          <div class="flex items-center gap-2">
+            <label class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">
+              Upload .txt
+              <input id="refFileInput" type="file" accept=".txt,.md,text/plain" class="hidden" />
+            </label>
+            <button id="clearRefBtn" type="button" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">Clear</button>
+          </div>
+        </div>
+        <textarea
+          id="referenceTextInput"
+          rows="8"
+          placeholder="Paste reference articles, books, notes, or source text to compare against..."
+          class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
+        ></textarea>
+      </section>
+    </div>
+
+    <!-- Controls & Highlighted Report -->
+    <section aria-label="Similarity report" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Sentence &amp; Phrase Report</h2>
+
+          <div class="flex items-center gap-2 text-xs">
+            <label for="ngramSelect" class="font-semibold text-slate-500 dark:text-slate-400">Phrase Length:</label>
+            <select
+              id="ngramSelect"
+              class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="3">3 words</option>
+              <option value="4" selected>4 words</option>
+              <option value="5">5 words</option>
+              <option value="6">6 words</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="checkNowBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+          >
+            Check Similarity
+          </button>
+          <button
+            id="copyReportBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+          >
+            <span id="copyReportText">Copy Report</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Highlighted Sentences Box -->
+      <div id="highlightedReportBox" class="rounded-xl p-4 bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        Enter text in both boxes above to see matched and unique sentences highlighted here.
+      </div>
+    </section>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>100% local browser text comparison — no data uploaded.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SAMPLE_DRAFT =
+        'Web applications can run completely in the browser without sending user files to a remote server. ' +
+        'By combining clean user interfaces with fast client-side logic, developers can build responsive tools quickly. ' +
+        'This calculator helps writers spot overlapping phrases before publishing their final article.';
+
+      const SAMPLE_REF =
+        'Modern web applications can run completely in the browser without sending files to a remote server. ' +
+        'Developers often build fast client-side utilities that work offline and load in milliseconds. ' +
+        'Checking overlapping phrases before publishing helps improve clarity and originality.';
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        sampleBtn: document.getElementById('sampleBtn'),
+
+        similarityScoreDisplay: document.getElementById('similarityScoreDisplay'),
+        uniqueScoreDisplay: document.getElementById('uniqueScoreDisplay'),
+        flaggedCountDisplay: document.getElementById('flaggedCountDisplay'),
+        wordCountDisplay: document.getElementById('wordCountDisplay'),
+
+        sourceTextInput: document.getElementById('sourceTextInput'),
+        referenceTextInput: document.getElementById('referenceTextInput'),
+        draftFileInput: document.getElementById('draftFileInput'),
+        refFileInput: document.getElementById('refFileInput'),
+        clearDraftBtn: document.getElementById('clearDraftBtn'),
+        clearRefBtn: document.getElementById('clearRefBtn'),
+
+        ngramSelect: document.getElementById('ngramSelect'),
+        checkNowBtn: document.getElementById('checkNowBtn'),
+        copyReportBtn: document.getElementById('copyReportBtn'),
+        copyReportText: document.getElementById('copyReportText'),
+        highlightedReportBox: document.getElementById('highlightedReportBox')
+      };
+
+      let latestReportText = '';
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function tokenizeWords(text) {
+        const matches = text.toLowerCase().match(/[a-z0-9']+/g);
+        return matches || [];
+      }
+
+      function buildNgramSet(words, n) {
+        const set = new Set();
+        if (words.length < n) return set;
+        for (let i = 0; i <= words.length - n; i++) {
+          set.add(words.slice(i, i + n).join(' '));
+        }
+        return set;
+      }
+
+      function splitSentences(text) {
+        const parts = text.match(/[^.!?]+[.!?]*\s*/g);
+        return parts ? parts.filter((s) => s.trim().length > 0) : [];
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function analyzeSimilarity() {
+        const draftText = el.sourceTextInput.value.trim();
+        const refText = el.referenceTextInput.value.trim();
+        const n = Math.max(2, Math.min(8, Number(el.ngramSelect.value) || 4));
+
+        const draftWords = tokenizeWords(draftText);
+        const refWords = tokenizeWords(refText);
+
+        el.wordCountDisplay.textContent = draftWords.length.toLocaleString();
+
+        if (!draftText || !refText || draftWords.length === 0 || refWords.length === 0) {
+          el.similarityScoreDisplay.textContent = '0%';
+          el.uniqueScoreDisplay.textContent = '100%';
+          el.flaggedCountDisplay.textContent = '0';
+          el.highlightedReportBox.innerHTML = draftText
+            ? `<span class="text-slate-600 dark:text-slate-300">${escapeHtml(draftText)}</span> <span class="block text-xs text-slate-400 mt-2">Add reference text on the right to compare matches.</span>`
+            : 'Enter text in both boxes above to see matched and unique sentences highlighted here.';
+          latestReportText = '';
+          return;
+        }
+
+        const effectiveN = Math.min(n, draftWords.length, refWords.length);
+        const refNgrams = buildNgramSet(refWords, effectiveN);
+
+        // Count how many draft words participate in a matching n-gram
+        const matchedWordIndices = new Set();
+        if (draftWords.length >= effectiveN && refNgrams.size > 0) {
+          for (let i = 0; i <= draftWords.length - effectiveN; i++) {
+            const gram = draftWords.slice(i, i + effectiveN).join(' ');
+            if (refNgrams.has(gram)) {
+              for (let k = 0; k < effectiveN; k++) {
+                matchedWordIndices.add(i + k);
+              }
+            }
+          }
+        }
+
+        // Also compute word-set Jaccard overlap for short texts
+        const draftSet = new Set(draftWords);
+        const refSet = new Set(refWords);
+        let sharedWords = 0;
+        draftSet.forEach((w) => {
+          if (refSet.has(w)) sharedWords++;
+        });
+        const jaccardPct = draftSet.size > 0 ? Math.round((sharedWords / draftSet.size) * 100) : 0;
+
+        const ngramPct = draftWords.length > 0 ? Math.round((matchedWordIndices.size / draftWords.length) * 100) : 0;
+        const matchedPct = Math.min(100, draftWords.length >= effectiveN ? ngramPct : jaccardPct);
+        const uniquePct = Math.max(0, 100 - matchedPct);
+
+        // Sentence-level analysis
+        const sentences = splitSentences(draftText);
+        let flaggedCount = 0;
+
+        const renderedSentences = sentences.map((sentence) => {
+          const sWords = tokenizeWords(sentence);
+          if (sWords.length === 0) return escapeHtml(sentence);
+
+          const sNgrams = buildNgramSet(sWords, Math.min(effectiveN, sWords.length));
+          let hitCount = 0;
+          sNgrams.forEach((g) => {
+            if (refNgrams.has(g)) hitCount++;
+          });
+
+          const ratio = sNgrams.size > 0 ? hitCount / sNgrams.size : 0;
+          const isMatched = (sWords.length >= effectiveN && ratio >= 0.34) || (sWords.length < effectiveN && sWords.every((w) => refSet.has(w)) && sWords.length >= 3);
+
+          if (isMatched) {
+            flaggedCount++;
+            return `<mark class="px-1 py-0.5 rounded bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border-b-2 border-rose-500">${escapeHtml(sentence)}</mark>`;
+          }
+          return `<span>${escapeHtml(sentence)}</span>`;
+        });
+
+        el.similarityScoreDisplay.textContent = `${matchedPct}%`;
+        el.uniqueScoreDisplay.textContent = `${uniquePct}%`;
+        el.flaggedCountDisplay.textContent = String(flaggedCount);
+        el.highlightedReportBox.innerHTML = renderedSentences.join(' ');
+
+        latestReportText =
+          `Plagiarism Check Report (OryoHub): Matched/Overlap ${matchedPct}% | Unique ${uniquePct}% | ` +
+          `Flagged Sentences ${flaggedCount}/${sentences.length} | Phrase Length ${effectiveN} words`;
+      }
+
+      function handleFileUpload(file, targetTextarea) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          targetTextarea.value = String(e.target.result || '');
+          analyzeSimilarity();
+        };
+        reader.readAsText(file);
+      }
+
+      function copyReport() {
+        if (!latestReportText) return;
+        const ta = document.createElement('textarea');
+        ta.value = latestReportText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copyReportText.textContent = 'Copied!';
+          setTimeout(() => {
+            el.copyReportText.textContent = 'Copy Report';
+          }, 1600);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.checkNowBtn.addEventListener('click', analyzeSimilarity);
+      el.sourceTextInput.addEventListener('input', analyzeSimilarity);
+      el.referenceTextInput.addEventListener('input', analyzeSimilarity);
+      el.ngramSelect.addEventListener('change', analyzeSimilarity);
+      el.copyReportBtn.addEventListener('click', copyReport);
+
+      el.sampleBtn.addEventListener('click', () => {
+        el.sourceTextInput.value = SAMPLE_DRAFT;
+        el.referenceTextInput.value = SAMPLE_REF;
+        analyzeSimilarity();
+      });
+
+      el.clearDraftBtn.addEventListener('click', () => {
+        el.sourceTextInput.value = '';
+        el.draftFileInput.value = '';
+        analyzeSimilarity();
+      });
+
+      el.clearRefBtn.addEventListener('click', () => {
+        el.referenceTextInput.value = '';
+        el.refFileInput.value = '';
+        analyzeSimilarity();
+      });
+
+      el.draftFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFileUpload(e.target.files[0], el.sourceTextInput);
+        }
+      });
+
+      el.refFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFileUpload(e.target.files[0], el.referenceTextInput);
+        }
+      });
+
+      initTheme();
+      analyzeSimilarity();
+    })();
+  </script>
+</body>
+</html>

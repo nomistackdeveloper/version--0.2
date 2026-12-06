@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Caption Builder — OryoHub</title>
+  <meta name="description" content="Generate engaging social media captions, hooks, and hashtag sets for Instagram, TikTok, LinkedIn, X, and YouTube locally in your browser on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradCap" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradCap)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ AI Caption Builder</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span class="hidden sm:inline">All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+        Social &amp; Content Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        AI Caption Builder
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Craft platform-ready captions, hooks, call-to-actions, and hashtags locally in your browser with zero external API keys.
+      </p>
+    </div>
+
+    <!-- 2-Column Builder -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Caption Inputs (5 cols) -->
+      <section aria-label="Caption builder inputs" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Caption Settings</h2>
+          <button
+            id="resetBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Platform -->
+        <div class="space-y-1.5">
+          <label for="platformSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Platform
+          </label>
+          <select
+            id="platformSelect"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+          >
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok / Reels</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="x">X / Threads</option>
+            <option value="youtube">YouTube Community / Shorts</option>
+          </select>
+        </div>
+
+        <!-- Tone / Style -->
+        <div class="space-y-1.5">
+          <label for="toneSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Tone &amp; Style
+          </label>
+          <select
+            id="toneSelect"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+          >
+            <option value="punchy">Punchy &amp; Bold</option>
+            <option value="story">Story &amp; Authentic</option>
+            <option value="value">Educational &amp; Tips</option>
+            <option value="cta">Promotional &amp; CTA</option>
+            <option value="minimal">Minimal &amp; Clean</option>
+          </select>
+        </div>
+
+        <!-- Topic / What is the post about -->
+        <div class="space-y-1.5">
+          <label for="topicInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Post Topic or Key Message
+          </label>
+          <textarea
+            id="topicInput"
+            rows="3"
+            placeholder="e.g. Launching a new free browser tool for developers..."
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
+          >Building fast, free browser utilities that solve everyday workflow problems</textarea>
+        </div>
+
+        <!-- Optional CTA & Options -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div>
+            <label for="ctaInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              Call to Action <span class="normal-case font-normal text-slate-400">(Optional)</span>
+            </label>
+            <input
+              id="ctaInput"
+              type="text"
+              value="Try it out and share your feedback in the comments."
+              placeholder="e.g. Link in bio, drop a comment, save for later..."
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <label class="flex items-center justify-between gap-3 pt-1 cursor-pointer">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Include Smart Hashtags</span>
+            <input id="hashtagsCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-blue-600 cursor-pointer" />
+          </label>
+
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Include Emojis</span>
+            <input id="emojisCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-blue-600 cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Generate Button -->
+        <div class="pt-1">
+          <button
+            id="generateCaptionsBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Generate Captions</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Generated Variations & Saved (7 cols) -->
+      <section aria-label="Generated caption variations" class="lg:col-span-7 space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Caption Variations</h2>
+            <span id="platformLimitBadge" class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400">Instagram</span>
+          </div>
+
+          <div id="captionsList" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Saved Captions -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Saved Captions</h3>
+              <span id="savedCaptionsCount" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+            </div>
+            <button
+              id="clearSavedCaptionsBtn"
+              type="button"
+              class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+            >
+              Clear Saved
+            </button>
+          </div>
+
+          <div id="savedCaptionsList" class="space-y-2.5">
+            <p class="text-xs text-slate-400 italic">Click "Save" on any caption card above to bookmark it here.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>100% local caption generator — no API key needed.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PLATFORM_META = {
+        instagram: { label: 'Instagram', limit: 2200, defaultTags: ['#CreatorLife', '#BuildInPublic', '#DigitalTools', '#ContentCreator'] },
+        tiktok: { label: 'TikTok / Reels', limit: 2200, defaultTags: ['#FYP', '#Reels', '#TechTips', '#CreatorEconomy'] },
+        linkedin: { label: 'LinkedIn', limit: 3000, defaultTags: ['#SoftwareEngineering', '#ProductDevelopment', '#Productivity', '#Growth'] },
+        x: { label: 'X / Threads', limit: 280, defaultTags: ['#BuildInPublic', '#WebDev', '#Tech'] },
+        youtube: { label: 'YouTube', limit: 5000, defaultTags: ['#Shorts', '#Tech', '#Tutorial', '#Creator'] }
+      };
+
+      const state = {
+        platform: 'instagram',
+        tone: 'punchy',
+        topic: 'Building fast, free browser utilities that solve everyday workflow problems',
+        cta: 'Try it out and share your feedback in the comments.',
+        includeHashtags: true,
+        includeEmojis: true,
+        drafts: [],
+        saved: []
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+
+        platformSelect: document.getElementById('platformSelect'),
+        toneSelect: document.getElementById('toneSelect'),
+        topicInput: document.getElementById('topicInput'),
+        ctaInput: document.getElementById('ctaInput'),
+        hashtagsCheckbox: document.getElementById('hashtagsCheckbox'),
+        emojisCheckbox: document.getElementById('emojisCheckbox'),
+        generateCaptionsBtn: document.getElementById('generateCaptionsBtn'),
+
+        platformLimitBadge: document.getElementById('platformLimitBadge'),
+        captionsList: document.getElementById('captionsList'),
+        savedCaptionsCount: document.getElementById('savedCaptionsCount'),
+        clearSavedCaptionsBtn: document.getElementById('clearSavedCaptionsBtn'),
+        savedCaptionsList: document.getElementById('savedCaptionsList')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function extractKeywords(topic) {
+        const stop = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'your', 'into', 'about', 'are', 'but', 'not', 'you', 'all', 'can', 'has', 'have', 'was', 'were', 'will', 'just', 'more', 'out', 'get', 'how']);
+        const words = (topic.toLowerCase().match(/[a-z0-9]{3,}/g) || [])
+          .filter((w) => !stop.has(w));
+        return Array.from(new Set(words)).slice(0, 3);
+      }
+
+      function buildHashtagLine() {
+        if (!state.includeHashtags) return '';
+        const meta = PLATFORM_META[state.platform] || PLATFORM_META.instagram;
+        const kws = extractKeywords(state.topic).map((w) => `#${w.charAt(0).toUpperCase() + w.slice(1)}`);
+        const merged = Array.from(new Set([...kws, ...meta.defaultTags]));
+        const maxTags = state.platform === 'x' ? 2 : 5;
+        return merged.slice(0, maxTags).join(' ');
+      }
+
+      function generateVariations() {
+        const topic = state.topic.trim() || 'Sharing a quick update today';
+        const cleanTopic = topic.replace(/[.!?]+$/, '');
+        const cta = state.cta.trim();
+        const tagLine = buildHashtagLine();
+        const e = state.includeEmojis;
+
+        const hooks = {
+          punchy: [
+            `${e ? '⚡ ' : ''}Stop overcomplicating it: ${cleanTopic}.`,
+            `${e ? '🔥 ' : ''}Here is the real deal about ${cleanTopic.toLowerCase()}.`,
+            `${e ? '🚀 ' : ''}Ship fast, keep it simple — ${cleanTopic.toLowerCase()}.`
+          ],
+          story: [
+            `${e ? '💭 ' : ''}Behind the scenes: I’ve been thinking a lot about ${cleanTopic.toLowerCase()}.`,
+            `${e ? '🌱 ' : ''}Every project starts small. Today’s focus: ${cleanTopic}.`,
+            `${e ? '✨ ' : ''}A quick honest note on ${cleanTopic.toLowerCase()}.`
+          ],
+          value: [
+            `${e ? '📌 ' : ''}3 things to keep in mind when ${cleanTopic.toLowerCase()}: clarity, speed, and consistency.`,
+            `${e ? '💡 ' : ''}Quick takeaway: ${cleanTopic}.`,
+            `${e ? '🧠 ' : ''}Save this if you care about ${cleanTopic.toLowerCase()}.`
+          ],
+          cta: [
+            `${e ? '🎯 ' : ''}Ready to level up? ${cleanTopic}.`,
+            `${e ? '📣 ' : ''}Big focus right now: ${cleanTopic}.`,
+            `${e ? '👉 ' : ''}Don’t miss this: ${cleanTopic}.`
+          ],
+          minimal: [
+            `${cleanTopic}.`,
+            `${cleanTopic.toLowerCase()}.`,
+            `${cleanTopic} — kept simple.`
+          ]
+        };
+
+        const chosenHooks = hooks[state.tone] || hooks.punchy;
+        const isShortLimit = state.platform === 'x';
+
+        state.drafts = chosenHooks.map((hook, idx) => {
+          const parts = [hook];
+          if (!isShortLimit && cta) {
+            parts.push(cta);
+          } else if (isShortLimit && cta && (hook + ' ' + cta).length <= 220) {
+            parts.push(cta);
+          }
+          if (tagLine) {
+            parts.push(tagLine);
+          }
+          let text = parts.join('\n\n');
+          if (isShortLimit && text.length > 280) {
+            text = `${hook}${tagLine ? ' ' + tagLine : ''}`.slice(0, 280);
+          }
+          return {
+            id: `draft-${idx + 1}`,
+            label: `Option ${idx + 1}`,
+            text
+          };
+        });
+
+        renderDrafts();
+      }
+
+      function renderDrafts() {
+        const meta = PLATFORM_META[state.platform] || PLATFORM_META.instagram;
+        el.platformLimitBadge.textContent = `${meta.label} • Max ${meta.limit} chars`;
+
+        el.captionsList.innerHTML = state.drafts
+          .map((d) => {
+            const charCount = d.text.length;
+            const overLimit = charCount > meta.limit;
+            return `
+              <article class="rounded-xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">${d.label}</span>
+                  <span class="text-xs font-mono ${overLimit ? 'text-rose-600 font-bold' : 'text-slate-400'}">${charCount} / ${meta.limit}</span>
+                </div>
+
+                <textarea
+                  data-draft-id="${d.id}"
+                  rows="4"
+                  class="draft-edit-area w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
+                >${escapeHtml(d.text)}</textarea>
+
+                <div class="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    data-save-id="${d.id}"
+                    class="save-draft-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    data-copy-id="${d.id}"
+                    class="copy-draft-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
+                  >
+                    Copy Caption
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        el.captionsList.querySelectorAll('.draft-edit-area').forEach((ta) => {
+          ta.addEventListener('input', (e) => {
+            const item = state.drafts.find((x) => x.id === e.target.dataset.draftId);
+            if (item) item.text = e.target.value;
+          });
+        });
+
+        el.captionsList.querySelectorAll('.copy-draft-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = state.drafts.find((x) => x.id === btn.dataset.copyId);
+            if (!item) return;
+            copyText(item.text, () => {
+              const prev = btn.textContent;
+              btn.textContent = 'Copied!';
+              setTimeout(() => {
+                btn.textContent = prev;
+              }, 1400);
+            });
+          });
+        });
+
+        el.captionsList.querySelectorAll('.save-draft-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = state.drafts.find((x) => x.id === btn.dataset.saveId);
+            if (!item || !item.text.trim()) return;
+            if (!state.saved.includes(item.text)) {
+              state.saved.unshift(item.text);
+              renderSavedCaptions();
+            }
+            const prev = btn.textContent;
+            btn.textContent = 'Saved ✓';
+            setTimeout(() => {
+              btn.textContent = prev;
+            }, 1300);
+          });
+        });
+      }
+
+      function renderSavedCaptions() {
+        el.savedCaptionsCount.textContent = String(state.saved.length);
+        if (!state.saved.length) {
+          el.savedCaptionsList.innerHTML =
+            '<p class="text-xs text-slate-400 italic">Click "Save" on any caption card above to bookmark it here.</p>';
+          return;
+        }
+
+        el.savedCaptionsList.innerHTML = state.saved
+          .map(
+            (cap, idx) => `
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line flex-1">${escapeHtml(cap)}</p>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-saved-copy="${idx}"
+                    class="saved-copy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200 cursor-pointer"
+                  >
+                    Copy
+                  </button>
+                  <button
+                    type="button"
+                    data-saved-del="${idx}"
+                    class="saved-del-btn px-2 py-1 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+
+        el.savedCaptionsList.querySelectorAll('.saved-copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const txt = state.saved[Number(btn.dataset.savedCopy)];
+            copyText(txt, () => {
+              const prev = btn.textContent;
+              btn.textContent = 'Copied';
+              setTimeout(() => {
+                btn.textContent = prev;
+              }, 1300);
+            });
+          });
+        });
+
+        el.savedCaptionsList.querySelectorAll('.saved-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.saved.splice(Number(btn.dataset.savedDel), 1);
+            renderSavedCaptions();
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function copyText(text, onDone) {
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          if (typeof onDone === 'function') onDone();
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.generateCaptionsBtn.addEventListener('click', generateVariations);
+
+      el.platformSelect.addEventListener('change', (e) => {
+        state.platform = e.target.value;
+        generateVariations();
+      });
+
+      el.toneSelect.addEventListener('change', (e) => {
+        state.tone = e.target.value;
+        generateVariations();
+      });
+
+      el.topicInput.addEventListener('input', (e) => {
+        state.topic = e.target.value;
+        generateVariations();
+      });
+
+      el.ctaInput.addEventListener('input', (e) => {
+        state.cta = e.target.value;
+        generateVariations();
+      });
+
+      el.hashtagsCheckbox.addEventListener('change', (e) => {
+        state.includeHashtags = e.target.checked;
+        generateVariations();
+      });
+
+      el.emojisCheckbox.addEventListener('change', (e) => {
+        state.includeEmojis = e.target.checked;
+        generateVariations();
+      });
+
+      el.clearSavedCaptionsBtn.addEventListener('click', () => {
+        state.saved = [];
+        renderSavedCaptions();
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        state.platform = 'instagram';
+        state.tone = 'punchy';
+        state.topic = 'Building fast, free browser utilities that solve everyday workflow problems';
+        state.cta = 'Try it out and share your feedback in the comments.';
+        state.includeHashtags = true;
+        state.includeEmojis = true;
+
+        el.platformSelect.value = 'instagram';
+        el.toneSelect.value = 'punchy';
+        el.topicInput.value = state.topic;
+        el.ctaInput.value = state.cta;
+        el.hashtagsCheckbox.checked = true;
+        el.emojisCheckbox.checked = true;
+
+        generateVariations();
+      });
+
+      initTheme();
+      renderSavedCaptions();
+      generateVariations();
+    })();
+  </script>
+</body>
+</html>

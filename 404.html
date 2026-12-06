@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - Page Not Found</title>
+  <title>404 — Page Not Found</title>
   <link rel="icon" href="assets/images/icon.png">
   <link rel="stylesheet" href="assets/css/main.css">
-<link rel="stylesheet" href="assets/css/404.css" >
+  <link rel="stylesheet" href="assets/css/404.css">
 </head>
 <body>
   <header class="site-header">
@@ -20,14 +20,40 @@
     </nav>
   </header>
 
-  <main class="not-found" style="text-align: center; padding: 4rem 1.5rem;">
-    <h1>404</h1>
-    <h2>Page Not Found</h2>
-    <p>The page or tool you are looking for doesn't exist or may have moved.</p>
-    <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-      <a href="index.html" class="btn">Back to Tools Hub</a>
-      <button type="button" onclick="history.back()">Go Back</button>
-    </div>
+  <main class="error-page">
+    <section class="error-card" aria-labelledby="error-heading">
+      <div class="error-banner-wrap">
+        <img
+          src="assets/images/og-banner.png"
+          alt="Site Banner"
+          class="error-banner-img"
+        />
+        <div class="error-banner-overlay">
+          <span class="error-badge">Error 404</span>
+          <span class="error-path" id="missing-path"></span>
+        </div>
+      </div>
+
+      <h1 class="error-code">404</h1>
+      <h2 class="error-title" id="error-heading">This page took a wrong turn</h2>
+      <p class="error-message">
+        The link you followed may be broken, outdated, or moved. Head back to the main tools hub and pick up right where you left off.
+      </p>
+
+      <div class="error-actions">
+        <a href="index.html" class="error-btn error-btn--primary">Back to Home</a>
+        <button type="button" class="error-btn error-btn--secondary" onclick="history.back()">
+          Previous Page
+        </button>
+      </div>
+    </section>
   </main>
+
+  <script>
+    const pathEl = document.getElementById("missing-path");
+    if (pathEl) {
+      pathEl.textContent = window.location.pathname || "/";
+    }
+  </script>
 </body>
 </html>

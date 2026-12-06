@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="OryoHub — Fast, free, privacy-first browser tools. Your data never leaves your device and is never saved on any server.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OryoHub — Fast, free, privacy-first browser tools. Your data never leaves your device and is never saved on any server." />
   <title>OryoHub — Fast, Free &amp; Private Online Tools</title>
-  
-  <!-- Stylesheet -->
-  <link rel="preload" href="assets/css/main.css" as="style">
-  <link rel="stylesheet" href="assets/css/main.css">
 
   <!-- Brand Icons & Manifest -->
-  <link rel="icon" type="image/png" href="assets/images/icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icon.png">
-  <link rel="apple-touch-icon" href="assets/images/icon.png">
-  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/images/icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css" />
 
   <!-- Google AdSense Script (Replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
   <!--
@@ -23,7 +22,7 @@
   -->
 </head>
 <body>
-  <!-- Clean Sticky Header (No duplicate footer links) -->
+  <!-- Clean Sticky Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="index.html" class="brand-link" aria-label="OryoHub Home">
@@ -31,17 +30,20 @@
           src="assets/images/logo.png"
           alt="OryoHub Logo"
           class="brand-logo"
-          width="190"
-          height="48"
+          width="170"
+          height="44"
+          fetchpriority="high"
           decoding="async"
         />
       </a>
+
       <div class="header-badge" aria-label="Local Browser Privacy">
         <span class="badge-dot" aria-hidden="true"></span>
         <span>100% Browser-Based &bull; Zero Server Storage</span>
       </div>
     </div>
   </header>
+
   <main class="main-content">
     <!-- Hero, Privacy Promise & Search -->
     <section class="hero-section">
@@ -51,10 +53,12 @@
           Calculators, converters, generators, and editors that run directly inside your browser.
           <strong>Your data never leaves your device</strong> and is never uploaded or saved on any server.
         </p>
+
         <div class="privacy-notice" role="note">
           <strong>Local Session Privacy:</strong> Your files and inputs stay strictly on your own phone or computer.
           If you reload or close the page, your data is automatically cleared—so please save or download your work before reloading.
         </div>
+
         <div class="search-controls">
           <label for="toolSearchInput" class="visually-hidden">Search tools</label>
           <input
@@ -70,12 +74,13 @@
         </div>
       </div>
     </section>
+
     <!-- Top Ad Box -->
-    <!-- <section class="ad-section" aria-label="Advertisement">
-       <div class="container">
+    <section class="ad-section" aria-label="Advertisement">
+      <div class="container">
         <div class="ad-box ad-box--top" data-ad-slot="top-banner">
           <span class="ad-label">Advertisement</span>
-         Paste Google AdSense <ins> code here once approved -->
+          <!-- Paste Google AdSense <ins> code here once approved -->
           <!--
           <ins class="adsbygoogle"
                style="display:block"
@@ -84,10 +89,11 @@
                data-ad-format="auto"
                data-full-width-responsive="true"></ins>
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-         
+          -->
         </div>
       </div>
-    </section> -->
+    </section>
+
     <!-- Dynamic Tools Grid -->
     <section class="tools-section" id="tools-section">
       <div class="container">
@@ -95,20 +101,23 @@
           <h2 id="toolsHeading">All Tools</h2>
           <p id="toolsCount" class="tools-count" aria-live="polite"></p>
         </div>
+
         <div id="toolsGrid" class="tools-grid" aria-live="polite">
           <!-- Tool cards rendered from assets/data/tools.json via assets/js/hub.js -->
         </div>
+
         <p id="emptyToolsState" class="empty-state" hidden>
           No matching tools found. Try a different keyword or category.
         </p>
       </div>
     </section>
+
     <!-- Bottom Ad Box -->
-   <!-- <section class="ad-section" aria-label="Advertisement">
+    <section class="ad-section" aria-label="Advertisement">
       <div class="container">
         <div class="ad-box ad-box--bottom" data-ad-slot="bottom-banner">
           <span class="ad-label">Advertisement</span>
-          Paste Google AdSense <ins> code here once approved -->
+          <!-- Paste Google AdSense <ins> code here once approved -->
           <!--
           <ins class="adsbygoogle"
                style="display:block"
@@ -117,11 +126,12 @@
                data-ad-format="auto"
                data-full-width-responsive="true"></ins>
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-          
+          -->
         </div>
       </div>
-    </section>-->
+    </section>
   </main>
+
   <!-- Shared Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -137,6 +147,7 @@
         />
         <span>OryoHub</span>
       </div>
+
       <nav class="footer-nav" aria-label="Footer Navigation">
         <a href="index.html">Home</a>
         <a href="pages/about.html">About</a>
@@ -144,9 +155,11 @@
         <a href="pages/terms.html">Terms of Service</a>
         <a href="pages/contact.html">Contact</a>
       </nav>
-    <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
+
   <!-- Main Hub Logic (reads assets/data/tools.json) -->
   <script src="assets/js/hub.js" defer></script>
 </body>

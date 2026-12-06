@@ -121,6 +121,9 @@ input {
   object-fit: contain;
   object-position: left center;
 }
+header {
+   min-height: 70px;
+   }
 
 .header-badge {
   display: inline-flex;
@@ -485,11 +488,14 @@ input {
     max-width: 158px;
     max-height: 42px;
   }
-
-  .header-badge {
-    padding: 5px 10px;
-    font-size: 0.72rem;
-    gap: 6px;
+@media (max-width: 70px) {
+  .tool-grid {
+    min-height: 900px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero-section {
+    min-height: 280px;
+     }
   }
 
   .privacy-notice {

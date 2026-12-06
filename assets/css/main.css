@@ -12,6 +12,10 @@
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-soft: #eff6ff;
+  --trust-bg: #ecfdf5;
+  --trust-border: #a7f3d0;
+  --trust-text: #065f46;
+  --trust-dot: #10b981;
   --border-color: #e2e8f0;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -77,7 +81,7 @@ input {
 }
 
 /* ==========================================================================
-   Sticky Header & Customized Logo Sizing
+   Clean Sticky Header & Brand Logo
    ========================================================================== */
 
 .site-header {
@@ -85,19 +89,19 @@ input {
   top: 0;
   z-index: 50;
   min-height: var(--header-height);
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 252, 0.96) 100%);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   min-height: var(--header-height);
   padding-block: 8px;
-  flex-wrap: wrap;
 }
 
 .brand-link {
@@ -106,7 +110,7 @@ input {
   flex-shrink: 0;
 }
 
-/* Explicit dimensions for logo.png so it displays clearly without looking tiny */
+/* Explicit dimensions for logo.png */
 .brand-logo {
   width: 190px;
   height: 48px;
@@ -118,29 +122,30 @@ input {
   object-position: left center;
 }
 
-.main-nav {
-  display: flex;
+.header-badge {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--trust-bg);
+  border: 1px solid var(--trust-border);
+  color: var(--trust-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.main-nav a {
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.main-nav a:hover {
-  background-color: var(--bg-muted);
-  color: var(--text-primary);
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--trust-dot);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Hero & Search / Filter Controls
+   Hero, Privacy Notice & Search Controls
    ========================================================================== */
 
 .hero-section {
@@ -161,10 +166,27 @@ input {
 }
 
 .hero-subtitle {
-  margin: 0 auto 24px;
-  max-width: 600px;
+  margin: 0 auto 16px;
+  max-width: 650px;
   color: var(--text-secondary);
   font-size: 1rem;
+}
+
+.hero-subtitle strong {
+  color: var(--text-primary);
+}
+
+.privacy-notice {
+  margin: 0 auto 22px;
+  max-width: 680px;
+  padding: 11px 16px;
+  background-color: var(--accent-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  color: #1e3a8a;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .search-controls {
@@ -409,7 +431,6 @@ input {
   font-weight: 600;
 }
 
-/* Kept untouched at 28x28 as requested */
 .footer-icon {
   width: 28px;
   height: 28px;
@@ -420,7 +441,6 @@ input {
   object-fit: contain;
 }
 
-/* Single-row footer links across desktop and mobile */
 .footer-nav {
   display: flex;
   align-items: center;
@@ -458,21 +478,23 @@ input {
 
 @media (max-width: 640px) {
   .brand-logo {
-    width: 168px;
-    height: 44px;
-    min-width: 168px;
-    min-height: 44px;
-    max-width: 168px;
-    max-height: 44px;
+    width: 158px;
+    height: 42px;
+    min-width: 158px;
+    min-height: 42px;
+    max-width: 158px;
+    max-height: 42px;
   }
 
-  .main-nav {
-    gap: 4px;
+  .header-badge {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    gap: 6px;
   }
 
-  .main-nav a {
-    padding: 5px 8px;
-    font-size: 0.84rem;
+  .privacy-notice {
+    font-size: 0.83rem;
+    padding: 10px 12px;
   }
 
   .footer-nav {
@@ -481,7 +503,7 @@ input {
   }
 
   .hero-section {
-    padding: 28px 0 18px;
+    padding: 26px 0 18px;
   }
 
   .tools-grid {

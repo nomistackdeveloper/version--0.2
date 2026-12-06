@@ -313,8 +313,9 @@ input {
 }
 
 .tools-grid {
+   min-hieght: 700px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   content-visibility: auto;
   contain-intrinsic-size: 900px;

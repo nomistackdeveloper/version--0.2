@@ -830,6 +830,39 @@
       color: var(--text-secondary);
     }
 
+    /* Bottom of Every Invoice Sheet */
+    .sheet-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sheet-footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .sheet-footer-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .sheet-footer-url {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     /* Shared Single-Row Footer */
     .site-footer {
       background-color: var(--bg-surface);
@@ -861,16 +894,6 @@
       max-width: 28px;
       max-height: 28px;
       object-fit: contain;
-    }
-
-    .footer-tool-url {
-      font-size: 0.84rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .footer-tool-url:hover {
-      text-decoration: underline;
     }
 
     .footer-nav {
@@ -1254,6 +1277,21 @@
               <span class="sheet-label">Notes</span>
               <p id="prevNotes">Thank you for your business. Payment is due within 14 days of issue.</p>
             </div>
+
+            <!-- Bottom of Every Invoice Sheet -->
+            <div class="sheet-footer">
+              <div class="sheet-footer-brand">
+                <img
+                  src="../../assets/images/icon.png"
+                  alt="OryoHub Logo"
+                  class="sheet-footer-icon"
+                  width="20"
+                  height="20"
+                />
+                <span>OryoHub</span>
+              </div>
+              <a href="https://oryohub.com/tools/invoice-generator/" class="sheet-footer-url mono">https://oryohub.com/tools/invoice-generator/</a>
+            </div>
           </div>
         </section>
       </div>
@@ -1312,13 +1350,13 @@
     </div>
   </div>
 
-  <!-- Shared Single-Row Footer with Site Logo & Tool URL -->
+  <!-- Shared Single-Row Footer -->
   <footer class="site-footer no-print">
     <div class="container footer-inner">
       <div class="footer-brand">
         <img
           src="../../assets/images/icon.png"
-          alt="OryoHub Logo"
+          alt="OryoHub Icon"
           class="footer-icon"
           width="28"
           height="28"
@@ -1326,7 +1364,6 @@
           decoding="async"
         />
         <span>OryoHub</span>
-        <a href="https://oryohub.com/tools/invoice-generator/" class="footer-tool-url mono">https://oryohub.com/tools/invoice-generator/</a>
       </div>
 
       <nav class="footer-nav" aria-label="Footer Navigation">

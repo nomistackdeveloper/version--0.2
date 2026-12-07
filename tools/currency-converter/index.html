@@ -865,6 +865,13 @@
       }
     }
   </style>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 </head>
 <body>
 
@@ -1195,18 +1202,6 @@
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
-
-      // Defer GTM until after initial load so it does not compete with first paint
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          const gtmScript = document.createElement('script');
-          gtmScript.async = true;
-          gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
-          document.head.appendChild(gtmScript);
-        }, 1500);
-      });
 
       const amountInput = document.getElementById('amountInput');
       const fromSelect = document.getElementById('fromCurrency');

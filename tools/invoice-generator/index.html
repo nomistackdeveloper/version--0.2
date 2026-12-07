@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Create clean, customizable invoices with line items, taxes, discounts, live preview, and print/PDF export in your browser." />
+  <meta name="description" content="Create clean, customizable invoices with line items, taxes, discounts, world currencies, live preview, and print/PDF export in your browser." />
   <title>Invoice Generator — OryoHub</title>
 
   <!-- Brand Icons & Manifest -->
@@ -90,6 +90,7 @@
 
     button,
     input,
+    select,
     textarea {
       font-family: inherit;
     }
@@ -238,29 +239,22 @@
       gap: 10px;
     }
 
-    .curr-group {
-      display: inline-flex;
-      padding: 3px;
+    .currency-select {
+      padding: 9px 12px;
       border-radius: var(--radius-md);
-      background-color: var(--bg-muted);
       border: 1px solid var(--border-color);
-    }
-
-    .curr-btn {
-      padding: 6px 10px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .curr-btn.active {
       background-color: var(--bg-surface);
       color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 240px;
+    }
+
+    .currency-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
     }
 
     .btn-primary {
@@ -292,6 +286,12 @@
 
     .btn-secondary:hover {
       background-color: var(--bg-muted);
+    }
+
+    .btn-secondary.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: #1e3a8a;
     }
 
     /* AdSense Boxes */
@@ -329,6 +329,14 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       align-items: start;
+    }
+
+    .invoice-grid.preview-focused {
+      grid-template-columns: 1fr;
+    }
+
+    .invoice-grid.preview-focused .editor-column {
+      display: none;
     }
 
     .card {
@@ -485,6 +493,12 @@
       box-shadow: var(--shadow-sm);
       padding: 24px;
       color: var(--text-primary);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .invoice-sheet.highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
     }
 
     .sheet-top {
@@ -815,18 +829,59 @@
           <div class="tool-pill">Billing &amp; Document Utility</div>
           <h1 class="page-title">Invoice Generator</h1>
           <p class="page-subtitle">
-            Build clean invoices with live item totals, discounts, taxes, and one-click print or PDF export directly in your browser.
+            Build clean invoices with world currencies, live item totals, discounts, taxes, preview mode, and one-click print or PDF export.
           </p>
         </div>
 
         <div class="toolbar-actions">
-          <div class="curr-group" role="group" aria-label="Currency selector">
-            <button type="button" data-curr="$" class="curr-btn active">USD</button>
-            <button type="button" data-curr="€" class="curr-btn">EUR</button>
-            <button type="button" data-curr="£" class="curr-btn">GBP</button>
-            <button type="button" data-curr="Rs " class="curr-btn">PKR</button>
-          </div>
+          <label for="currencySelect" class="hidden">World Currency</label>
+          <select id="currencySelect" aria-label="Select world currency" class="currency-select mono">
+            <option value="$" selected>USD ($) — US Dollar</option>
+            <option value="€">EUR (€) — Euro</option>
+            <option value="£">GBP (£) — British Pound</option>
+            <option value="¥">JPY (¥) — Japanese Yen</option>
+            <option value="CN¥ ">CNY (CN¥) — Chinese Yuan</option>
+            <option value="₹">INR (₹) — Indian Rupee</option>
+            <option value="Rs ">PKR (Rs) — Pakistani Rupee</option>
+            <option value="AED ">AED — UAE Dirham</option>
+            <option value="SAR ">SAR — Saudi Riyal</option>
+            <option value="CA$">CAD (CA$) — Canadian Dollar</option>
+            <option value="A$">AUD (A$) — Australian Dollar</option>
+            <option value="CHF ">CHF — Swiss Franc</option>
+            <option value="S$">SGD (S$) — Singapore Dollar</option>
+            <option value="HK$">HKD (HK$) — Hong Kong Dollar</option>
+            <option value="₩">KRW (₩) — South Korean Won</option>
+            <option value="R$">BRL (R$) — Brazilian Real</option>
+            <option value="MX$">MXN (MX$) — Mexican Peso</option>
+            <option value="R ">ZAR (R) — South African Rand</option>
+            <option value="₺">TRY (₺) — Turkish Lira</option>
+            <option value="฿">THB (฿) — Thai Baht</option>
+            <option value="RM ">MYR (RM) — Malaysian Ringgit</option>
+            <option value="Rp ">IDR (Rp) — Indonesian Rupiah</option>
+            <option value="₱">PHP (₱) — Philippine Peso</option>
+            <option value="₫">VND (₫) — Vietnamese Dong</option>
+            <option value="৳">BDT (৳) — Bangladeshi Taka</option>
+            <option value="₦">NGN (₦) — Nigerian Naira</option>
+            <option value="E£">EGP (E£) — Egyptian Pound</option>
+            <option value="QAR ">QAR — Qatari Riyal</option>
+            <option value="KWD ">KWD — Kuwaiti Dinar</option>
+            <option value="BHD ">BHD — Bahraini Dinar</option>
+            <option value="OMR ">OMR — Omani Rial</option>
+            <option value="MAD ">MAD — Moroccan Dirham</option>
+            <option value="NZ$">NZD (NZ$) — New Zealand Dollar</option>
+            <option value="kr ">SEK / NOK / DKK (kr)</option>
+            <option value="zł">PLN (zł) — Polish Zloty</option>
+            <option value="Kč ">CZK (Kč) — Czech Koruna</option>
+            <option value="Ft ">HUF (Ft) — Hungarian Forint</option>
+            <option value="lei ">RON (lei) — Romanian Leu</option>
+            <option value="₪">ILS (₪) — Israeli New Shekel</option>
+            <option value="CLP$">CLP (CLP$) — Chilean Peso</option>
+            <option value="COL$">COP (COL$) — Colombian Peso</option>
+            <option value="S/ ">PEN (S/) — Peruvian Sol</option>
+            <option value="ARS$">ARS (ARS$) — Argentine Peso</option>
+          </select>
 
+          <button id="previewBtn" type="button" class="btn-secondary">Preview</button>
           <button id="printBtn" type="button" class="btn-primary">Print / Save PDF</button>
           <button id="resetInvoiceBtn" type="button" class="btn-secondary">Reset</button>
         </div>
@@ -849,9 +904,9 @@
       -->
 
       <!-- Two-Column Workspace -->
-      <div class="invoice-grid">
+      <div id="invoiceGrid" class="invoice-grid">
         <!-- Editor Column -->
-        <section aria-label="Invoice form" class="card no-print">
+        <section aria-label="Invoice form" class="card editor-column no-print">
           <h2 class="card-title">Invoice Details</h2>
 
           <div class="meta-grid">
@@ -939,7 +994,7 @@
         </section>
 
         <!-- Preview Sheet Column -->
-        <section aria-label="Live invoice preview">
+        <section id="previewSection" aria-label="Live invoice preview" class="preview-column">
           <div id="invoiceSheet" class="invoice-sheet">
             <div class="sheet-top">
               <div class="sheet-brand">
@@ -1079,6 +1134,7 @@
 
       const state = {
         currency: '$',
+        previewFocused: false,
         invNumber: 'INV-1042',
         invDate: todayISO(0),
         dueDate: todayISO(14),
@@ -1094,9 +1150,12 @@
       };
 
       const el = {
-        currBtns: document.querySelectorAll('.curr-btn'),
+        invoiceGrid: document.getElementById('invoiceGrid'),
+        currencySelect: document.getElementById('currencySelect'),
+        previewBtn: document.getElementById('previewBtn'),
         printBtn: document.getElementById('printBtn'),
         resetInvoiceBtn: document.getElementById('resetInvoiceBtn'),
+        invoiceSheet: document.getElementById('invoiceSheet'),
         invNumberInput: document.getElementById('invNumberInput'),
         invDateInput: document.getElementById('invDateInput'),
         dueDateInput: document.getElementById('dueDateInput'),
@@ -1281,16 +1340,23 @@
         el.prevGrandTotal.textContent = formatMoney(grandTotal);
       }
 
+      el.previewBtn.addEventListener('click', () => {
+        state.previewFocused = !state.previewFocused;
+        el.invoiceGrid.classList.toggle('preview-focused', state.previewFocused);
+        el.previewBtn.classList.toggle('active', state.previewFocused);
+        el.previewBtn.textContent = state.previewFocused ? 'Edit Form' : 'Preview';
+        el.invoiceSheet.classList.add('highlighted');
+        el.invoiceSheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+          el.invoiceSheet.classList.remove('highlighted');
+        }, 1200);
+      });
+
       el.printBtn.addEventListener('click', () => window.print());
 
-      el.currBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.currency = btn.dataset.curr || '$';
-          el.currBtns.forEach((b) => {
-            b.classList.toggle('active', b.dataset.curr === state.currency);
-          });
-          renderPreview();
-        });
+      el.currencySelect.addEventListener('change', (e) => {
+        state.currency = e.target.value || '$';
+        renderPreview();
       });
 
       el.invNumberInput.addEventListener('input', (e) => { state.invNumber = e.target.value; renderPreview(); });
@@ -1320,6 +1386,7 @@
 
       el.resetInvoiceBtn.addEventListener('click', () => {
         state.currency = '$';
+        state.previewFocused = false;
         state.invNumber = 'INV-1042';
         state.invDate = todayISO(0);
         state.dueDate = todayISO(14);
@@ -1333,7 +1400,10 @@
         state.items = defaultItems();
         state.nextId = 3;
 
-        el.currBtns.forEach((b) => b.classList.toggle('active', b.dataset.curr === '$'));
+        el.invoiceGrid.classList.remove('preview-focused');
+        el.previewBtn.classList.remove('active');
+        el.previewBtn.textContent = 'Preview';
+        el.currencySelect.value = '$';
         el.invNumberInput.value = state.invNumber;
         el.invDateInput.value = state.invDate;
         el.dueDateInput.value = state.dueDate;

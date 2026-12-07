@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="OryoHub Video Compressor — Compress videos locally in your browser while keeping your original format and resolution. Your data never leaves your device." />
+  <meta name="description" content="OryoHub Video Compressor — Compress videos locally in your browser while keeping your original resolution and format. Your data never leaves your device." />
   <title>Video Compressor — OryoHub</title>
 
   <!-- Brand Icons & Manifest -->
@@ -390,6 +390,7 @@
       margin-bottom: 6px;
     }
 
+    .select-control,
     .text-control {
       width: 100%;
       padding: 9px 12px;
@@ -400,15 +401,16 @@
       font-size: 0.9rem;
     }
 
+    .select-control:focus,
     .text-control:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    .format-readonly {
+    .format-note {
       margin-top: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
@@ -765,7 +767,7 @@
       <section class="tool-hero">
         <h1>Video Compressor</h1>
         <p>
-          Reduce video file size locally in your browser while keeping your original format, resolution, and quality.
+          Reduce video file size locally in your browser while preserving original resolution, quality, and format.
           <strong>Your data never leaves your device</strong> and is never saved on any server.
         </p>
         <div class="privacy-notice" role="note">
@@ -801,7 +803,7 @@
 
           <label id="dropzoneLabel" class="dropzone">
             <span class="dropzone-title">Click to choose a video or drag &amp; drop</span>
-            <span class="dropzone-sub">Keeps original format &amp; resolution</span>
+            <span class="dropzone-sub">Keeps original resolution &amp; format</span>
             <input id="videoFileInput" type="file" accept="video/*" hidden />
           </label>
 
@@ -919,16 +921,26 @@
     </div>
   </main>
 
-  <!-- Custom File Name Modal (Preserves original extension automatically) -->
+  <!-- Custom File Name & Format Download Modal -->
   <div id="downloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle" hidden>
     <div class="modal-card">
-      <h2 id="downloadModalTitle" class="modal-title">Save Compressed Video</h2>
-      <p class="modal-desc">Enter your desired file name. Your original file format will be kept automatically.</p>
+      <h2 id="downloadModalTitle" class="modal-title">Download Compressed Video</h2>
+      <p class="modal-desc">Enter a custom file name and choose your extension. Trailing .webm suffixes are automatically removed.</p>
 
-      <div class="field-group" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+      <div class="field-group" style="border-bottom: none; padding-bottom: 0; margin-bottom: 14px;">
         <label for="customFileNameInput" class="select-label">File Name</label>
         <input id="customFileNameInput" type="text" class="text-control" placeholder="Enter file name" />
-        <div id="originalFormatHint" class="format-readonly">Original format: —</div>
+      </div>
+
+      <div class="field-group" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+        <label for="outputFormatSelect" class="select-label">Format</label>
+        <select id="outputFormatSelect" class="select-control">
+          <option value=".mp4" selected>.mp4</option>
+          <option value=".mov">.mov</option>
+          <option value=".webm">.webm</option>
+          <option value=".mkv">.mkv</option>
+        </select>
+        <div id="originalFormatHint" class="format-note">Detected original format: .mp4</div>
       </div>
 
       <div class="modal-actions">
@@ -1014,6 +1026,7 @@
         openDownloadModalBtn: document.getElementById('openDownloadModalBtn'),
         downloadModal: document.getElementById('downloadModal'),
         customFileNameInput: document.getElementById('customFileNameInput'),
+        outputFormatSelect: document.getElementById('outputFormatSelect'),
         originalFormatHint: document.getElementById('originalFormatHint'),
         cancelDownloadModalBtn: document.getElementById('cancelDownloadModalBtn'),
         confirmDownloadBtn: document.getElementById('confirmDownloadBtn'),
@@ -1046,17 +1059,29 @@
       }
 
       function extractExtension(fileName) {
-        const match = String(fileName || '').match(/(\.[a-z0-9]+)$/i);
-        return match ? match[1].toLowerCase() : '.mp4';
+        const match = String(fileName || '').match(/\.(mp4|mov|webm|mkv|m4v|avi)$/i);
+        return match ? `.${match[1].toLowerCase()}` : '.mp4';
       }
 
       function sanitizeFileName(raw) {
-        const cleaned = String(raw || '')
-          .trim()
-          .replace(/\.[^/.]+$/, '')
+        let cleaned = String(raw || '').trim();
+        // Repeatedly strip trailing video extensions like .mp4.webm or .webm
+        cleaned = cleaned.replace(/(?:\.(?:webm|mp4|mov|mkv|m4v|avi))+$/i, '');
+        cleaned = cleaned
           .replace(/[\\/:*?"<>|]+/g, '-')
-          .replace(/\s+/g, '-');
+          .replace(/\s+/g, '-')
+          .replace(/^-+|-+$/g, '');
         return cleaned || `${state.fileName}-compressed`;
+      }
+
+      function syncFormatSelectToOriginal() {
+        const supportedOptions = Array.from(el.outputFormatSelect.options).map((o) => o.value);
+        if (supportedOptions.includes(state.fileExt)) {
+          el.outputFormatSelect.value = state.fileExt;
+        } else {
+          el.outputFormatSelect.value = '.mp4';
+        }
+        el.originalFormatHint.textContent = `Detected original format: ${state.fileExt}`;
       }
 
       function syncFromQuality(newQuality) {
@@ -1139,11 +1164,13 @@
           state.compressedUrl = null;
         }
 
-        state.fileName = file.name.replace(/\.[^/.]+$/, '') || 'video';
+        const baseOnly = sanitizeFileName(file.name);
+        state.fileName = baseOnly || 'video';
         state.fileExt = extractExtension(file.name);
         state.origBytes = file.size;
         state.sourceUrl = URL.createObjectURL(file);
 
+        syncFormatSelectToOriginal();
         el.targetSizeSlider.disabled = false;
         syncFromQuality(state.qualityPct);
 
@@ -1279,7 +1306,7 @@
             return;
           }
 
-          const blob = new Blob(chunks, { type: mimeType.split(';')[0] || 'video/webm' });
+          const blob = new Blob(chunks, { type: 'application/octet-stream' });
           if (state.compressedUrl) URL.revokeObjectURL(state.compressedUrl);
           state.compressedUrl = URL.createObjectURL(blob);
 
@@ -1304,9 +1331,9 @@
           }
 
           el.previewHeading.textContent = 'Compressed Video Preview';
-          el.previewPlayer.src = state.compressedUrl;
-          el.customFileNameInput.value = `${state.fileName}-compressed`;
-          el.originalFormatHint.textContent = `Original format: ${state.fileExt}`;
+          el.previewPlayer.src = URL.createObjectURL(new Blob(chunks, { type: mimeType.split(';')[0] || 'video/webm' }));
+          el.customFileNameInput.value = `${sanitizeFileName(state.fileName)}-compressed`;
+          syncFormatSelectToOriginal();
           el.openDownloadModalBtn.disabled = false;
         };
 
@@ -1339,10 +1366,9 @@
 
       function openDownloadModal() {
         if (!state.compressedUrl) return;
-        if (!el.customFileNameInput.value.trim()) {
-          el.customFileNameInput.value = `${state.fileName}-compressed`;
-        }
-        el.originalFormatHint.textContent = `Original format: ${state.fileExt}`;
+        const cleanBase = sanitizeFileName(el.customFileNameInput.value || `${state.fileName}-compressed`);
+        el.customFileNameInput.value = cleanBase;
+        syncFormatSelectToOriginal();
         el.downloadModal.hidden = false;
         el.customFileNameInput.focus();
       }
@@ -1354,7 +1380,8 @@
       function triggerCustomDownload() {
         if (!state.compressedUrl) return;
         const baseName = sanitizeFileName(el.customFileNameInput.value);
-        const finalName = `${baseName}${state.fileExt}`;
+        const chosenExt = (el.outputFormatSelect.value || state.fileExt || '.mp4').toLowerCase();
+        const finalName = `${baseName}${chosenExt}`;
 
         const a = document.createElement('a');
         a.href = state.compressedUrl;

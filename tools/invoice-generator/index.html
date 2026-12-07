@@ -270,8 +270,13 @@
       transition: background-color 0.15s ease;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -1024,7 +1029,7 @@
           <div class="tool-pill">Billing &amp; Document Utility</div>
           <h1 class="page-title">Invoice Generator</h1>
           <p class="page-subtitle">
-            Build clean invoices with world currencies, custom cropped logos, live item totals, discounts, taxes, preview mode, and print/PDF export.
+            Build clean invoices with world currencies, custom cropped logos, live item totals, discounts, taxes, preview mode, and direct print or PDF download.
           </p>
         </div>
 
@@ -1077,7 +1082,8 @@
           </select>
 
           <button id="previewBtn" type="button" class="btn-secondary">Preview</button>
-          <button id="printBtn" type="button" class="btn-primary">Print / Save PDF</button>
+          <button id="printBtn" type="button" class="btn-secondary">Print</button>
+          <button id="downloadPdfBtn" type="button" class="btn-primary">Download PDF</button>
           <button id="resetInvoiceBtn" type="button" class="btn-secondary">Reset</button>
         </div>
       </div>
@@ -1421,6 +1427,7 @@
         currencySelect: document.getElementById('currencySelect'),
         previewBtn: document.getElementById('previewBtn'),
         printBtn: document.getElementById('printBtn'),
+        downloadPdfBtn: document.getElementById('downloadPdfBtn'),
         resetInvoiceBtn: document.getElementById('resetInvoiceBtn'),
         invoiceSheet: document.getElementById('invoiceSheet'),
         invNumberInput: document.getElementById('invNumberInput'),
@@ -1491,6 +1498,15 @@
           .replace(/"/g, '&quot;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
+      }
+
+      function escapeXml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
       }
 
       function drawCropPreview() {
@@ -1703,6 +1719,267 @@
         el.prevGrandTotal.textContent = formatMoney(grandTotal);
       }
 
+      async function imageToDataUrl(imgEl) {
+        if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return '';
+        try {
+          const c = document.createElement('canvas');
+          c.width = imgEl.naturalWidth;
+          c.height = imgEl.naturalHeight;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(imgEl, 0, 0);
+          return c.toDataURL('image/png');
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function buildPdfFromJpeg(jpegBytes, imgWidthPx, imgHeightPx) {
+        // A4 in PDF points: 595.28 x 841.89
+        const pageW = 595.28;
+        const pageH = 841.89;
+        const margin = 28;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+
+        const aspect = imgWidthPx / imgHeightPx;
+        let drawW = maxW;
+        let drawH = drawW / aspect;
+        if (drawH > maxH) {
+          drawH = maxH;
+          drawW = drawH * aspect;
+        }
+        const drawX = margin;
+        const drawY = pageH - margin - drawH;
+
+        const contentStream =
+          `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${drawX.toFixed(2)} ${drawY.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+
+        const encoder = new TextEncoder();
+        const header = encoder.encode('%PDF-1.4\n');
+        const obj1 = encoder.encode('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+        const obj2 = encoder.encode('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+        const obj3 = encoder.encode(
+          `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] ` +
+            `/Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`
+        );
+        const obj4Prefix = encoder.encode(
+          `4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidthPx} /Height ${imgHeightPx} ` +
+            `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+        );
+        const obj4Suffix = encoder.encode('\nendstream\nendobj\n');
+        const obj5 = encoder.encode(
+          `5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`
+        );
+
+        const parts = [header, obj1, obj2, obj3, obj4Prefix, jpegBytes, obj4Suffix, obj5];
+        const offsets = [0];
+        let cursor = 0;
+
+        for (let i = 0; i < parts.length; i++) {
+          if (i >= 1 && i <= 5) {
+            offsets.push(cursor);
+          }
+          cursor += parts[i].length;
+        }
+
+        const xrefStart = cursor;
+        let xref = `xref\n0 6\n0000000000 65535 f \n`;
+        for (let i = 1; i <= 5; i++) {
+          xref += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+        }
+        const trailer = `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+        parts.push(encoder.encode(xref + trailer));
+
+        return new Blob(parts, { type: 'application/pdf' });
+      }
+
+      async function downloadInvoicePdf() {
+        if (!el.invoiceSheet || !el.downloadPdfBtn) return;
+        const origText = el.downloadPdfBtn.textContent;
+        el.downloadPdfBtn.disabled = true;
+        el.downloadPdfBtn.textContent = 'Generating PDF...';
+
+        try {
+          const rect = el.invoiceSheet.getBoundingClientRect();
+          const scale = 2;
+          const widthPx = Math.max(600, Math.round(rect.width * scale));
+          const heightPx = Math.max(400, Math.round(rect.height * scale));
+
+          const logoDataUrl = state.customLogoDataUrl || (await imageToDataUrl(el.prevLogoImg));
+          const footerIconImg = document.querySelector('.sheet-footer-icon');
+          const footerIconDataUrl = await imageToDataUrl(footerIconImg);
+
+          let subtotal = 0;
+          const rowsHtml = state.items
+            .map((item) => {
+              const lineTotal = (Number(item.qty) || 0) * (Number(item.rate) || 0);
+              subtotal += lineTotal;
+              return `
+                <tr>
+                  <td style="padding:10px 6px;border-bottom:1px solid #f1f5f9;font-weight:500;color:#0f172a;">${escapeXml(item.desc || 'Item')}</td>
+                  <td style="padding:10px 6px;border-bottom:1px solid #f1f5f9;text-align:right;font-family:ui-monospace,monospace;color:#0f172a;">${escapeXml(item.qty)}</td>
+                  <td style="padding:10px 6px;border-bottom:1px solid #f1f5f9;text-align:right;font-family:ui-monospace,monospace;color:#0f172a;">${escapeXml(formatMoney(item.rate))}</td>
+                  <td style="padding:10px 6px;border-bottom:1px solid #f1f5f9;text-align:right;font-family:ui-monospace,monospace;font-weight:700;color:#0f172a;">${escapeXml(formatMoney(lineTotal))}</td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          const discountPct = Math.min(100, Math.max(0, state.discountRate));
+          const taxPct = Math.min(100, Math.max(0, state.taxRate));
+          const discountAmt = subtotal * (discountPct / 100);
+          const afterDiscount = Math.max(0, subtotal - discountAmt);
+          const taxAmt = afterDiscount * (taxPct / 100);
+          const grandTotal = afterDiscount + taxAmt;
+
+          const discountHtml =
+            discountPct > 0
+              ? `<div style="display:flex;justify-content:space-between;color:#065f46;font-weight:600;"><span>Discount (${discountPct}%)</span><span style="font-family:ui-monospace,monospace;">-${escapeXml(formatMoney(discountAmt))}</span></div>`
+              : '';
+
+          const taxHtml =
+            taxPct > 0
+              ? `<div style="display:flex;justify-content:space-between;color:#334155;"><span>Tax (${taxPct}%)</span><span style="font-family:ui-monospace,monospace;">+${escapeXml(formatMoney(taxAmt))}</span></div>`
+              : '';
+
+          const logoTag = logoDataUrl
+            ? `<img src="${logoDataUrl}" style="width:48px;height:48px;border-radius:10px;border:1px solid #bfdbfe;padding:4px;background:#eff6ff;object-fit:cover;" />`
+            : '';
+
+          const footerLogoTag = footerIconDataUrl
+            ? `<img src="${footerIconDataUrl}" style="width:20px;height:20px;object-fit:contain;" />`
+            : '';
+
+          const svgMarkup = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="${widthPx}" height="${heightPx}">
+              <foreignObject width="100%" height="100%">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="width:${rect.width}px;background:#ffffff;padding:24px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;box-sizing:border-box;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #e2e8f0;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                      ${logoTag}
+                      <div>
+                        <div style="font-size:1.05rem;font-weight:800;color:#0f172a;">${escapeXml(state.fromName || 'Business Name')}</div>
+                        <div style="font-size:0.8rem;color:#334155;margin-top:2px;">${escapeXml(state.fromContact || '')}</div>
+                      </div>
+                    </div>
+                    <div style="text-align:right;font-size:0.82rem;color:#334155;">
+                      <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.08em;color:#1d4ed8;">INVOICE</div>
+                      <div style="font-weight:700;color:#0f172a;font-family:ui-monospace,monospace;margin-top:2px;">${escapeXml(state.invNumber || 'INV-1042')}</div>
+                      <div>Issued: <span style="font-family:ui-monospace,monospace;">${escapeXml(state.invDate || '—')}</span></div>
+                      <div>Due: <span style="font-family:ui-monospace,monospace;">${escapeXml(state.dueDate || '—')}</span></div>
+                    </div>
+                  </div>
+
+                  <div style="margin-bottom:18px;">
+                    <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#475569;margin-bottom:4px;">Bill To</div>
+                    <div style="font-size:0.96rem;font-weight:700;color:#0f172a;">${escapeXml(state.toName || 'Client Name')}</div>
+                    <div style="font-size:0.8rem;color:#334155;margin-top:2px;">${escapeXml(state.toContact || '')}</div>
+                  </div>
+
+                  <table style="width:100%;border-collapse:collapse;font-size:0.85rem;margin-bottom:18px;">
+                    <thead>
+                      <tr>
+                        <th style="padding:8px 6px;border-bottom:1px solid #cbd5e1;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:#334155;text-align:left;">Description</th>
+                        <th style="padding:8px 6px;border-bottom:1px solid #cbd5e1;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:#334155;text-align:right;">Qty</th>
+                        <th style="padding:8px 6px;border-bottom:1px solid #cbd5e1;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:#334155;text-align:right;">Rate</th>
+                        <th style="padding:8px 6px;border-bottom:1px solid #cbd5e1;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:#334155;text-align:right;">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                  </table>
+
+                  <div style="display:flex;justify-content:flex-end;margin-bottom:18px;">
+                    <div style="width:100%;max-width:280px;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;">
+                      <div style="display:flex;justify-content:space-between;color:#334155;">
+                        <span>Subtotal</span>
+                        <span style="font-family:ui-monospace,monospace;">${escapeXml(formatMoney(subtotal))}</span>
+                      </div>
+                      ${discountHtml}
+                      ${taxHtml}
+                      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:2px solid #0f172a;font-size:1rem;font-weight:800;color:#0f172a;">
+                        <span>Total Due</span>
+                        <span style="font-family:ui-monospace,monospace;color:#1d4ed8;">${escapeXml(formatMoney(grandTotal))}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="padding-top:14px;border-top:1px solid #e2e8f0;">
+                    <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#475569;margin-bottom:4px;">Notes</div>
+                    <div style="font-size:0.84rem;color:#334155;">${escapeXml(state.notes || '')}</div>
+                  </div>
+
+                  <div style="margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#475569;">
+                    <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:#334155;">
+                      ${footerLogoTag}
+                      <span>OryoHub</span>
+                    </div>
+                    <span style="font-family:ui-monospace,monospace;color:#1d4ed8;font-weight:600;">https://oryohub.com/tools/invoice-generator/</span>
+                  </div>
+                </div>
+              </foreignObject>
+            </svg>
+          `;
+
+          const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+          const svgUrl = URL.createObjectURL(svgBlob);
+
+          await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const canvas = document.createElement('canvas');
+                canvas.width = widthPx;
+                canvas.height = heightPx;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, widthPx, heightPx);
+                ctx.drawImage(img, 0, 0, widthPx, heightPx);
+
+                const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                const base64 = jpegDataUrl.split(',')[1] || '';
+                const binary = atob(base64);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                  bytes[i] = binary.charCodeAt(i);
+                }
+
+                const pdfBlob = buildPdfFromJpeg(bytes, widthPx, heightPx);
+                const pdfUrl = URL.createObjectURL(pdfBlob);
+                const safeName = String(state.invNumber || 'invoice')
+                  .replace(/[^a-zA-Z0-9_-]+/g, '-')
+                  .replace(/^-+|-+$/g, '') || 'invoice';
+
+                const a = document.createElement('a');
+                a.href = pdfUrl;
+                a.download = `${safeName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+
+                setTimeout(() => {
+                  URL.revokeObjectURL(pdfUrl);
+                  URL.revokeObjectURL(svgUrl);
+                }, 1500);
+                resolve();
+              } catch (err) {
+                URL.revokeObjectURL(svgUrl);
+                reject(err);
+              }
+            };
+            img.onerror = (err) => {
+              URL.revokeObjectURL(svgUrl);
+              reject(err);
+            };
+            img.src = svgUrl;
+          });
+        } catch (_) {
+          window.print();
+        } finally {
+          el.downloadPdfBtn.disabled = false;
+          el.downloadPdfBtn.textContent = origText;
+        }
+      }
+
       el.invoiceLogoInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file || !file.type || !file.type.startsWith('image/')) return;
@@ -1746,6 +2023,7 @@
       });
 
       el.printBtn.addEventListener('click', () => window.print());
+      el.downloadPdfBtn.addEventListener('click', downloadInvoicePdf);
 
       el.currencySelect.addEventListener('change', (e) => {
         state.currency = e.target.value || '$';

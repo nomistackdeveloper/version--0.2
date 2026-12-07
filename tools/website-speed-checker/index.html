@@ -859,19 +859,19 @@
 
         <div class="stat-card">
           <span class="stat-label">Est. 4G Load Time</span>
-          <span id="est4gDisplay" class="stat-value mono" style="color: #059669;">0.85s</span>
+          <span id="est4gDisplay" class="stat-value mono" style="color: #047857;">0.85s</span>
           <span id="payloadSub" class="stat-sub mono">Based on 1.20 MB page</span>
         </div>
 
         <div class="stat-card">
           <span class="stat-label">Est. 3G Load Time</span>
-          <span id="est3gDisplay" class="stat-value mono" style="color: #d97706;">3.20s</span>
+          <span id="est3gDisplay" class="stat-value mono" style="color: #b45309;">3.20s</span>
           <span class="stat-sub mono">~3 Mbps mobile connection</span>
         </div>
 
         <div class="stat-card">
           <span class="stat-label">Speed Grade</span>
-          <span id="speedGradeDisplay" class="stat-value mono" style="color: #7c3aed;">A</span>
+          <span id="speedGradeDisplay" class="stat-value mono" style="color: #6d28d9;">A</span>
           <span id="gradeNoteSub" class="stat-sub mono">Fast &amp; lightweight</span>
         </div>
       </section>
@@ -1222,10 +1222,10 @@
           .map((r) => {
             const timeColor =
               r.ratingClass === 'good'
-                ? 'color: #059669;'
+                ? 'color: #047857;'
                 : r.ratingClass === 'warn'
-                ? 'color: #d97706;'
-                : 'color: #dc2626;';
+                ? 'color: #b45309;'
+                : 'color: #b91c1c;';
             return `
               <tr>
                 <td style="font-family: inherit; font-weight: 600;">${r.name}</td>

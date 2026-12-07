@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="OryoHub Video Compressor — Compress and resize videos locally in your browser. Your data never leaves your device." />
+  <meta name="description" content="OryoHub Video Compressor — Compress videos locally in your browser with quality and target size controls. Your data never leaves your device." />
   <title>Video Compressor — OryoHub</title>
 
   <!-- Brand Icons & Manifest -->
@@ -247,7 +247,7 @@
     /* Workspace Grid */
     .workspace-grid {
       display: grid;
-      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
       margin-top: 8px;
@@ -298,14 +298,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 22px 14px;
+      padding: 20px 14px;
       border: 2px dashed #cbd5e1;
       border-radius: var(--radius-md);
       background-color: var(--bg-page);
       text-align: center;
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .dropzone:hover,
@@ -326,25 +326,34 @@
     }
 
     .field-group {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .field-group:last-of-type {
+      border-bottom: none;
+      padding-bottom: 4px;
     }
 
     .field-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 6px;
       font-size: 0.88rem;
       font-weight: 600;
     }
 
     .value-pill {
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
       background-color: var(--accent-soft);
       color: var(--accent);
       font-size: 0.8rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     input[type="range"] {
@@ -361,13 +370,14 @@
       margin-top: 4px;
     }
 
-    .two-col-fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding-top: 12px;
-      margin-bottom: 16px;
-      border-top: 1px solid var(--border-color);
+    .alignment-note {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
     }
 
     .select-label {
@@ -403,7 +413,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       cursor: pointer;
     }
 
@@ -751,7 +761,7 @@
       <section class="tool-hero">
         <h1>Video Compressor</h1>
         <p>
-          Compress and resize videos right inside your browser.
+          Reduce video file size locally in your browser while preserving original resolution and visual quality.
           <strong>Your data never leaves your device</strong> and is never saved on any server.
         </p>
         <div class="privacy-notice" role="note">
@@ -787,42 +797,38 @@
 
           <label id="dropzoneLabel" class="dropzone">
             <span class="dropzone-title">Click to choose a video or drag &amp; drop</span>
-            <span class="dropzone-sub">MP4, WEBM, MOV</span>
+            <span class="dropzone-sub">Keeps original resolution &bull; MP4, WEBM, MOV</span>
             <input id="videoFileInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden />
           </label>
 
-          <div class="field-group">
+          <!-- Quality Slider (10% to 100%) -->
+          <div class="field-group" style="border-bottom: none; padding-bottom: 6px; margin-bottom: 10px;">
             <div class="field-label-row">
-              <label for="bitrateSlider">Target Video Bitrate</label>
-              <span id="bitrateValLabel" class="value-pill">1.5 Mbps</span>
+              <label for="qualitySlider">Video Quality</label>
+              <span id="qualityValLabel" class="value-pill">85%</span>
             </div>
-            <input id="bitrateSlider" type="range" min="0.4" max="8.0" step="0.1" value="1.5" />
+            <input id="qualitySlider" type="range" min="10" max="100" step="1" value="85" />
             <div class="range-hints">
-              <span>Smaller file (0.4M)</span>
-              <span>Balanced (1.5M)</span>
-              <span>Higher quality (8.0M)</span>
+              <span>10%</span>
+              <span>85% (Recommended)</span>
+              <span>100%</span>
             </div>
           </div>
 
-          <div class="two-col-fields">
-            <div>
-              <label for="resolutionSelect" class="select-label">Max Resolution</label>
-              <select id="resolutionSelect" class="select-control">
-                <option value="0">Original Size</option>
-                <option value="1080">1080p (Full HD)</option>
-                <option value="720" selected>720p (HD)</option>
-                <option value="480">480p (SD)</option>
-                <option value="360">360p (Compact)</option>
-              </select>
+          <!-- Target File Size Slider (Dynamically scaled to uploaded video size) -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="targetSizeSlider">Target File Size</label>
+              <span id="targetSizeValLabel" class="value-pill">— (75% of original)</span>
             </div>
-
-            <div>
-              <label for="fpsSelect" class="select-label">Frame Rate</label>
-              <select id="fpsSelect" class="select-control">
-                <option value="24">24 FPS</option>
-                <option value="30" selected>30 FPS</option>
-                <option value="60">60 FPS</option>
-              </select>
+            <input id="targetSizeSlider" type="range" min="10" max="100" step="1" value="75" disabled />
+            <div class="range-hints">
+              <span id="minSizeHint">Min: 10%</span>
+              <span id="midSizeHint">Upload a video to scale</span>
+              <span id="maxSizeHint">Max: 100%</span>
+            </div>
+            <div id="alignmentNote" class="alignment-note">
+              Quality and Target File Size stay linked so lowering size preserves as much visual quality as possible without letting quality drop unfairly or exceed original size.
             </div>
           </div>
 
@@ -869,7 +875,7 @@
             </div>
 
             <div class="stat-card">
-              <span class="stat-label">Size Change</span>
+              <span class="stat-label">Size Reduction</span>
               <span id="savingsDisplay" class="stat-value" style="color: #059669;">0%</span>
               <span id="savingsSub" class="stat-sub">—</span>
             </div>
@@ -883,7 +889,7 @@
 
             <div class="preview-stage">
               <p id="previewPlaceholder" class="preview-placeholder">
-                Select an MP4, WebM, or MOV video to preview and compress it locally.
+                Select an MP4, WebM, or MOV video to compress it locally while keeping its original dimensions.
               </p>
               <video id="previewPlayer" controls playsinline class="preview-video" hidden></video>
             </div>
@@ -915,12 +921,12 @@
       <h2 id="downloadModalTitle" class="modal-title">Download Options</h2>
       <p class="modal-desc">Choose your file name and format before saving to your device.</p>
 
-      <div class="field-group">
+      <div class="field-group" style="border-bottom: none; padding-bottom: 0; margin-bottom: 14px;">
         <label for="customFileNameInput" class="select-label">File Name</label>
         <input id="customFileNameInput" type="text" class="text-control" placeholder="Enter file name" />
       </div>
 
-      <div class="field-group" style="margin-bottom: 0;">
+      <div class="field-group" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
         <label for="outputFormatSelect" class="select-label">Format</label>
         <select id="outputFormatSelect" class="select-control">
           <option value=".mp4" selected>.mp4</option>
@@ -969,12 +975,17 @@
     (function () {
       'use strict';
 
+      const MIN_RATIO_PCT = 10;
+      const MAX_RATIO_PCT = 100;
+
       const state = {
         fileName: 'video',
         origBytes: 0,
         origWidth: 0,
         origHeight: 0,
         duration: 0,
+        qualityPct: 85,
+        sizeRatioPct: 75,
         sourceUrl: null,
         compressedUrl: null,
         isCompressing: false,
@@ -988,10 +999,14 @@
         resetBtn: document.getElementById('resetBtn'),
         dropzoneLabel: document.getElementById('dropzoneLabel'),
         videoFileInput: document.getElementById('videoFileInput'),
-        bitrateSlider: document.getElementById('bitrateSlider'),
-        bitrateValLabel: document.getElementById('bitrateValLabel'),
-        resolutionSelect: document.getElementById('resolutionSelect'),
-        fpsSelect: document.getElementById('fpsSelect'),
+        qualitySlider: document.getElementById('qualitySlider'),
+        qualityValLabel: document.getElementById('qualityValLabel'),
+        targetSizeSlider: document.getElementById('targetSizeSlider'),
+        targetSizeValLabel: document.getElementById('targetSizeValLabel'),
+        minSizeHint: document.getElementById('minSizeHint'),
+        midSizeHint: document.getElementById('midSizeHint'),
+        maxSizeHint: document.getElementById('maxSizeHint'),
+        alignmentNote: document.getElementById('alignmentNote'),
         muteAudioCheckbox: document.getElementById('muteAudioCheckbox'),
         compressBtn: document.getElementById('compressBtn'),
         compressBtnText: document.getElementById('compressBtnText'),
@@ -1023,10 +1038,14 @@
         el.currentYear.textContent = String(new Date().getFullYear());
       }
 
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
       function formatBytes(bytes) {
         if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
         if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
         return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
       }
 
@@ -1037,6 +1056,69 @@
           .replace(/[\\/:*?"<>|]+/g, '-')
           .replace(/\s+/g, '-');
         return cleaned || `${state.fileName}-compressed`;
+      }
+
+      // Keeps Quality (%) and Target Size (%) aligned so small targets stay realistic
+      // and high quality targets don't claim impossible ultra-tiny file sizes.
+      function syncFromQuality(newQuality) {
+        const q = clamp(Math.round(newQuality), MIN_RATIO_PCT, MAX_RATIO_PCT);
+        state.qualityPct = q;
+
+        // Map quality (10..100) smoothly to size ratio (10..98)
+        const alignedRatio = clamp(Math.round(10 + ((q - 10) / 90) * 88), MIN_RATIO_PCT, 98);
+        state.sizeRatioPct = alignedRatio;
+        updateSliderUI();
+      }
+
+      function syncFromTargetSize(newRatio) {
+        const r = clamp(Math.round(newRatio), MIN_RATIO_PCT, MAX_RATIO_PCT);
+        state.sizeRatioPct = r;
+
+        // Map target size ratio (10..100) smoothly to achievable quality (12..100)
+        const alignedQuality = clamp(Math.round(12 + ((r - 10) / 90) * 88), MIN_RATIO_PCT, MAX_RATIO_PCT);
+        state.qualityPct = alignedQuality;
+        updateSliderUI();
+      }
+
+      function updateSliderUI() {
+        el.qualitySlider.value = String(state.qualityPct);
+        el.targetSizeSlider.value = String(state.sizeRatioPct);
+        el.qualityValLabel.textContent = `${state.qualityPct}%`;
+
+        if (state.origBytes > 0) {
+          const targetBytes = Math.round((state.origBytes * state.sizeRatioPct) / 100);
+          el.targetSizeValLabel.textContent = `${formatBytes(targetBytes)} (${state.sizeRatioPct}%)`;
+
+          const minBytes = Math.round((state.origBytes * MIN_RATIO_PCT) / 100);
+          const midBytes = Math.round((state.origBytes * 55) / 100);
+          el.minSizeHint.textContent = `Min: ${formatBytes(minBytes)} (10%)`;
+          el.midSizeHint.textContent = `Mid: ${formatBytes(midBytes)} (55%)`;
+          el.maxSizeHint.textContent = `Max: ${formatBytes(state.origBytes)} (100%)`;
+
+          el.alignmentNote.textContent =
+            `Aligned for compression: ~${formatBytes(targetBytes)} target size (${state.sizeRatioPct}% of original) with ${state.qualityPct}% quality preservation at original resolution.`;
+        } else {
+          el.targetSizeValLabel.textContent = `— (${state.sizeRatioPct}%)`;
+          el.minSizeHint.textContent = 'Min: 10%';
+          el.midSizeHint.textContent = 'Upload a video to scale';
+          el.maxSizeHint.textContent = 'Max: 100%';
+          el.alignmentNote.textContent =
+            'Quality and Target File Size stay linked so lowering size preserves as much visual quality as possible without letting quality drop unfairly or exceed original size.';
+        }
+      }
+
+      function computeTargetBitrateBps() {
+        const durationSec = state.duration > 0 ? state.duration : 10;
+        const origBitsPerSec = state.origBytes > 0 ? (state.origBytes * 8) / durationSec : 2_000_000;
+
+        // Target bitrate derived from chosen file size ratio and quality weight
+        const sizeFactor = state.sizeRatioPct / 100;
+        const qualityFactor = state.qualityPct / 100;
+        const blendedFactor = clamp((sizeFactor * 0.75 + qualityFactor * 0.25) * 0.85, 0.08, 0.92);
+
+        // Strictly cap below original bitrate so output aims to compress rather than bloat
+        const cappedBps = Math.min(origBitsPerSec * blendedFactor, origBitsPerSec * 0.92);
+        return Math.max(180_000, Math.round(cappedBps));
       }
 
       function pickSupportedMime() {
@@ -1070,6 +1152,9 @@
         state.origBytes = file.size;
         state.sourceUrl = URL.createObjectURL(file);
 
+        el.targetSizeSlider.disabled = false;
+        syncFromQuality(state.qualityPct);
+
         el.fileNameBadge.textContent = file.name;
         el.origSizeDisplay.textContent = formatBytes(file.size);
         el.compSizeDisplay.textContent = '—';
@@ -1088,7 +1173,7 @@
           state.origHeight = el.previewPlayer.videoHeight || 720;
           state.duration = el.previewPlayer.duration || 0;
           const durStr = Number.isFinite(state.duration) ? `${state.duration.toFixed(1)}s` : '';
-          el.origMetaSub.textContent = `${state.origWidth}×${state.origHeight}${durStr ? ' • ' + durStr : ''}`;
+          el.origMetaSub.textContent = `${state.origWidth}×${state.origHeight} (Original)${durStr ? ' • ' + durStr : ''}`;
           el.compressBtn.disabled = false;
         };
       }
@@ -1132,15 +1217,12 @@
         el.compressBtnText.textContent = 'Compressing...';
         el.cancelBtn.hidden = false;
         el.progressWrap.hidden = false;
-        el.progressStatusText.textContent = 'Encoding video locally...';
+        el.progressStatusText.textContent = 'Compressing locally at original resolution...';
         el.progressPctLabel.textContent = '0%';
         el.progressBar.style.width = '0%';
         el.openDownloadModalBtn.disabled = true;
 
-        const targetMaxHeight = Number(el.resolutionSelect.value) || 0;
-        const fps = Number(el.fpsSelect.value) || 30;
-        const mbps = parseFloat(el.bitrateSlider.value) || 1.5;
-        const videoBitsPerSecond = Math.round(mbps * 1_000_000);
+        const videoBitsPerSecond = computeTargetBitrateBps();
         const muteAudio = el.muteAudioCheckbox.checked;
 
         const hiddenVideo = document.createElement('video');
@@ -1155,21 +1237,16 @@
           else hiddenVideo.onloadedmetadata = resolve;
         });
 
-        let outW = hiddenVideo.videoWidth || state.origWidth || 1280;
-        let outH = hiddenVideo.videoHeight || state.origHeight || 720;
-
-        if (targetMaxHeight > 0 && outH > targetMaxHeight) {
-          const scale = targetMaxHeight / outH;
-          outH = targetMaxHeight;
-          outW = Math.max(2, Math.round((outW * scale) / 2) * 2);
-        }
+        // Always keep original dimensions
+        const outW = hiddenVideo.videoWidth || state.origWidth || 1280;
+        const outH = hiddenVideo.videoHeight || state.origHeight || 720;
 
         const canvas = document.createElement('canvas');
         canvas.width = outW;
         canvas.height = outH;
         const ctx = canvas.getContext('2d');
 
-        const canvasStream = canvas.captureStream(fps);
+        const canvasStream = canvas.captureStream();
         const tracks = [...canvasStream.getVideoTracks()];
 
         if (!muteAudio && typeof hiddenVideo.captureStream === 'function') {
@@ -1220,7 +1297,7 @@
           el.progressStatusText.textContent = 'Compression complete!';
 
           el.compSizeDisplay.textContent = formatBytes(blob.size);
-          el.compMetaSub.textContent = `${outW}×${outH} • ${mbps.toFixed(1)} Mbps`;
+          el.compMetaSub.textContent = `${outW}×${outH} • ${state.qualityPct}% quality`;
 
           const diff = state.origBytes - blob.size;
           const pct = state.origBytes > 0 ? Math.round((diff / state.origBytes) * 100) : 0;
@@ -1232,7 +1309,7 @@
           } else {
             el.savingsDisplay.textContent = `+${Math.abs(pct)}%`;
             el.savingsDisplay.style.color = '#d97706';
-            el.savingsSub.textContent = `${formatBytes(Math.abs(diff))} larger`;
+            el.savingsSub.textContent = `${formatBytes(Math.abs(diff))} larger (codec overhead)`;
           }
 
           el.previewHeading.textContent = 'Compressed Video Preview';
@@ -1339,20 +1416,28 @@
         }
       });
 
-      el.bitrateSlider.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value) || 1.5;
-        el.bitrateValLabel.textContent = `${val.toFixed(1)} Mbps`;
+      el.qualitySlider.addEventListener('input', (e) => {
+        syncFromQuality(parseFloat(e.target.value));
+      });
+
+      el.targetSizeSlider.addEventListener('input', (e) => {
+        syncFromTargetSize(parseFloat(e.target.value));
       });
 
       el.resetBtn.addEventListener('click', () => {
         stopActiveCompression();
-        el.bitrateSlider.value = '1.5';
-        el.bitrateValLabel.textContent = '1.5 Mbps';
-        el.resolutionSelect.value = '720';
-        el.fpsSelect.value = '30';
+        state.qualityPct = 85;
+        state.sizeRatioPct = 75;
         el.muteAudioCheckbox.checked = false;
         el.progressWrap.hidden = true;
+        if (state.origBytes > 0) {
+          syncFromQuality(85);
+        } else {
+          updateSliderUI();
+        }
       });
+
+      updateSliderUI();
     })();
   </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Create clean, customizable invoices with line items, taxes, discounts, world currencies, live preview, and print/PDF export in your browser." />
+  <meta name="description" content="Create clean, customizable invoices with line items, taxes, discounts, world currencies, custom logo cropping, live preview, and print/PDF export in your browser." />
   <title>Invoice Generator — OryoHub</title>
 
   <!-- Brand Icons & Manifest -->
@@ -42,6 +42,7 @@
       --trust-text: #065f46;
       --trust-dot: #059669;
       --danger-text: #b91c1c;
+      --danger-bg: #fef2f2;
       --border-color: #cbd5e1;
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -367,7 +368,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .party-col {
@@ -404,6 +405,166 @@
       border-color: var(--accent);
       background-color: var(--bg-surface);
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    /* Custom Logo Upload + Crop Box */
+    .logo-box {
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+    }
+
+    .logo-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .logo-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .logo-status.active {
+      color: var(--trust-text);
+    }
+
+    .logo-btns-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .upload-label-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .upload-label-btn:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .btn-sm-outline {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #bfdbfe;
+      background-color: var(--accent-soft);
+      color: #1e3a8a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sm-outline:hover:not(:disabled) {
+      background-color: #dbeafe;
+    }
+
+    .btn-sm-outline:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-sm-danger {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #fecaca;
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Cropper Modal */
+    .crop-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .crop-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .crop-modal-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .crop-canvas-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      margin-bottom: 14px;
+    }
+
+    #cropCanvas {
+      width: 240px;
+      height: 240px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #94a3b8;
+      background-color: #ffffff;
+    }
+
+    .crop-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .crop-slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .crop-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .crop-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .items-section {
@@ -519,13 +680,14 @@
     }
 
     .sheet-icon {
-      width: 38px;
-      height: 38px;
+      width: 48px;
+      height: 48px;
       border-radius: 10px;
       background-color: var(--accent-soft);
       border: 1px solid #bfdbfe;
-      padding: 6px;
-      object-fit: contain;
+      padding: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
     }
 
     .sheet-from-name {
@@ -701,6 +863,16 @@
       object-fit: contain;
     }
 
+    .footer-tool-url {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .footer-tool-url:hover {
+      text-decoration: underline;
+    }
+
     .footer-nav {
       display: flex;
       align-items: center;
@@ -829,7 +1001,7 @@
           <div class="tool-pill">Billing &amp; Document Utility</div>
           <h1 class="page-title">Invoice Generator</h1>
           <p class="page-subtitle">
-            Build clean invoices with world currencies, live item totals, discounts, taxes, preview mode, and one-click print or PDF export.
+            Build clean invoices with world currencies, custom cropped logos, live item totals, discounts, taxes, preview mode, and print/PDF export.
           </p>
         </div>
 
@@ -964,6 +1136,23 @@
             </div>
           </div>
 
+          <!-- Custom Invoice Logo Upload & Crop Controls -->
+          <div class="logo-box">
+            <div class="logo-box-top">
+              <span class="field-label" style="margin: 0;">Invoice Logo (Upload &amp; Crop)</span>
+              <span id="invoiceLogoStatus" class="logo-status">Default icon</span>
+            </div>
+
+            <div class="logo-btns-row">
+              <label for="invoiceLogoInput" class="upload-label-btn">
+                Upload Image
+                <input id="invoiceLogoInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="openCropBtn" type="button" class="btn-sm-outline" disabled>Crop Logo</button>
+              <button id="removeInvoiceLogoBtn" type="button" class="btn-sm-danger hidden">Reset Logo</button>
+            </div>
+          </div>
+
           <div class="items-section">
             <div class="items-header">
               <span class="field-label" style="margin: 0;">Line Items</span>
@@ -999,11 +1188,12 @@
             <div class="sheet-top">
               <div class="sheet-brand">
                 <img
+                  id="prevLogoImg"
                   src="../../assets/images/icon.png"
-                  alt="Brand Icon"
+                  alt="Invoice Logo"
                   class="sheet-icon"
-                  width="38"
-                  height="38"
+                  width="48"
+                  height="48"
                 />
                 <div>
                   <p id="prevFromName" class="sheet-from-name">Northstar Cloud Labs</p>
@@ -1086,13 +1276,49 @@
     </div>
   </main>
 
-  <!-- Shared Single-Row Footer -->
+  <!-- Logo Crop Modal -->
+  <div id="cropModal" class="crop-modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+    <div class="crop-modal-card">
+      <h2 id="cropModalTitle" class="crop-modal-title">Crop Invoice Logo</h2>
+
+      <div class="crop-canvas-wrap">
+        <canvas id="cropCanvas" width="240" height="240"></canvas>
+      </div>
+
+      <div class="crop-controls">
+        <label class="crop-slider-row">
+          <span>Zoom</span>
+          <input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" />
+          <span id="cropZoomVal" class="mono">1.00x</span>
+        </label>
+
+        <label class="crop-slider-row">
+          <span>Horizontal</span>
+          <input id="cropOffsetX" type="range" min="-100" max="100" step="1" value="0" />
+          <span id="cropXVal" class="mono">0</span>
+        </label>
+
+        <label class="crop-slider-row">
+          <span>Vertical</span>
+          <input id="cropOffsetY" type="range" min="-100" max="100" step="1" value="0" />
+          <span id="cropYVal" class="mono">0</span>
+        </label>
+      </div>
+
+      <div class="crop-modal-actions">
+        <button id="cancelCropBtn" type="button" class="btn-secondary">Cancel</button>
+        <button id="applyCropBtn" type="button" class="btn-primary" style="width: auto; margin: 0;">Apply Crop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Single-Row Footer with Site Logo & Tool URL -->
   <footer class="site-footer no-print">
     <div class="container footer-inner">
       <div class="footer-brand">
         <img
           src="../../assets/images/icon.png"
-          alt="OryoHub Icon"
+          alt="OryoHub Logo"
           class="footer-icon"
           width="28"
           height="28"
@@ -1100,6 +1326,7 @@
           decoding="async"
         />
         <span>OryoHub</span>
+        <a href="https://oryohub.com/tools/invoice-generator/" class="footer-tool-url mono">https://oryohub.com/tools/invoice-generator/</a>
       </div>
 
       <nav class="footer-nav" aria-label="Footer Navigation">
@@ -1118,6 +1345,8 @@
     (function () {
       'use strict';
 
+      const DEFAULT_ICON_SRC = '../../assets/images/icon.png';
+
       function todayISO(offsetDays = 0) {
         const d = new Date();
         d.setDate(d.getDate() + offsetDays);
@@ -1135,6 +1364,7 @@
       const state = {
         currency: '$',
         previewFocused: false,
+        customLogoDataUrl: '',
         invNumber: 'INV-1042',
         invDate: todayISO(0),
         dueDate: todayISO(14),
@@ -1163,6 +1393,21 @@
         fromContactInput: document.getElementById('fromContactInput'),
         toNameInput: document.getElementById('toNameInput'),
         toContactInput: document.getElementById('toContactInput'),
+        invoiceLogoInput: document.getElementById('invoiceLogoInput'),
+        invoiceLogoStatus: document.getElementById('invoiceLogoStatus'),
+        openCropBtn: document.getElementById('openCropBtn'),
+        removeInvoiceLogoBtn: document.getElementById('removeInvoiceLogoBtn'),
+        prevLogoImg: document.getElementById('prevLogoImg'),
+        cropModal: document.getElementById('cropModal'),
+        cropCanvas: document.getElementById('cropCanvas'),
+        cropZoom: document.getElementById('cropZoom'),
+        cropZoomVal: document.getElementById('cropZoomVal'),
+        cropOffsetX: document.getElementById('cropOffsetX'),
+        cropXVal: document.getElementById('cropXVal'),
+        cropOffsetY: document.getElementById('cropOffsetY'),
+        cropYVal: document.getElementById('cropYVal'),
+        cancelCropBtn: document.getElementById('cancelCropBtn'),
+        applyCropBtn: document.getElementById('applyCropBtn'),
         addItemBtn: document.getElementById('addItemBtn'),
         itemsEditorList: document.getElementById('itemsEditorList'),
         taxRateInput: document.getElementById('taxRateInput'),
@@ -1192,6 +1437,9 @@
         el.currentYear.textContent = String(new Date().getFullYear());
       }
 
+      let uploadedSourceImg = null;
+      let croppedSourceImg = null;
+
       function formatMoney(num) {
         const n = Number.isFinite(num) ? num : 0;
         return `${state.currency}${n.toLocaleString('en-US', {
@@ -1206,6 +1454,84 @@
           .replace(/"/g, '&quot;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
+      }
+
+      function drawCropPreview() {
+        if (!uploadedSourceImg || !el.cropCanvas) return;
+        const ctx = el.cropCanvas.getContext('2d');
+        const cw = el.cropCanvas.width;
+        const ch = el.cropCanvas.height;
+        const zoom = parseFloat(el.cropZoom.value) || 1;
+        const oxPct = parseFloat(el.cropOffsetX.value) || 0;
+        const oyPct = parseFloat(el.cropOffsetY.value) || 0;
+
+        el.cropZoomVal.textContent = `${zoom.toFixed(2)}x`;
+        el.cropXVal.textContent = `${Math.round(oxPct)}%`;
+        el.cropYVal.textContent = `${Math.round(oyPct)}%`;
+
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cw, ch);
+
+        const iw = uploadedSourceImg.naturalWidth || uploadedSourceImg.width || 1;
+        const ih = uploadedSourceImg.naturalHeight || uploadedSourceImg.height || 1;
+        const baseScale = Math.max(cw / iw, ch / ih) * zoom;
+        const drawW = iw * baseScale;
+        const drawH = ih * baseScale;
+
+        const maxShiftX = Math.max(0, (drawW - cw) / 2);
+        const maxShiftY = Math.max(0, (drawH - ch) / 2);
+
+        const dx = (cw - drawW) / 2 + (oxPct / 100) * (maxShiftX || cw * 0.25);
+        const dy = (ch - drawH) / 2 + (oyPct / 100) * (maxShiftY || ch * 0.25);
+
+        ctx.drawImage(uploadedSourceImg, dx, dy, drawW, drawH);
+      }
+
+      function openCropModal() {
+        if (!uploadedSourceImg) return;
+        el.cropZoom.value = '1';
+        el.cropOffsetX.value = '0';
+        el.cropOffsetY.value = '0';
+        drawCropPreview();
+        el.cropModal.classList.remove('hidden');
+      }
+
+      function closeCropModal() {
+        el.cropModal.classList.add('hidden');
+      }
+
+      function applyCroppedLogo() {
+        if (!uploadedSourceImg || !el.cropCanvas) return;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = 256;
+        outCanvas.height = 256;
+        const ctx = outCanvas.getContext('2d');
+        ctx.drawImage(el.cropCanvas, 0, 0, outCanvas.width, outCanvas.height);
+
+        const dataUrl = outCanvas.toDataURL('image/png');
+        state.customLogoDataUrl = dataUrl;
+        el.prevLogoImg.src = dataUrl;
+        el.invoiceLogoStatus.textContent = 'Custom cropped logo';
+        el.invoiceLogoStatus.classList.add('active');
+        el.removeInvoiceLogoBtn.classList.remove('hidden');
+
+        const img = new Image();
+        img.src = dataUrl;
+        croppedSourceImg = img;
+        closeCropModal();
+      }
+
+      function resetCustomLogo() {
+        state.customLogoDataUrl = '';
+        uploadedSourceImg = null;
+        croppedSourceImg = null;
+        el.invoiceLogoInput.value = '';
+        el.prevLogoImg.src = DEFAULT_ICON_SRC;
+        el.invoiceLogoStatus.textContent = 'Default icon';
+        el.invoiceLogoStatus.classList.remove('active');
+        el.openCropBtn.disabled = true;
+        el.removeInvoiceLogoBtn.classList.add('hidden');
       }
 
       function renderEditorItems() {
@@ -1340,6 +1666,36 @@
         el.prevGrandTotal.textContent = formatMoney(grandTotal);
       }
 
+      el.invoiceLogoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !file.type || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedSourceImg = img;
+            el.openCropBtn.disabled = false;
+            openCropModal();
+          };
+          img.src = String(event.target.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      el.openCropBtn.addEventListener('click', () => {
+        if (croppedSourceImg) {
+          uploadedSourceImg = croppedSourceImg;
+        }
+        openCropModal();
+      });
+
+      el.removeInvoiceLogoBtn.addEventListener('click', resetCustomLogo);
+      el.cancelCropBtn.addEventListener('click', closeCropModal);
+      el.applyCropBtn.addEventListener('click', applyCroppedLogo);
+      el.cropZoom.addEventListener('input', drawCropPreview);
+      el.cropOffsetX.addEventListener('input', drawCropPreview);
+      el.cropOffsetY.addEventListener('input', drawCropPreview);
+
       el.previewBtn.addEventListener('click', () => {
         state.previewFocused = !state.previewFocused;
         el.invoiceGrid.classList.toggle('preview-focused', state.previewFocused);
@@ -1400,6 +1756,7 @@
         state.items = defaultItems();
         state.nextId = 3;
 
+        resetCustomLogo();
         el.invoiceGrid.classList.remove('preview-focused');
         el.previewBtn.classList.remove('active');
         el.previewBtn.textContent = 'Preview';

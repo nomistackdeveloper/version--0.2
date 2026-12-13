@@ -3,305 +3,1685 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Resume Builder — OryoHub</title>
-  <meta name="description" content="Build a clean, ATS-friendly resume with smart bullet enhancements, live preview, and print/PDF export on OryoHub." />
-  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+  <title>AI Resume Builder — Free Next-Level Two-Column CV + PDF Export | OryoHub</title>
+  <meta name="description" content="Build a modern Next-Level Two-Column CV with circular profile photo cropping, role-based objective generation, certifications, languages, and instant Print/PDF export locally in your browser on OryoHub." />
+  <meta name="keywords" content="ai resume builder, free cv maker, two column resume template, resume with photo, photo crop resume, print resume to pdf, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/ai-resume-builder/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:url" content="https://oryohub.com/tools/ai-resume-builder/" />
+  <meta property="og:title" content="AI Resume Builder — Next-Level Two-Column CV | OryoHub" />
+  <meta property="og:description" content="Create a modern Next-Level Two-Column CV with circular profile photo adjustment, role-based objective presets, and instant PDF export." />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Resume Builder — OryoHub" />
+  <meta name="twitter:description" content="Build a Next-Level Two-Column CV with profile photo cropping, action-verb enhancer, and instant PDF export locally in your browser." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Brand Icons -->
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/icon.png" />
+
+  <!-- JSON-LD Structured Data for SEO, AEO & GEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "AI Resume Builder — OryoHub",
+          "url": "https://oryohub.com/tools/ai-resume-builder/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
+          "description": "Free client-side AI Resume Builder featuring a modern Next-Level Two-Column CV Template with circular profile photo framing, role-based summary generation, certifications, languages, and Print/PDF export.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "OryoHub",
+            "url": "https://oryohub.com"
           }
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Use the AI Resume Builder on OryoHub",
+          "description": "Create, customize, and export a Next-Level Two-Column CV in four simple steps.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Enter Personal Details & Target Role",
+              "text": "Fill in your Full Name, Target Role, Contact, and Address. Entering or updating your target role automatically generates a tailored Objective/Summary."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Upload & Adjust Your Circular Profile Photo",
+              "text": "Upload a photo and use the zoom and horizontal/vertical position sliders to frame your face cleanly inside the circular header badge."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Fill Experience, Sidebar & Newline Lists",
+              "text": "Enter your work experience, education, certifications, skills, and languages—pressing Enter for each new line in Skills and Languages, and using AI Polish Summary or Boost Action Verbs anytime."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Export as PDF or Copy Markdown",
+              "text": "Click Print / Save PDF to generate a crisp, full-color PDF resume, or click Copy Markdown to copy your formatted resume text."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the Next-Level Two-Column CV layout work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Next-Level Template formats your CV into a modern two-column design with a deep navy curved header banner, circular profile photo, left sidebar (Education, Certifications, Skills, Language), and structured right column (Work Experience, Objective, Contact, Address)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the Next-Level Template print with its colors and circular photo intact?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The print stylesheet enforces exact color printing so the dark navy header, cyan accent curve, circular profile photo, section icons, and two-column layout export cleanly when you click Print / Save PDF."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my profile photo and personal CV details saved on OryoHub servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Everything runs 100% locally inside your web browser using client-side JavaScript. None of your photos, personal contact details, education records, or exported PDFs are ever uploaded or stored on any server."
+              }
+            }
+          ]
         }
-      }
-    };
+      ]
+    }
   </script>
+
   <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --container-max: 1240px;
+      --header-height: 68px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Sticky Header matching OryoHub */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      min-width: 170px;
+      min-height: 44px;
+      max-width: 170px;
+      max-height: 44px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding: 28px 16px 36px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .top-bar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 8px;
+    }
+
+    .page-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #4f46e5;
+    }
+
+    .page-title {
+      font-size: clamp(1.6rem, 3.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .page-subtitle {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .secondary-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .primary-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #0284c7, #1d4ed8, #4f46e5);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.95;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    /* 2-Column Editor + Live Preview */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sync-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-divider {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .two-field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .two-field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .text-input,
+    .text-area {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input.bold-val {
+      font-weight: 600;
+    }
+
+    .text-area {
+      line-height: 1.5;
+      resize: none;
+      overflow-y: hidden;
+      min-height: 68px;
+    }
+
+    .text-input:focus,
+    .text-area:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+      background-color: #ffffff;
+    }
+
+    .field-helper {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* Photo Upload & Adjustment Controls */
+    .photo-upload-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed #94a3b8;
+      background-color: #f8fafc;
+    }
+
+    .photo-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .photo-thumb {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      min-height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0284c7;
+      background-color: #e2e8f0;
+      display: none;
+    }
+
+    .photo-thumb.visible {
+      display: block;
+    }
+
+    .photo-meta {
+      min-width: 0;
+    }
+
+    .photo-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .photo-hint {
+      font-size: 0.74rem;
+      color: #475569;
+    }
+
+    .photo-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .upload-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .upload-btn:hover {
+      background-color: #dbeafe;
+    }
+
+    .mini-action-btn {
+      display: none;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-action-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .mini-action-btn.visible {
+      display: inline-block;
+    }
+
+    .remove-photo-btn {
+      display: none;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      background-color: #fef2f2;
+      color: #b91c1c;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-photo-btn.visible {
+      display: inline-block;
+    }
+
+    .crop-controls-panel {
+      display: none;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .crop-controls-panel.visible {
+      display: flex;
+    }
+
+    .crop-slider-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 46px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .crop-slider-row input[type="range"] {
+      width: 100%;
+      accent-color: #0284c7;
+      cursor: pointer;
+    }
+
+    .section-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ai-pill-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd6fe;
+      background-color: #f5f3ff;
+      color: #5b21b6;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ai-pill-btn:hover {
+      background-color: #ede9fe;
+    }
+
+    .ai-pill-btn.blue {
+      border-color: #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .ai-pill-btn.blue:hover {
+      background-color: #dbeafe;
+    }
+
+    /* =========================================================
+       NEXT LEVEL TWO-COLUMN EXECUTIVE CV
+       (Dark Navy Curved Header + Circular Photo + Sidebar)
+    ========================================================= */
+    .next-level-sheet {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(11, 34, 57, 0.08);
+    }
+
+    .nl-banner {
+      position: relative;
+      background: linear-gradient(135deg, #0b2239 0%, #0f2f4f 100%);
+      border-bottom: 8px solid #1aa3c8;
+      border-bottom-left-radius: 42% 38px;
+      border-bottom-right-radius: 18% 14px;
+      padding: 24px 26px 26px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    @media (max-width: 580px) {
+      .nl-banner {
+        flex-direction: column;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+    }
+
+    .nl-photo-ring {
+      width: 126px;
+      height: 126px;
+      min-width: 126px;
+      min-height: 126px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nl-photo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .nl-photo-img.visible {
+      display: block;
+    }
+
+    .nl-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      color: #0b2239;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nl-banner-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nl-name {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .nl-role {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #38bdf8;
+      line-height: 1.4;
+    }
+
+    .nl-body-grid {
+      display: grid;
+      grid-template-columns: 37% 63%;
+      padding: 18px 20px 24px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .nl-body-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nl-sidebar {
+      background-color: #f1f6f9;
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nl-main-col {
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nl-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .nl-sec-icon {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      min-height: 26px;
+      border-radius: 50%;
+      background-color: #0b2239;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nl-sec-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0b2239;
+    }
+
+    .nl-bullet-list {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+
+    .nl-bullet-list li::marker {
+      color: #0b2239;
+    }
+
+    .nl-lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1e293b;
+      letter-spacing: 0.02em;
+    }
+
+    .nl-exp-role-line {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .nl-exp-role-line span {
+      font-weight: 600;
+      color: #0284c7;
+    }
+
+    .nl-main-bullets {
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .nl-objective-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #1e293b;
+      line-height: 1.55;
+      letter-spacing: 0.015em;
+    }
+
+    .nl-contact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .nl-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-word;
+    }
+
+    .nl-mini-dot {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      background-color: #0b2239;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nl-address-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+
+    /* How to Use & FAQ Sections (SEO / AEO / GEO) */
+    .info-section {
+      margin-top: 24px;
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .section-desc {
+      font-size: 0.875rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      padding: 16px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step-text {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .faq-list {
+      margin-top: 8px;
+    }
+
+    .faq-item {
+      border-top: 1px solid #e2e8f0;
+      padding: 14px 0;
+    }
+
+    .faq-item:first-child {
+      border-top: none;
+    }
+
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      user-select: none;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    details[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.6;
+      padding-right: 16px;
+    }
+
+    /* Shared Single-Row Footer matching OryoHub */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      max-width: 28px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .footer-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .footer-nav a {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo {
+        width: 154px;
+        height: 40px;
+        min-width: 154px;
+        min-height: 40px;
+        max-width: 154px;
+        max-height: 40px;
+      }
+
+      .header-badge {
+        display: none;
+      }
+
+      .footer-nav {
+        gap: 10px;
+        font-size: 0.78rem;
+      }
+    }
+
+    /* Clean Print / PDF Styling */
     @media print {
       body {
         background: #ffffff !important;
         color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
+
       .no-print {
         display: none !important;
       }
-      .print-resume-sheet {
+
+      .main-wrap {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .workspace-grid {
+        display: block !important;
+      }
+
+      .next-level-sheet {
         box-shadow: none !important;
         border: none !important;
-        padding: 0 !important;
+        border-radius: 0 !important;
         margin: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
       }
+
+      .nl-body-grid {
+        grid-template-columns: 37% 63% !important;
+      }
     }
   </style>
-  
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky OryoHub Header -->
-  <header class="no-print sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand + Home Link -->
-      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-          <img
-            src="../../assets/images/icon.svg"
-            alt="OryoHub Logo"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="oryoGradRes" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="50%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradRes)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
-            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
-          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ AI Resume Builder</span>
-        </div>
+  <!-- Google AdSense Script (Uncomment when applying/activating and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!--
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"
+  ></script>
+  -->
+</head>
+<body>
+
+  <!-- Clean Sticky Header -->
+  <header class="site-header no-print" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
       </a>
 
-      <!-- Right Navigation & Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a
-          href="https://oryohub.com"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span class="hidden sm:inline">All Tools</span>
-        </a>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          aria-label="Toggle dark or light theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-        >
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <main class="main-wrap">
     <!-- Title & Top Actions -->
-    <div class="no-print flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <div class="top-bar no-print">
       <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+        <div class="page-badge">
+          <span class="page-badge-dot" aria-hidden="true"></span>
           Career &amp; Resume Utility
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          AI Resume Builder
-        </h1>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Draft, enhance bullet points with action-oriented phrasing, preview your resume live, and export to PDF or text.
+        <h1 class="page-title">AI Resume Builder</h1>
+        <p class="page-subtitle">
+          Build a modern Next-Level Two-Column CV with circular photo cropping, role-based objective generation, action-verb enhancer, and instant PDF export.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button
-          id="copyMarkdownBtn"
-          type="button"
-          class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-        >
+      <div class="top-actions">
+        <button id="copyMarkdownBtn" type="button" class="secondary-btn">
           <span id="copyMarkdownText">Copy Markdown</span>
         </button>
 
-        <button
-          id="printResumeBtn"
-          type="button"
-          class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button id="printResumeBtn" type="button" class="primary-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
           <span>Print / Save PDF</span>
         </button>
 
-        <button
-          id="resetResumeBtn"
-          type="button"
-          class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-        >
-          Reset
-        </button>
+        <button id="resetResumeBtn" type="button" class="secondary-btn">Reset</button>
       </div>
     </div>
 
-    <!-- 2-Column Editor + Live Preview -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- AdSense Portion 1: Top Banner Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored banner" class="card no-print" style="padding: 12px; text-align: center; margin-bottom: 20px;">
+      <p style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 6px;">Advertisement</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:100%;"
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot="1111111111"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </section>
+    -->
 
-      <!-- Left Column: Builder Controls (6 cols) -->
-      <section aria-label="Resume editor" class="no-print lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Resume Sections</h2>
-          <span class="text-[11px] font-mono text-slate-400">Live sync</span>
+    <!-- 2-Column Editor + Live Preview -->
+    <div class="workspace-grid">
+      <!-- Left Column: Builder Controls -->
+      <section aria-label="Resume editor" class="card no-print">
+        <div class="panel-head">
+          <h2 class="panel-title">Resume Sections</h2>
+          <span class="sync-tag mono">Live sync</span>
         </div>
 
         <!-- Personal Info -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="two-field-grid">
           <div>
-            <label for="fullNameInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Full Name</label>
-            <input id="fullNameInput" type="text" value="Alex Rivera" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label for="fullNameInput" class="field-label">Full Name</label>
+            <input id="fullNameInput" type="text" value="Alex Rivera" class="text-input bold-val" />
           </div>
           <div>
-            <label for="roleTitleInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Target Role</label>
-            <input id="roleTitleInput" type="text" value="Junior Web &amp; Software Developer" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label for="roleTitleInput" class="field-label">Target Role</label>
+            <input id="roleTitleInput" type="text" value="Computer Operator &amp; Office Administrator" placeholder="e.g. Driver, Web Developer..." class="text-input bold-val" />
           </div>
           <div>
-            <label for="contactInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Email &amp; Phone</label>
-            <input id="contactInput" type="text" value="alex.rivera@example.com • +92 300 0000000" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label for="phoneInput" class="field-label">Phone / WhatsApp</label>
+            <input id="phoneInput" type="text" value="+92 300 0000000" class="text-input" />
           </div>
           <div>
-            <label for="locationLinkInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Location &amp; Portfolio</label>
-            <input id="locationLinkInput" type="text" value="Lahore, PK • github.com/alexrivera" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label for="emailInput" class="field-label">Email Address</label>
+            <input id="emailInput" type="text" value="alex.rivera@example.com" class="text-input" />
           </div>
         </div>
 
-        <!-- Summary + Smart Polish -->
-        <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex items-center justify-between">
-            <label for="summaryInput" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Professional Summary</label>
-            <button
-              id="polishSummaryBtn"
-              type="button"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900/60 transition-colors cursor-pointer"
-            >
-              ✨ AI Polish Summary
+        <div style="margin-top: 12px;">
+          <label for="addressInput" class="field-label">Address / Location</label>
+          <input id="addressInput" type="text" value="Lahore, Punjab, Pakistan" class="text-input" />
+        </div>
+
+        <!-- Profile Photo Upload & Crop/Position Adjustment -->
+        <div class="form-divider">
+          <span class="field-label">Profile Photo &amp; Framing</span>
+          <div class="photo-upload-box">
+            <div class="photo-top-row">
+              <div class="photo-preview-row">
+                <img id="photoEditorThumb" src="" alt="Selected profile thumbnail" class="photo-thumb" width="52" height="52" />
+                <div class="photo-meta">
+                  <div id="photoStatusTitle" class="photo-title">No photo added</div>
+                  <div id="photoStatusHint" class="photo-hint">JPG, PNG, or WebP &bull; Stays 100% in your browser</div>
+                </div>
+              </div>
+              <div class="photo-btns">
+                <label for="photoFileInput" class="upload-btn">Upload Photo</label>
+                <input id="photoFileInput" type="file" accept="image/*" style="display: none;" />
+                <button id="resetCropBtn" type="button" class="mini-action-btn">Reset Crop</button>
+                <button id="removePhotoBtn" type="button" class="remove-photo-btn">Remove</button>
+              </div>
+            </div>
+
+            <div id="cropControlsPanel" class="crop-controls-panel">
+              <div class="crop-slider-row">
+                <label for="photoZoomRange">Zoom</label>
+                <input id="photoZoomRange" type="range" min="1" max="2.5" step="0.05" value="1" />
+                <span id="photoZoomVal" class="mono">1.00x</span>
+              </div>
+              <div class="crop-slider-row">
+                <label for="photoPanXRange">Move X</label>
+                <input id="photoPanXRange" type="range" min="-100" max="100" step="1" value="0" />
+                <span id="photoPanXVal" class="mono">0%</span>
+              </div>
+              <div class="crop-slider-row">
+                <label for="photoPanYRange">Move Y</label>
+                <input id="photoPanYRange" type="range" min="-100" max="100" step="1" value="0" />
+                <span id="photoPanYVal" class="mono">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary / Objective + Role-Based Generator -->
+        <div class="form-divider">
+          <div class="section-toolbar">
+            <label for="summaryInput" class="field-label" style="margin-bottom: 0;">Objective / Summary</label>
+            <button id="polishSummaryBtn" type="button" class="ai-pill-btn">
+              &#10024; Generate for Role
             </button>
           </div>
-          <textarea
-            id="summaryInput"
-            rows="3"
-            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
-          >Detail-oriented developer experienced with HTML, CSS, JavaScript, Python, and SQL. Focused on building responsive web tools and clean user interfaces.</textarea>
+          <textarea id="summaryInput" class="text-area">Detail-oriented professional experienced in office administration, data entry, document formatting, and modern web utilities. Focused on accuracy, smooth record management, and reliable administrative support.</textarea>
+          <p class="field-helper">Updates automatically when you change Target Role unless you edit it manually.</p>
         </div>
 
         <!-- Experience + Smart Bullet Enhancer -->
-        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Experience / Internship</span>
-            <button
-              id="enhanceBulletsBtn"
-              type="button"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors cursor-pointer"
-            >
-              ✨ Boost Action Verbs
+        <div class="form-divider form-section">
+          <div class="section-toolbar" style="margin-bottom: 0;">
+            <span class="field-label" style="margin-bottom: 0;">Work Experience</span>
+            <button id="enhanceBulletsBtn" type="button" class="ai-pill-btn blue">
+              &#10024; Boost Action Verbs
             </button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="expRoleInput" type="text" value="IT & Web Development Intern" placeholder="Job Title" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            <input id="expCompanyInput" type="text" value="TechWorks Solutions • 2026" placeholder="Company & Dates" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="two-field-grid">
+            <input id="expRoleInput" type="text" value="Computer Operator &amp; Web Assistant" aria-label="Job Title" placeholder="Job Title" class="text-input bold-val" />
+            <input id="expCompanyInput" type="text" value="TechWorks Solutions &bull; 2026" aria-label="Company and Dates" placeholder="Company &amp; Dates" class="text-input" />
           </div>
 
-          <textarea
-            id="expBulletsInput"
-            rows="4"
-            placeholder="One bullet point per line..."
-            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
-          >Built responsive web pages and internal forms using HTML, CSS, and JavaScript.
-Assisted with database queries and reporting workflows.
-Collaborated with team members to test and fix UI bugs.</textarea>
+          <textarea id="expBulletsInput" aria-label="Experience bullet points" placeholder="One bullet point per line..." class="text-area">Managed official records, data entry, and daily digital reports.
+Handled typing, document formatting, and office correspondence.
+Built responsive web pages and internal forms using HTML5, CSS3, and JavaScript.</textarea>
         </div>
 
-        <!-- Skills & Education -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <!-- Education & Certifications -->
+        <div class="form-divider two-field-grid">
           <div>
-            <label for="skillsInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Skills (comma separated)</label>
-            <input id="skillsInput" type="text" value="HTML5, CSS3, Tailwind CSS, JavaScript, Python, SQL, Git" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label for="educationInput" class="field-label">Education (one per line)</label>
+            <textarea id="educationInput" class="text-area">Intermediate in Computer Science / IT — BISE Lahore
+Matriculation in Science — BISE Lahore</textarea>
           </div>
           <div>
-            <label for="educationInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Education</label>
-            <input id="educationInput" type="text" value="Intermediate in Computer Science / IT" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <label for="certificationsInput" class="field-label">Certifications (one per line)</label>
+            <textarea id="certificationsInput" class="text-area">Office Automation &amp; Computer Operator Certificate
+Graphic Designing &amp; Web Basics Certificate</textarea>
+          </div>
+        </div>
+
+        <!-- Skills & Languages (Newline-Separated) -->
+        <div class="form-divider two-field-grid">
+          <div>
+            <label for="skillsInput" class="field-label">Skills (one per line, press Enter)</label>
+            <textarea id="skillsInput" placeholder="Press Enter for each skill..." class="text-area">MS Office
+Computer Operating
+Graphic Design
+HTML5, CSS3 &amp; JavaScript
+Node.js</textarea>
+          </div>
+          <div>
+            <label for="languagesInput" class="field-label">Languages (one per line, press Enter)</label>
+            <textarea id="languagesInput" placeholder="Press Enter for each language..." class="text-area">English (Intermediate)
+Urdu (Professional)
+Punjabi (Native)</textarea>
           </div>
         </div>
       </section>
 
-      <!-- Right Column: Live Resume Preview (6 cols) -->
-      <section aria-label="Live resume preview" class="lg:col-span-6">
-        <article id="resumeSheet" class="print-resume-sheet bg-white text-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
-          <!-- Header -->
-          <div class="border-b-2 border-slate-900 pb-4">
-            <h2 id="prevFullName" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Alex Rivera</h2>
-            <p id="prevRoleTitle" class="text-sm font-bold text-blue-600 mt-0.5">Junior Web &amp; Software Developer</p>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 mt-2 font-mono">
-              <span id="prevContact">alex.rivera@example.com • +92 300 0000000</span>
-              <span id="prevLocationLink">Lahore, PK • github.com/alexrivera</span>
+      <!-- Right Column: Live Next-Level Two-Column CV Preview -->
+      <section id="nextLevelPreviewWrap" aria-label="Next level CV preview">
+        <article id="nextLevelResumeSheet" class="next-level-sheet">
+          <!-- Top Dark Navy Banner with Cyan Curve & Circular Photo -->
+          <div class="nl-banner">
+            <div class="nl-photo-ring">
+              <img id="nlAvatarImg" src="" alt="Candidate circular profile photo" class="nl-photo-img" width="118" height="118" />
+              <div id="nlAvatarInitials" class="nl-photo-placeholder" aria-hidden="true">AR</div>
+            </div>
+            <div class="nl-banner-text">
+              <h2 id="nlFullName" class="nl-name">Alex Rivera</h2>
+              <p id="nlRoleTitle" class="nl-role">COMPUTER OPERATOR &amp; OFFICE ADMINISTRATOR</p>
             </div>
           </div>
 
-          <!-- Summary -->
-          <div class="space-y-1">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Summary</h3>
-            <p id="prevSummary" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-          </div>
+          <!-- Two-Column Body -->
+          <div class="nl-body-grid">
+            <!-- Left Soft Ice-Blue Sidebar -->
+            <aside class="nl-sidebar">
+              <!-- Education -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Education</h3>
+                </div>
+                <ul id="nlEducationList" class="nl-bullet-list"></ul>
+              </div>
 
-          <!-- Experience -->
-          <div class="space-y-2 pt-2 border-t border-slate-200">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Experience</h3>
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <p id="prevExpRole" class="text-sm font-bold text-slate-900"></p>
-              <span id="prevExpCompany" class="text-xs font-mono text-slate-500"></span>
+              <!-- Certifications -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2a7 7 0 00-4.95 11.95L5 22l7-3 7 3-2.05-8.05A7 7 0 0012 2zm0 10a3 3 0 110-6 3 3 0 010 6z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Certifications</h3>
+                </div>
+                <ul id="nlCertificationsList" class="nl-bullet-list"></ul>
+              </div>
+
+              <!-- Skills -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.61-.22l-2.39.96a7.03 7.03 0 00-1.62-.94l-.36-2.54a.5.5 0 00-.49-.42h-3.84a.5.5 0 00-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 00-.61.22L2.71 8.84a.5.5 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 00-.12.64l1.92 3.32c.13.22.39.31.61.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.09.48 0 .61-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1115.5 12 3.5 3.5 0 0112 15.5z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Skills</h3>
+                </div>
+                <ul id="nlSkillsList" class="nl-bullet-list"></ul>
+              </div>
+
+              <!-- Language -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 9h-3.02a15.3 15.3 0 00-1.38-5.01A8.03 8.03 0 0118.93 11zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h3.02c.32 1.81.8 3.51 1.38 5.01A8.03 8.03 0 015.07 16zm3.02-8H5.07a8.03 8.03 0 014.4-5.01A15.3 15.3 0 008.09 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.19 5.01c.58-1.5 1.06-3.2 1.38-5.01h3.02a8.03 8.03 0 01-4.4 5.01zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Language</h3>
+                </div>
+                <div id="nlLanguagesList" class="nl-lang-list"></div>
+              </div>
+            </aside>
+
+            <!-- Right Main Column -->
+            <div class="nl-main-col">
+              <!-- Work Experience -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Work Experience</h3>
+                </div>
+                <p class="nl-exp-role-line">
+                  <strong id="nlExpRole">Computer Operator &amp; Web Assistant</strong>
+                  <span id="nlExpCompany"> &mdash; TechWorks Solutions &bull; 2026</span>
+                </p>
+                <ul id="nlExpBullets" class="nl-main-bullets"></ul>
+              </div>
+
+              <!-- Objective -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2a10 10 0 1010 10h-2a8 8 0 11-8-8V2zm0 4a6 6 0 106 6h-2a4 4 0 11-4-4V6zm0 4a2 2 0 102 2h-2v-2z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Objective</h3>
+                </div>
+                <p id="nlObjectiveText" class="nl-objective-text"></p>
+              </div>
+
+              <!-- Contact -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Contact</h3>
+                </div>
+                <div class="nl-contact-rows">
+                  <div class="nl-contact-item">
+                    <span class="nl-mini-dot" aria-hidden="true">
+                      <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                      </svg>
+                    </span>
+                    <span>WhatsApp / Phone: <span id="nlPhoneVal">+92 300 0000000</span></span>
+                  </div>
+                  <div class="nl-contact-item">
+                    <span class="nl-mini-dot" aria-hidden="true">
+                      <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                      </svg>
+                    </span>
+                    <span>Email: <span id="nlEmailVal">alex.rivera@example.com</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div>
+                <div class="nl-sec-head">
+                  <span class="nl-sec-icon" aria-hidden="true">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/>
+                    </svg>
+                  </span>
+                  <h3 class="nl-sec-title">Address</h3>
+                </div>
+                <p id="nlAddressVal" class="nl-address-text">LAHORE, PUNJAB, PAKISTAN</p>
+              </div>
             </div>
-            <ul id="prevExpBullets" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 leading-relaxed"></ul>
-          </div>
-
-          <!-- Skills -->
-          <div class="space-y-2 pt-2 border-t border-slate-200">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Technical Skills</h3>
-            <div id="prevSkillsList" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <!-- Education -->
-          <div class="space-y-1 pt-2 border-t border-slate-200">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Education</h3>
-            <p id="prevEducation" class="text-xs sm:text-sm font-semibold text-slate-800"></p>
           </div>
         </article>
       </section>
     </div>
+
+    <!-- AdSense Portion 2: Lower Content Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored placement" class="card no-print" style="padding: 12px; text-align: center; margin-top: 24px;">
+      <p style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 6px;">Advertisement</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:100%;"
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot="2222222222"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </section>
+    -->
+
+    <!-- How to Use Section (SEO / AEO / GEO) -->
+    <section aria-labelledby="howToUseHeading" class="card info-section no-print">
+      <div class="panel-head" style="margin-bottom: 0;">
+        <div>
+          <span class="section-eyebrow mono">Quick Guide</span>
+          <h2 id="howToUseHeading" class="section-heading">How to Use the AI Resume Builder</h2>
+          <p class="section-desc">
+            Enter your target role, crop your circular profile photo, fill your details, and export to PDF in four simple steps.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-badge mono">1</span>
+          <h3 class="step-title">Enter Role &amp; Details</h3>
+          <p class="step-text">
+            Add your name, target role, phone/WhatsApp, email, and address. Your objective automatically adapts to the selected role.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge mono">2</span>
+          <h3 class="step-title">Frame Your Photo</h3>
+          <p class="step-text">
+            Upload a profile photo and use zoom and horizontal/vertical sliders to position it cleanly inside the circular navy header badge.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge mono">3</span>
+          <h3 class="step-title">Fill Experience &amp; Lists</h3>
+          <p class="step-text">
+            Add work experience, education, certifications, skills, and languages—pressing <strong>Enter</strong> for each new line, and use <strong>Boost Action Verbs</strong> anytime.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge mono">4</span>
+          <h3 class="step-title">Export as PDF</h3>
+          <p class="step-text">
+            Click <strong>Print / Save PDF</strong> to save your two-column CV with full colors, curved navy header, and circular photo intact.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Dropdown FAQ Section (3 Questions for SEO / AEO / GEO) -->
+    <section aria-labelledby="faqHeading" class="card info-section no-print">
+      <div class="panel-head" style="margin-bottom: 0;">
+        <div>
+          <span class="section-eyebrow mono">CV Layout &amp; Privacy Reference</span>
+          <h2 id="faqHeading" class="section-heading">Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Tap any question below to expand clear answers about role-based summaries, photo framing, and browser privacy.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>1. How does the Next-Level Two-Column CV layout organize information?</span>
+            <span class="faq-plus mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-answer">
+            It pairs a deep navy curved header banner and circular profile photo with a soft ice-blue left sidebar (<strong>Education</strong>, <strong>Certifications</strong>, <strong>Skills</strong>, and <strong>Language</strong>) and a right column for <strong>Work Experience</strong>, <strong>Objective</strong>, <strong>Contact</strong>, and <strong>Address</strong>.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>2. Does the Next-Level Template print with its navy header, sidebar, and cropped circular photo?</span>
+            <span class="faq-plus mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-answer">
+            Yes. Your photo crop is rendered into a clean square image and the print stylesheet preserves colors so the dark navy header, cyan accent curve, circular profile photo, and two-column grid export cleanly when you click <strong>Print / Save PDF</strong>.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>3. Are my profile photo and personal CV details saved on OryoHub servers?</span>
+            <span class="faq-plus mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-answer">
+            No. All CV editing, role summary generation, photo adjustment, and PDF printing run <strong>100% locally inside your web browser</strong>. None of your photos, personal contact info, or exported resumes are ever uploaded or stored on any server.
+          </p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <!-- OryoHub Footer -->
-  <footer class="no-print border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-2">
-        <span>Part of</span>
-        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
-        <span>• Free Browser Utilities</span>
+  <!-- Shared Single-Row Footer -->
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
       </div>
-      <span>100% client-side resume builder &amp; text enhancer.</span>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
@@ -309,22 +1689,71 @@ Collaborated with team members to test and fix UI bugs.</textarea>
     (function () {
       'use strict';
 
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
       const DEFAULTS = {
         fullName: 'Alex Rivera',
-        roleTitle: 'Junior Web & Software Developer',
-        contact: 'alex.rivera@example.com • +92 300 0000000',
-        locationLink: 'Lahore, PK • github.com/alexrivera',
-        summary: 'Detail-oriented developer experienced with HTML, CSS, JavaScript, Python, and SQL. Focused on building responsive web tools and clean user interfaces.',
-        expRole: 'IT & Web Development Intern',
+        roleTitle: 'Computer Operator & Office Administrator',
+        phone: '+92 300 0000000',
+        email: 'alex.rivera@example.com',
+        address: 'Lahore, Punjab, Pakistan',
+        summary: 'Detail-oriented professional experienced in office administration, data entry, document formatting, and modern web utilities. Focused on accuracy, smooth record management, and reliable administrative support.',
+        expRole: 'Computer Operator & Web Assistant',
         expCompany: 'TechWorks Solutions • 2026',
-        expBullets: 'Built responsive web pages and internal forms using HTML, CSS, and JavaScript.\nAssisted with database queries and reporting workflows.\nCollaborated with team members to test and fix UI bugs.',
-        skills: 'HTML5, CSS3, Tailwind CSS, JavaScript, Python, SQL, Git',
-        education: 'Intermediate in Computer Science / IT'
+        expBullets: 'Managed official records, data entry, and daily digital reports.\nHandled typing, document formatting, and office correspondence.\nBuilt responsive web pages and internal forms using HTML5, CSS3, and JavaScript.',
+        education: 'Intermediate in Computer Science / IT — BISE Lahore\nMatriculation in Science — BISE Lahore',
+        certifications: 'Office Automation & Computer Operator Certificate\nGraphic Designing & Web Basics Certificate',
+        skills: 'MS Office\nComputer Operating\nGraphic Design\nHTML5, CSS3 & JavaScript\nNode.js',
+        languages: 'English (Intermediate)\nUrdu (Professional)\nPunjabi (Native)'
       };
 
+      const ROLE_PRESETS = [
+        {
+          match: /\b(driver|chauffeur|delivery|rider|transport|logistics|fleet|truck)\b/i,
+          summary: (role) =>
+            `Reliable and safety-focused ${role} with strong command of route planning, timely deliveries, defensive driving, and routine vehicle maintenance. Committed to punctuality, road safety, and dependable service.`
+        },
+        {
+          match: /\b(computer operator|data entry|office|admin|clerk|typist|reception)\b/i,
+          summary: (role) =>
+            `Detail-oriented ${role} experienced in accurate data entry, document formatting, record management, and daily office operations. Dependable in meeting deadlines and supporting smooth team workflows.`
+        },
+        {
+          match: /\b(developer|frontend|full.?stack|software|web|programmer|engineer)\b/i,
+          summary: (role) =>
+            `Practical ${role} focused on building clean, responsive, and fast web interfaces with attention to usability and maintainability. Experienced in turning ideas into reliable production features and debugging efficiently.`
+        },
+        {
+          match: /\b(designer|graphic|ui|ux|creative|brand)\b/i,
+          summary: (role) =>
+            `Visual ${role} skilled in crafting clean layouts, brand assets, and clear digital graphics with strong typographic balance. Focused on delivering consistent, engaging visuals on schedule.`
+        },
+        {
+          match: /\b(teacher|tutor|instructor|educator|trainer)\b/i,
+          summary: (role) =>
+            `Patient and structured ${role} dedicated to explaining concepts clearly, guiding student progress, and preparing organized lesson materials. Focused on building confidence and steady learning outcomes.`
+        },
+        {
+          match: /\b(account|finance|bookkeep|billing|audit)\b/i,
+          summary: (role) =>
+            `Accurate and organized ${role} experienced in tracking expenses, maintaining ledgers, preparing reports, and ensuring financial records stay clear and up to date.`
+        },
+        {
+          match: /\b(sales|marketing|customer|support|representative|executive)\b/i,
+          summary: (role) =>
+            `Clear and helpful ${role} skilled in client communication, follow-ups, problem resolution, and consistent outreach. Focused on customer satisfaction and steady results.`
+        },
+        {
+          match: /\b(technician|electrician|mechanic|maintenance|hardware)\b/i,
+          summary: (role) =>
+            `Hands-on ${role} experienced in troubleshooting, preventative maintenance, safe equipment handling, and practical repairs. Focused on dependable uptime and careful workmanship.`
+        }
+      ];
+
       const el = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
         copyMarkdownBtn: document.getElementById('copyMarkdownBtn'),
         copyMarkdownText: document.getElementById('copyMarkdownText'),
         printResumeBtn: document.getElementById('printResumeBtn'),
@@ -332,43 +1761,211 @@ Collaborated with team members to test and fix UI bugs.</textarea>
 
         fullNameInput: document.getElementById('fullNameInput'),
         roleTitleInput: document.getElementById('roleTitleInput'),
-        contactInput: document.getElementById('contactInput'),
-        locationLinkInput: document.getElementById('locationLinkInput'),
+        phoneInput: document.getElementById('phoneInput'),
+        emailInput: document.getElementById('emailInput'),
+        addressInput: document.getElementById('addressInput'),
+
+        photoFileInput: document.getElementById('photoFileInput'),
+        resetCropBtn: document.getElementById('resetCropBtn'),
+        removePhotoBtn: document.getElementById('removePhotoBtn'),
+        photoEditorThumb: document.getElementById('photoEditorThumb'),
+        photoStatusTitle: document.getElementById('photoStatusTitle'),
+        photoStatusHint: document.getElementById('photoStatusHint'),
+        cropControlsPanel: document.getElementById('cropControlsPanel'),
+        photoZoomRange: document.getElementById('photoZoomRange'),
+        photoZoomVal: document.getElementById('photoZoomVal'),
+        photoPanXRange: document.getElementById('photoPanXRange'),
+        photoPanXVal: document.getElementById('photoPanXVal'),
+        photoPanYRange: document.getElementById('photoPanYRange'),
+        photoPanYVal: document.getElementById('photoPanYVal'),
+
         summaryInput: document.getElementById('summaryInput'),
         polishSummaryBtn: document.getElementById('polishSummaryBtn'),
         expRoleInput: document.getElementById('expRoleInput'),
         expCompanyInput: document.getElementById('expCompanyInput'),
         enhanceBulletsBtn: document.getElementById('enhanceBulletsBtn'),
         expBulletsInput: document.getElementById('expBulletsInput'),
-        skillsInput: document.getElementById('skillsInput'),
         educationInput: document.getElementById('educationInput'),
+        certificationsInput: document.getElementById('certificationsInput'),
+        skillsInput: document.getElementById('skillsInput'),
+        languagesInput: document.getElementById('languagesInput'),
 
-        prevFullName: document.getElementById('prevFullName'),
-        prevRoleTitle: document.getElementById('prevRoleTitle'),
-        prevContact: document.getElementById('prevContact'),
-        prevLocationLink: document.getElementById('prevLocationLink'),
-        prevSummary: document.getElementById('prevSummary'),
-        prevExpRole: document.getElementById('prevExpRole'),
-        prevExpCompany: document.getElementById('prevExpCompany'),
-        prevExpBullets: document.getElementById('prevExpBullets'),
-        prevSkillsList: document.getElementById('prevSkillsList'),
-        prevEducation: document.getElementById('prevEducation')
+        // Next Level Template Elements
+        nlAvatarImg: document.getElementById('nlAvatarImg'),
+        nlAvatarInitials: document.getElementById('nlAvatarInitials'),
+        nlFullName: document.getElementById('nlFullName'),
+        nlRoleTitle: document.getElementById('nlRoleTitle'),
+        nlEducationList: document.getElementById('nlEducationList'),
+        nlCertificationsList: document.getElementById('nlCertificationsList'),
+        nlSkillsList: document.getElementById('nlSkillsList'),
+        nlLanguagesList: document.getElementById('nlLanguagesList'),
+        nlExpRole: document.getElementById('nlExpRole'),
+        nlExpCompany: document.getElementById('nlExpCompany'),
+        nlExpBullets: document.getElementById('nlExpBullets'),
+        nlObjectiveText: document.getElementById('nlObjectiveText'),
+        nlPhoneVal: document.getElementById('nlPhoneVal'),
+        nlEmailVal: document.getElementById('nlEmailVal'),
+        nlAddressVal: document.getElementById('nlAddressVal')
       };
 
-      function initTheme() {
-        try {
-          const saved = localStorage.getItem('oryohub_theme');
-          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            el.html.classList.add('dark');
-          }
-        } catch (_) {}
+      const ALL_TEXTAREAS = [
+        el.summaryInput,
+        el.expBulletsInput,
+        el.educationInput,
+        el.certificationsInput,
+        el.skillsInput,
+        el.languagesInput
+      ];
+
+      let rawPhotoDataUrl = '';
+      let croppedPhotoDataUrl = '';
+      let photoFileName = '';
+      let summaryManuallyEdited = false;
+
+      function autoResizeTextarea(ta) {
+        if (!ta) return;
+        ta.style.height = 'auto';
+        ta.style.height = `${Math.max(68, ta.scrollHeight)}px`;
       }
 
-      function toggleTheme() {
-        const isDark = el.html.classList.toggle('dark');
-        try {
-          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
-        } catch (_) {}
+      function autoResizeAllTextareas() {
+        ALL_TEXTAREAS.forEach(autoResizeTextarea);
+      }
+
+      function getInitials(name) {
+        const parts = String(name || 'AR').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'AR';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function generateRoleSummary(roleText) {
+        const cleanRole = String(roleText || '').trim();
+        if (!cleanRole) {
+          return DEFAULTS.summary;
+        }
+        const matched = ROLE_PRESETS.find((item) => item.match.test(cleanRole));
+        if (matched) {
+          return matched.summary(cleanRole);
+        }
+        return (
+          `Dedicated and adaptable ${cleanRole} with strong attention to detail, clear communication, and reliable task execution. ` +
+          `Focused on delivering quality work, following guidelines closely, and supporting team goals efficiently.`
+        );
+      }
+
+      function applyCroppedPhoto() {
+        const zoom = parseFloat(el.photoZoomRange.value) || 1;
+        const panX = parseFloat(el.photoPanXRange.value) || 0;
+        const panY = parseFloat(el.photoPanYRange.value) || 0;
+
+        el.photoZoomVal.textContent = `${zoom.toFixed(2)}x`;
+        el.photoPanXVal.textContent = `${Math.round(panX)}%`;
+        el.photoPanYVal.textContent = `${Math.round(panY)}%`;
+
+        if (!rawPhotoDataUrl) {
+          croppedPhotoDataUrl = '';
+          syncPhotoElements('');
+          return;
+        }
+
+        const img = new Image();
+        img.onload = function () {
+          const size = 400;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          ctx.clearRect(0, 0, size, size);
+
+          const iw = img.naturalWidth || img.width || 1;
+          const ih = img.naturalHeight || img.height || 1;
+          const baseScale = Math.max(size / iw, size / ih) * zoom;
+          const drawW = iw * baseScale;
+          const drawH = ih * baseScale;
+
+          const maxShiftX = Math.max(0, (drawW - size) / 2);
+          const maxShiftY = Math.max(0, (drawH - size) / 2);
+          const offsetX = (size - drawW) / 2 + (panX / 100) * (maxShiftX || size * 0.25);
+          const offsetY = (size - drawH) / 2 + (panY / 100) * (maxShiftY || size * 0.25);
+
+          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+          croppedPhotoDataUrl = canvas.toDataURL('image/png');
+          syncPhotoElements(croppedPhotoDataUrl);
+        };
+        img.src = rawPhotoDataUrl;
+      }
+
+      function syncPhotoElements(srcUrl) {
+        const nameLabel = `${el.fullNameInput.value.trim() || 'Candidate'} profile photo`;
+        if (srcUrl) {
+          el.photoEditorThumb.src = srcUrl;
+          el.photoEditorThumb.alt = nameLabel;
+          el.photoEditorThumb.classList.add('visible');
+
+          el.nlAvatarImg.src = srcUrl;
+          el.nlAvatarImg.alt = nameLabel;
+          el.nlAvatarImg.classList.add('visible');
+          el.nlAvatarInitials.style.display = 'none';
+
+          el.resetCropBtn.classList.add('visible');
+          el.removePhotoBtn.classList.add('visible');
+          el.cropControlsPanel.classList.add('visible');
+          el.photoStatusTitle.textContent = photoFileName || 'Photo attached';
+          el.photoStatusHint.textContent = 'Adjust framing above • Stays in your browser';
+        } else {
+          el.photoEditorThumb.removeAttribute('src');
+          el.photoEditorThumb.classList.remove('visible');
+
+          el.nlAvatarImg.removeAttribute('src');
+          el.nlAvatarImg.classList.remove('visible');
+          el.nlAvatarInitials.style.display = 'flex';
+
+          el.resetCropBtn.classList.remove('visible');
+          el.removePhotoBtn.classList.remove('visible');
+          el.cropControlsPanel.classList.remove('visible');
+          el.photoFileInput.value = '';
+          el.photoStatusTitle.textContent = 'No photo added';
+          el.photoStatusHint.textContent = 'JPG, PNG, or WebP • Stays 100% in your browser';
+        }
+      }
+
+      function resetCropSliders() {
+        el.photoZoomRange.value = '1';
+        el.photoPanXRange.value = '0';
+        el.photoPanYRange.value = '0';
+        applyCroppedPhoto();
+      }
+
+      function clearPhoto() {
+        rawPhotoDataUrl = '';
+        croppedPhotoDataUrl = '';
+        photoFileName = '';
+        el.photoZoomRange.value = '1';
+        el.photoPanXRange.value = '0';
+        el.photoPanYRange.value = '0';
+        syncPhotoElements('');
+      }
+
+      function handlePhotoUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('image/')) return;
+
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          if (evt.target && typeof evt.target.result === 'string') {
+            rawPhotoDataUrl = evt.target.result;
+            photoFileName = file.name;
+            el.photoZoomRange.value = '1';
+            el.photoPanXRange.value = '0';
+            el.photoPanYRange.value = '0';
+            applyCroppedPhoto();
+          }
+        };
+        reader.readAsDataURL(file);
       }
 
       function escapeHtml(str) {
@@ -379,69 +1976,65 @@ Collaborated with team members to test and fix UI bugs.</textarea>
           .replace(/"/g, '&quot;');
       }
 
-      function getBulletLines() {
-        return el.expBulletsInput.value
+      function parseLines(raw) {
+        return String(raw || '')
           .split('\n')
           .map((line) => line.replace(/^[-*•]\s*/, '').trim())
-          .filter(Boolean);
-      }
-
-      function getSkillItems() {
-        return el.skillsInput.value
-          .split(',')
-          .map((s) => s.trim())
           .filter(Boolean);
       }
 
       function renderResume() {
         const fullName = el.fullNameInput.value.trim() || 'Your Name';
         const roleTitle = el.roleTitleInput.value.trim() || 'Role Title';
-        const contact = el.contactInput.value.trim();
-        const locationLink = el.locationLinkInput.value.trim();
+        const phone = el.phoneInput.value.trim();
+        const email = el.emailInput.value.trim();
+        const address = el.addressInput.value.trim();
         const summary = el.summaryInput.value.trim();
         const expRole = el.expRoleInput.value.trim();
         const expCompany = el.expCompanyInput.value.trim();
-        const bullets = getBulletLines();
-        const skills = getSkillItems();
-        const education = el.educationInput.value.trim();
+        const bullets = parseLines(el.expBulletsInput.value);
+        const eduLines = parseLines(el.educationInput.value);
+        const certLines = parseLines(el.certificationsInput.value);
+        const skills = parseLines(el.skillsInput.value);
+        const languages = parseLines(el.languagesInput.value);
 
-        el.prevFullName.textContent = fullName;
-        el.prevRoleTitle.textContent = roleTitle;
-        el.prevContact.textContent = contact;
-        el.prevLocationLink.textContent = locationLink;
-        el.prevSummary.textContent = summary;
-        el.prevExpRole.textContent = expRole;
-        el.prevExpCompany.textContent = expCompany;
-        el.prevEducation.textContent = education;
+        el.nlFullName.textContent = fullName;
+        el.nlRoleTitle.textContent = roleTitle;
+        el.nlAvatarInitials.textContent = getInitials(fullName);
+        el.nlExpRole.textContent = expRole;
+        el.nlExpCompany.textContent = expCompany ? ` — ${expCompany}` : '';
+        el.nlExpBullets.innerHTML = bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+        el.nlObjectiveText.textContent = summary;
+        el.nlPhoneVal.textContent = phone || '—';
+        el.nlEmailVal.textContent = email || '—';
+        el.nlAddressVal.textContent = address || '—';
 
-        el.prevExpBullets.innerHTML = bullets
-          .map((b) => `<li>${escapeHtml(b)}</li>`)
-          .join('');
+        el.nlEducationList.innerHTML = eduLines.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+        el.nlCertificationsList.innerHTML = certLines.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+        el.nlSkillsList.innerHTML = skills.map((sk) => `<li>${escapeHtml(sk)}</li>`).join('');
+        el.nlLanguagesList.innerHTML = languages.map((lg) => `<div>${escapeHtml(lg)}</div>`).join('');
 
-        el.prevSkillsList.innerHTML = skills
-          .map(
-            (sk) =>
-              `<span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-mono font-semibold border border-slate-200">${escapeHtml(sk)}</span>`
-          )
-          .join('');
+        if (croppedPhotoDataUrl) {
+          const nameLabel = `${fullName} profile photo`;
+          el.photoEditorThumb.alt = nameLabel;
+          el.nlAvatarImg.alt = nameLabel;
+        }
       }
 
       function polishSummary() {
-        const role = el.roleTitleInput.value.trim() || 'Software Developer';
-        const skills = getSkillItems().slice(0, 4).join(', ') || 'modern web and software tools';
-        el.summaryInput.value =
-          `Results-driven ${role} skilled in ${skills} with a strong focus on clean code, fast performance, and reliable delivery. ` +
-          `Proven ability to turn requirements into practical, user-friendly applications.`;
+        summaryManuallyEdited = false;
+        el.summaryInput.value = generateRoleSummary(el.roleTitleInput.value);
+        autoResizeTextarea(el.summaryInput);
         renderResume();
       }
 
       function enhanceBullets() {
-        const verbs = ['Engineered', 'Streamlined', 'Delivered', 'Automated', 'Optimized'];
-        const lines = getBulletLines();
+        const verbs = ['Engineered', 'Streamlined', 'Delivered', 'Managed', 'Optimized'];
+        const lines = parseLines(el.expBulletsInput.value);
         if (!lines.length) return;
 
         const upgraded = lines.map((line, idx) => {
-          const clean = line.replace(/^(built|assisted|collaborated|worked on|helped|made|did)\s+/i, '');
+          const clean = line.replace(/^(built|assisted|collaborated|worked on|helped|made|did|managed|handled)\s+/i, '');
           const verb = verbs[idx % verbs.length];
           const formatted = clean.charAt(0).toLowerCase() + clean.slice(1);
           const withPeriod = /[.!?]$/.test(formatted) ? formatted : `${formatted}.`;
@@ -449,38 +2042,48 @@ Collaborated with team members to test and fix UI bugs.</textarea>
         });
 
         el.expBulletsInput.value = upgraded.join('\n');
+        autoResizeTextarea(el.expBulletsInput);
         renderResume();
       }
 
       function buildMarkdownResume() {
         const fullName = el.fullNameInput.value.trim() || 'Your Name';
         const roleTitle = el.roleTitleInput.value.trim() || 'Role Title';
-        const contact = el.contactInput.value.trim();
-        const locationLink = el.locationLinkInput.value.trim();
+        const phone = el.phoneInput.value.trim();
+        const email = el.emailInput.value.trim();
+        const address = el.addressInput.value.trim();
         const summary = el.summaryInput.value.trim();
         const expRole = el.expRoleInput.value.trim();
         const expCompany = el.expCompanyInput.value.trim();
-        const bullets = getBulletLines().map((b) => `- ${b}`).join('\n');
-        const skills = getSkillItems().join(', ');
-        const education = el.educationInput.value.trim();
+        const bullets = parseLines(el.expBulletsInput.value).map((b) => `- ${b}`).join('\n');
+        const edu = parseLines(el.educationInput.value).map((e) => `- ${e}`).join('\n');
+        const certs = parseLines(el.certificationsInput.value).map((c) => `- ${c}`).join('\n');
+        const skills = parseLines(el.skillsInput.value).map((s) => `- ${s}`).join('\n');
+        const languages = parseLines(el.languagesInput.value).map((l) => `- ${l}`).join('\n');
 
         return [
           `# ${fullName}`,
           `**${roleTitle}**`,
-          `${contact} | ${locationLink}`,
+          `${[phone, email, address].filter(Boolean).join(' | ')}`,
           '',
-          '## Summary',
+          '## Objective',
           summary,
           '',
-          '## Experience',
+          '## Work Experience',
           `**${expRole}** — ${expCompany}`,
           bullets,
+          '',
+          '## Education',
+          edu,
+          '',
+          '## Certifications',
+          certs,
           '',
           '## Skills',
           skills,
           '',
-          '## Education',
-          education
+          '## Languages',
+          languages
         ].join('\n');
       }
 
@@ -504,45 +2107,91 @@ Collaborated with team members to test and fix UI bugs.</textarea>
       }
 
       function resetForm() {
+        summaryManuallyEdited = false;
         el.fullNameInput.value = DEFAULTS.fullName;
         el.roleTitleInput.value = DEFAULTS.roleTitle;
-        el.contactInput.value = DEFAULTS.contact;
-        el.locationLinkInput.value = DEFAULTS.locationLink;
+        el.phoneInput.value = DEFAULTS.phone;
+        el.emailInput.value = DEFAULTS.email;
+        el.addressInput.value = DEFAULTS.address;
         el.summaryInput.value = DEFAULTS.summary;
         el.expRoleInput.value = DEFAULTS.expRole;
         el.expCompanyInput.value = DEFAULTS.expCompany;
         el.expBulletsInput.value = DEFAULTS.expBullets;
-        el.skillsInput.value = DEFAULTS.skills;
         el.educationInput.value = DEFAULTS.education;
+        el.certificationsInput.value = DEFAULTS.certifications;
+        el.skillsInput.value = DEFAULTS.skills;
+        el.languagesInput.value = DEFAULTS.languages;
+        clearPhoto();
+        autoResizeAllTextareas();
         renderResume();
       }
 
-      // Bind Events
-      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.photoFileInput.addEventListener('change', handlePhotoUpload);
+      el.resetCropBtn.addEventListener('click', resetCropSliders);
+      el.removePhotoBtn.addEventListener('click', clearPhoto);
+      el.photoZoomRange.addEventListener('input', applyCroppedPhoto);
+      el.photoPanXRange.addEventListener('input', applyCroppedPhoto);
+      el.photoPanYRange.addEventListener('input', applyCroppedPhoto);
+
       el.printResumeBtn.addEventListener('click', () => window.print());
       el.copyMarkdownBtn.addEventListener('click', copyMarkdown);
       el.resetResumeBtn.addEventListener('click', resetForm);
       el.polishSummaryBtn.addEventListener('click', polishSummary);
       el.enhanceBulletsBtn.addEventListener('click', enhanceBullets);
 
+      el.roleTitleInput.addEventListener('input', () => {
+        if (!summaryManuallyEdited) {
+          el.summaryInput.value = generateRoleSummary(el.roleTitleInput.value);
+          autoResizeTextarea(el.summaryInput);
+        }
+        renderResume();
+      });
+
+      el.summaryInput.addEventListener('input', () => {
+        summaryManuallyEdited = true;
+        autoResizeTextarea(el.summaryInput);
+        renderResume();
+      });
+
       [
         el.fullNameInput,
-        el.roleTitleInput,
-        el.contactInput,
-        el.locationLinkInput,
-        el.summaryInput,
+        el.phoneInput,
+        el.emailInput,
+        el.addressInput,
         el.expRoleInput,
-        el.expCompanyInput,
-        el.expBulletsInput,
-        el.skillsInput,
-        el.educationInput
+        el.expCompanyInput
       ].forEach((input) => {
         input.addEventListener('input', renderResume);
       });
 
-      initTheme();
+      [
+        el.expBulletsInput,
+        el.educationInput,
+        el.certificationsInput,
+        el.skillsInput,
+        el.languagesInput
+      ].forEach((ta) => {
+        ta.addEventListener('input', () => {
+          autoResizeTextarea(ta);
+          renderResume();
+        });
+      });
+
+      autoResizeAllTextareas();
       renderResume();
     })();
+  </script>
+
+  <!-- Deferred Google Tag Manager so it never blocks initial render -->
+  <script>
+    window.addEventListener('load', function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+      document.head.appendChild(s);
+    });
   </script>
 </body>
 </html>

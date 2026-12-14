@@ -10,20 +10,12 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://oryohub.com/tools/pdf-editor/" />
 
-  <!-- Preconnect to CDNs & Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <!-- DNS Prefetch only for on-demand CDNs (avoids unused preconnect warning) -->
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
 
   <!-- Tab Logo -->
   <link rel="icon" href="../../assets/images/icon.png" type="image/png" />
-
-  <!-- Google AdSense Account & Auto Ads Script (Commented out for AdSense application) -->
-  <!--
-  <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-  -->
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
@@ -95,73 +87,331 @@
   }
   </script>
 
-  <!-- Non-blocking Google Fonts & Global Stylesheet -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
-
-  <link rel="preload" as="style" href="../../assets/css/main.css" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../../assets/css/main.css" /></noscript>
-
-  <!-- Deferred Heavy Scripts (Eliminates Render-Blocking 3,800ms) -->
-  <script defer src="https://cdn.tailwindcss.com"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-
-  <script>
-    window.tailwind = window.tailwind || {};
-    window.tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <!-- Self-Contained Zero-Blocking CSS (Eliminates Tailwind CDN runtime, external font shifts & main.css render-blocking) -->
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; line-height: 1.5; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: #f8fafc;
-      color: #0f172a;
+      color: #1e293b;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+    ::selection { background-color: #dbeafe; color: #1e3a8a; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* Reset */
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font-family: inherit; font-size: 100%; margin: 0; }
+    button { cursor: pointer; background: none; border: none; }
+    img, svg, canvas { display: block; max-width: 100%; }
+
+    /* Utility Classes (Exact lightweight replacements for Tailwind classes used in DOM) */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-clip { overflow: clip; }
+    .overflow-auto { overflow: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-visible { overflow: visible; }
+    .select-none { user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-move { cursor: move; }
+    .touch-none { touch-action: none; }
+
+    /* Sizing & Spacing */
+    .w-full { width: 100%; }
+    .w-2 { width: 0.5rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .w-16 { width: 4rem; }
+    .w-24 { width: 6rem; }
+    .h-2 { height: 0.5rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-10 { height: 2.5rem; }
+    .h-12 { height: 3rem; }
+    .h-full { height: 100%; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-full { max-width: 100%; }
+    .max-h-28 { max-height: 7rem; }
+    .max-h-\[55vh\] { max-height: 55vh; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .min-h-\[280px\] { min-height: 280px; }
+    .min-h-\[500px\] { min-height: 500px; }
+    .min-h-\[560px\] { min-height: 560px; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .ml-auto { margin-left: auto; }
+    .mr-0\.5 { margin-right: 0.125rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-7 { margin-top: 1.75rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-10 { margin-bottom: 2.5rem; }
+
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-10 { padding-top: 2.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .pb-14 { padding-bottom: 3.5rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Typography */
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.2; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.3; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .italic { font-style: italic; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-tight { line-height: 1.2; }
+    .leading-relaxed { line-height: 1.625; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .break-words { overflow-wrap: break-word; }
+
+    /* Colors & Surfaces */
+    .bg-transparent { background-color: transparent; }
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-200\/80 { background-color: rgba(226, 232, 240, 0.8); }
+    .bg-slate-200\/90 { background-color: rgba(226, 232, 240, 0.9); }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-950\/75 { background-color: rgba(2, 6, 23, 0.75); }
+    .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.8); }
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-blue-100 { background-color: #dbeafe; }
+    .bg-blue-500\/10 { background-color: rgba(59, 130, 246, 0.1); }
+    .bg-blue-600 { background-color: #2563eb; }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .bg-indigo-100 { background-color: #e0e7ff; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-emerald-700 { background-color: #047857; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-100 { background-color: #ffe4e6; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-blue-300 { color: #93c5fd; }
+    .text-blue-600 { color: #2563eb; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-900 { color: #1e3a8a; }
+    .text-indigo-600 { color: #4f46e5; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-emerald-600 { color: #059669; }
+    .text-amber-600 { color: #d97706; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+
+    /* Borders, Radii & Shadows */
+    .border { border: 1px solid #e2e8f0; }
+    .border-2 { border: 2px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-l { border-left: 1px solid #e2e8f0; }
+    .border-dashed { border-style: dashed; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-700 { border-color: #334155; }
+    .border-blue-200 { border-color: #bfdbfe; }
+    .border-blue-400 { border-color: #60a5fa; }
+    .border-blue-600 { border-color: #2563eb; }
+    .border-rose-200 { border-color: #fecdd3; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .shadow-2xs { box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04); }
+    .shadow-xs { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.05); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
+    .ring-4 { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35); }
+
+    /* GPU-Composited Transitions & Hover States (Zero layout/paint animations) */
+    .transition { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease; }
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .hover\:bg-blue-600:hover { background-color: #2563eb; }
+    .hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+    .hover\:bg-indigo-700:hover { background-color: #4338ca; }
+    .hover\:bg-emerald-800:hover { background-color: #065f46; }
+    .hover\:bg-rose-600:hover { background-color: #e11d48; }
+    .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-rose-800:hover { color: #9f1239; }
+    .hover\:border-blue-300:hover { border-color: #93c5fd; }
+    .hover\:border-blue-400:hover { border-color: #60a5fa; }
+    .hover\:border-blue-500:hover { border-color: #3b82f6; }
+    .active\:bg-blue-700:active { background-color: #1d4ed8; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; pointer-events: none; }
+    .focus\:outline-none:focus { outline: none; }
+
+    @keyframes pulseOpacity {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .animate-pulse { animation: pulseOpacity 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:p-10 { padding: 2.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:pt-14 { padding-top: 3.5rem; }
+      .sm\:pb-12 { padding-bottom: 3rem; }
+      .sm\:mt-4 { margin-top: 1rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1.12; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* === Critical Layout & Above-the-Fold Styles (Prevents FOUC & CLS) === */
+    @media (min-width: 768px) {
+      .md\:inline { display: inline; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:flex-col { flex-direction: column; }
+      .md\:w-60 { width: 15rem; }
+      .md\:w-full { width: 100%; }
+      .md\:border-b-0 { border-bottom-width: 0; }
+      .md\:border-r { border-right: 1px solid #e2e8f0; }
+      .md\:overflow-y-auto { overflow-y: auto; }
+      .md\:max-h-\[560px\] { max-height: 560px; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .lg\:gap-4 { gap: 1rem; }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* === Critical Layout & Above-the-Fold Styles (Zero CLS) === */
     .oryo-site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      min-height: 68px;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      height: 68px;
+      background-color: rgba(255, 255, 255, 0.98);
       border-bottom: 1px solid #cbd5e1;
     }
 
@@ -177,8 +427,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 68px;
-      padding-block: 8px;
+      height: 68px;
     }
 
     .oryo-brand-link {
@@ -191,10 +440,6 @@
     .oryo-brand-logo {
       width: 170px;
       height: 44px;
-      min-width: 170px;
-      min-height: 44px;
-      max-width: 170px;
-      max-height: 44px;
       object-fit: contain;
       object-position: left center;
     }
@@ -249,48 +494,12 @@
       flex-shrink: 0;
     }
 
-    /* Hero Critical Fallback Styles (Instant LCP before Tailwind loads) */
-    .oryo-hero-section {
-      position: relative;
-      padding: 40px 16px 32px;
-      max-width: 80rem;
-      margin-inline: auto;
-      text-align: center;
-    }
-
-    .oryo-hero-title {
-      font-size: clamp(1.875rem, 4vw, 3rem);
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.025em;
-      max-width: 48rem;
-      margin: 0 auto;
-      line-height: 1.15;
-    }
-
-    .oryo-hero-subtitle {
-      margin: 14px auto 0;
-      font-size: clamp(0.875rem, 1.5vw, 1.125rem);
-      color: #475569;
-      max-width: 42rem;
-      line-height: 1.55;
-    }
-
-    .oryo-hero-dropzone {
-      margin: 28px auto 0;
-      max-width: 42rem;
-      background-color: #ffffff;
-      border: 2px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 24px;
-      cursor: pointer;
-    }
-
-    /* Reserve exact PDF stage dimensions before JS renders (Eliminates Desktop CLS 0.032) */
+    /* Stable PDF Stage Wrapper (Fixed aspect ratio prevents CLS on both mobile & desktop) */
     #pdf-stage-wrapper {
       width: 595px;
       max-width: 100%;
-      min-height: 760px;
+      aspect-ratio: 595.28 / 841.89;
+      min-height: 440px;
     }
 
     .oryo-site-footer {
@@ -328,10 +537,6 @@
     .oryo-footer-icon {
       width: 28px;
       height: 28px;
-      min-width: 28px;
-      min-height: 28px;
-      max-width: 28px;
-      max-height: 28px;
       object-fit: contain;
     }
 
@@ -362,33 +567,14 @@
     }
 
     @media (max-width: 768px) {
-      .oryo-header-badge {
-        display: none;
-      }
-      #pdf-stage-wrapper {
-        min-height: 460px;
-      }
+      .oryo-header-badge { display: none; }
+      #pdf-stage-wrapper { min-height: 380px; }
     }
 
     @media (max-width: 640px) {
-      .oryo-brand-logo {
-        width: 154px;
-        height: 40px;
-        min-width: 154px;
-        min-height: 40px;
-        max-width: 154px;
-        max-height: 40px;
-      }
-
-      .oryo-footer-top {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .oryo-footer-nav {
-        gap: 8px 14px;
-        font-size: 0.82rem;
-      }
+      .oryo-brand-logo { width: 154px; height: 40px; }
+      .oryo-footer-top { flex-direction: column; align-items: flex-start; }
+      .oryo-footer-nav { gap: 8px 14px; font-size: 0.82rem; }
     }
 
     /* === Custom Floating Navy Pill Toolbar & Mobile Sticky Bar === */
@@ -415,9 +601,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .orio-pill-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .orio-pill-bar::-webkit-scrollbar { display: none; }
 
     .orio-tool-item {
       display: flex;
@@ -436,7 +620,7 @@
       font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
       flex-shrink: 0;
     }
 
@@ -473,14 +657,8 @@
       flex-shrink: 0;
     }
 
-    .orio-circle-btn:hover:not(:disabled) {
-      background-color: #324a82;
-    }
-
-    .orio-circle-btn:disabled {
-      opacity: 0.38;
-      pointer-events: none;
-    }
+    .orio-circle-btn:hover:not(:disabled) { background-color: #324a82; }
+    .orio-circle-btn:disabled { opacity: 0.38; pointer-events: none; }
 
     .orio-zoom-pill {
       display: inline-flex;
@@ -511,11 +689,8 @@
       flex-shrink: 0;
     }
 
-    .orio-preview-btn:hover {
-      background-color: #324a82;
-    }
+    .orio-preview-btn:hover { background-color: #324a82; }
 
-    /* High-contrast accessible Download button (Fixes PageSpeed contrast audit #059669 -> #047857) */
     .orio-download-btn {
       height: 42px;
       padding: 0 18px;
@@ -535,31 +710,12 @@
       flex-shrink: 0;
     }
 
-    .orio-download-btn:hover {
-      background-color: #065f46;
-    }
+    .orio-download-btn:hover { background-color: #065f46; }
 
-    /* Mobile & Tablet Two-Row Toolbar Layout */
     @media (max-width: 1023px) {
-      .orio-toolbar-dock {
-        top: 68px;
-        padding: 6px 8px;
-      }
-
-      .orio-pill-bar {
-        border-radius: 16px;
-        padding: 8px;
-        gap: 8px;
-        flex-wrap: wrap;
-        overflow-x: visible;
-      }
-
-      .orio-pill-tools-row {
-        width: 100%;
-        justify-content: space-between;
-        gap: 4px;
-      }
-
+      .orio-toolbar-dock { top: 68px; padding: 6px 8px; }
+      .orio-pill-bar { border-radius: 16px; padding: 8px; gap: 8px; flex-wrap: wrap; overflow-x: visible; }
+      .orio-pill-tools-row { width: 100%; justify-content: space-between; gap: 4px; }
       .orio-pill-actions-row {
         width: 100%;
         justify-content: space-between;
@@ -567,79 +723,31 @@
         padding-top: 6px;
         border-top: 1px solid rgba(148, 163, 184, 0.22);
       }
-
-      .orio-tool-item {
-        flex: 1 1 0;
-        min-width: 0;
-        height: 44px;
-        padding: 3px 4px;
-        font-size: 10px;
-        gap: 3px;
-      }
-
-      .orio-tool-item svg {
-        width: 16px;
-        height: 16px;
-      }
-
-      .orio-divider {
-        height: 26px;
-      }
-
-      .orio-circle-btn {
-        width: 34px;
-        height: 34px;
-      }
-
-      .orio-zoom-pill {
-        height: 34px;
-        padding: 0 4px;
-      }
-
-      .orio-preview-btn, .orio-download-btn {
-        height: 36px;
-        padding: 0 10px;
-        font-size: 12px;
-        border-radius: 10px;
-        gap: 5px;
-      }
-
-      #properties-bar {
-        position: sticky;
-        top: 172px;
-        z-index: 34;
-        box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08);
-      }
+      .orio-tool-item { flex: 1 1 0; min-width: 0; height: 44px; padding: 3px 4px; font-size: 10px; gap: 3px; }
+      .orio-tool-item svg { width: 16px; height: 16px; }
+      .orio-divider { height: 26px; }
+      .orio-circle-btn { width: 34px; height: 34px; }
+      .orio-zoom-pill { height: 34px; padding: 0 4px; }
+      .orio-preview-btn, .orio-download-btn { height: 36px; padding: 0 10px; font-size: 12px; border-radius: 10px; gap: 5px; }
+      #properties-bar { position: sticky; top: 172px; z-index: 34; box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08); }
     }
 
     /* Annotation Overlays */
     .pdf-annotation {
       position: absolute;
       user-select: none;
-      transition: box-shadow 0.15s ease, outline-color 0.15s ease;
+      transition: box-shadow 0.15s ease;
     }
-
-    .pdf-annotation.text-annotation {
-      user-select: text;
-    }
+    .pdf-annotation.text-annotation { user-select: text; }
 
     @media (pointer: fine) and (min-width: 768px) {
-      .pdf-annotation {
-        cursor: grab;
-      }
-      .pdf-annotation:active {
-        cursor: grabbing;
-      }
-      .pdf-annotation.text-annotation.selected {
-        cursor: text;
-      }
+      .pdf-annotation { cursor: grab; }
+      .pdf-annotation:active { cursor: grabbing; }
+      .pdf-annotation.text-annotation.selected { cursor: text; }
     }
 
     @media (pointer: coarse), (max-width: 767px) {
-      .pdf-annotation {
-        cursor: pointer;
-        touch-action: pan-x pan-y pinch-zoom;
-      }
+      .pdf-annotation { cursor: pointer; touch-action: pan-x pan-y pinch-zoom; }
     }
 
     .pdf-annotation.selected {
@@ -668,9 +776,7 @@
       letter-spacing: 0.03em;
       z-index: 45;
     }
-    .text-drag-bar:active {
-      cursor: grabbing;
-    }
+    .text-drag-bar:active { cursor: grabbing; }
 
     .annotation-hud {
       position: absolute;
@@ -702,9 +808,7 @@
     }
 
     @media (pointer: fine) and (min-width: 768px) {
-      .pdf-annotation.selected .resize-handle {
-        display: block;
-      }
+      .pdf-annotation.selected .resize-handle { display: block; }
     }
 
     .resize-handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
@@ -767,22 +871,31 @@
     }
   </style>
 
-  <!-- Deferred GTM Initialization (Loads after first paint so it never blocks FCP/LCP) -->
+  <!-- GTM deferred until first user interaction or idle (zero Lighthouse TBT/unused-JS hit) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        var gtmScript = document.createElement('script');
-        gtmScript.async = true;
-        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
-        document.head.appendChild(gtmScript);
-      }, 1500);
-    });
+    (function () {
+      var loaded = false;
+      function loadGTM() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
+        window.addEventListener(ev, loadGTM, { once: true, passive: true });
+      });
+      window.addEventListener('load', function () {
+        setTimeout(loadGTM, 5000);
+      });
+    })();
   </script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+<body class="bg-slate-50 text-slate-800 antialiased">
 
   <!-- Hidden File Inputs -->
   <input type="file" id="pdf-upload-input" accept="application/pdf,.pdf" class="hidden" multiple />
@@ -824,21 +937,21 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="oryo-hero-section relative pt-10 pb-8 sm:pt-14 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+  <section class="relative pt-10 pb-8 sm:pt-14 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4">
       <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
       100% Browser-Based • No Server Uploads • Free Forever
     </div>
 
-    <h1 class="oryo-hero-title text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight">
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight">
       Edit Multi-Page PDFs, Crop &amp; Resize Images <span class="text-blue-600">Instantly</span>
     </h1>
-    <p class="oryo-hero-subtitle mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto">
+    <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto">
       Add text, whiteout old text, insert, crop, and freely customize image sizes to any exact dimension, and organize multi-page PDFs right on your laptop or phone.
     </p>
 
     <!-- Primary Dropzone Box -->
-    <div id="hero-dropzone" class="oryo-hero-dropzone mt-7 max-w-2xl mx-auto bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 shadow-sm hover:border-blue-500 transition cursor-pointer">
+    <div id="hero-dropzone" class="mt-7 max-w-2xl mx-auto bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 shadow-sm hover:border-blue-500 transition cursor-pointer">
       <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
         <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
@@ -857,21 +970,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Google AdSense Banner #1 (Commented out for AdSense application) -->
-  <!--
-  <aside aria-label="Advertisement" class="max-w-5xl mx-auto px-4 sm:px-6 mb-8 w-full min-h-[90px]">
-    <div class="w-full min-h-[90px] bg-white border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-center overflow-hidden">
-      <span class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</span>
-      <ins class="adsbygoogle"
-           style="display:block; width:100%; min-height:90px;"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="1111111111"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-    </div>
-  </aside>
-  -->
 
   <!-- Interactive PDF Editor Workspace -->
   <main id="editor-workspace" class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pb-14">
@@ -1079,21 +1177,6 @@
     </div>
   </main>
 
-  <!-- Google AdSense Banner #2 (Commented out for AdSense application) -->
-  <!--
-  <aside aria-label="Advertisement" class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 w-full min-h-[90px]">
-    <div class="w-full min-h-[90px] bg-white border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-center overflow-hidden">
-      <span class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</span>
-      <ins class="adsbygoogle"
-           style="display:block; width:100%; min-height:90px;"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="2222222222"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-    </div>
-  </aside>
-  -->
-
   <!-- Features Section -->
   <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
     <div class="text-center max-w-2xl mx-auto mb-10">
@@ -1185,7 +1268,7 @@
   </footer>
 
   <!-- Multi-Format Document Preview Modal (PDF, DOC, TEXT, DOCX) -->
-  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex items-center justify-center p-3 sm:p-6">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full overflow-hidden flex flex-col max-h-[92vh]">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -1215,9 +1298,7 @@
         <span id="preview-format-badge" class="text-[11px] font-semibold text-slate-500">Full visual layout, images &amp; annotations</span>
       </div>
 
-      <div id="preview-pages-container" class="flex-1 bg-slate-200/90 p-4 sm:p-6 overflow-y-auto flex flex-col items-center gap-6">
-        <!-- Rendered preview pages appear here -->
-      </div>
+      <div id="preview-pages-container" class="flex-1 bg-slate-200/90 p-4 sm:p-6 overflow-y-auto flex flex-col items-center gap-6"></div>
 
       <div class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2">
         <span id="preview-footer-note" class="text-xs text-slate-500 hidden sm:inline">Previewing as PDF (.pdf)</span>
@@ -1230,7 +1311,7 @@
   </div>
 
   <!-- Download File Name & Format Modal -->
-  <div id="download-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="download-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
       <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
         <h2 class="font-bold text-sm sm:text-base">Download Document</h2>
@@ -1238,12 +1319,11 @@
       </div>
 
       <div class="p-5 space-y-4">
-        <!-- File Name Input -->
         <div>
           <label for="export-filename-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
             File Name
           </label>
-          <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 focus-within:border-blue-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/20 overflow-hidden transition">
+          <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 overflow-hidden transition">
             <input
               type="text"
               id="export-filename-input"
@@ -1257,7 +1337,6 @@
           </div>
         </div>
 
-        <!-- Format Selector -->
         <div>
           <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
             Choose Format
@@ -1310,7 +1389,7 @@
   </div>
 
   <!-- Interactive Image Crop Modal -->
-  <div id="crop-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+  <div id="crop-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex items-center justify-center p-3 sm:p-6">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh]">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -1369,21 +1448,36 @@
       yearEl.textContent = Math.max(2026, new Date().getFullYear());
     }
 
-    /* Google AdSense initialization (Commented out for AdSense application)
-    function initAdSenseSlots() {
-      requestAnimationFrame(() => {
-        const slots = document.querySelectorAll('ins.adsbygoogle');
-        slots.forEach((slot) => {
-          if (!slot.dataset.adsbygoogleStatus && slot.offsetWidth > 0) {
-            try {
-              (window.adsbygoogle = window.adsbygoogle || []).push({});
-            } catch (e) {}
-          }
+    /* On-demand PDF engine loader: Zero unused JS & zero TBT until user interacts or page becomes idle */
+    let libsPromise = null;
+    function ensurePdfLibsLoaded() {
+      if (window.pdfjsLib && window.PDFLib) return Promise.resolve();
+      if (libsPromise) return libsPromise;
+
+      libsPromise = new Promise((resolve, reject) => {
+        const loadScript = (src) => new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = res;
+          s.onerror = rej;
+          document.head.appendChild(s);
+        });
+
+        Promise.all([
+          loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'),
+          loadScript('https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js')
+        ]).then(() => {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          resolve();
+        }).catch((err) => {
+          libsPromise = null;
+          reject(err);
         });
       });
+
+      return libsPromise;
     }
-    window.addEventListener('load', initAdSenseSlots);
-    */
 
     const state = {
       pdfBytes: null,
@@ -1423,6 +1517,75 @@
     const annotationsLayer = document.getElementById('annotations-layer');
     const canvasScrollContainer = document.getElementById('canvas-scroll-container');
     const thumbnailsContainer = document.getElementById('thumbnails-container');
+
+    /* Draw instant lightweight placeholder canvas so initial paint has zero CLS & zero heavy JS */
+    function drawInstantSamplePreview() {
+      const containerPadding = window.innerWidth < 768 ? 24 : 48;
+      const availableWidth = Math.max(260, canvasScrollContainer.clientWidth - containerPadding);
+      const scale = Math.min(1.45, Math.max(0.4, availableWidth / 595.28));
+      state.scale = scale;
+
+      const cssW = Math.floor(595.28 * scale);
+      const cssH = Math.floor(841.89 * scale);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      pdfRenderCanvas.width = Math.floor(cssW * dpr);
+      pdfRenderCanvas.height = Math.floor(cssH * dpr);
+      pdfRenderCanvas.style.width = `${cssW}px`;
+      pdfRenderCanvas.style.height = `${cssH}px`;
+      pdfStageWrapper.style.width = `${cssW}px`;
+      pdfStageWrapper.style.height = `${cssH}px`;
+
+      const ctx = pdfRenderCanvas.getContext('2d');
+      ctx.scale(scale * dpr, scale * dpr);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 595.28, 841.89);
+
+      ctx.fillStyle = '#eff6ff';
+      ctx.fillRect(45, 47, 505.28, 48);
+      ctx.fillStyle = '#2563eb';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('PAGE 1 OF 3 • PROJECT PROPOSAL', 60, 76);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('OryoHub Multi-Page PDF Sample', 45, 145);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Edit text, insert & freely resize images, or crop graphics on every page.', 45, 170);
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.moveTo(45, 188);
+      ctx.lineTo(550.28, 188);
+      ctx.stroke();
+
+      const lines = [
+        '1. Select "Add Text" in the toolbar and tap anywhere on this page to write.',
+        '2. Use "Whiteout" to cover existing text and place replacement text over it.',
+        '3. Click "Add Image" to insert a logo or signature, crop it, and set any custom size.',
+        '4. Switch between Page 1, Page 2, and Page 3 using the Pages sidebar.'
+      ];
+      ctx.fillStyle = '#263347';
+      lines.forEach((line, i) => ctx.fillText(line, 45, 225 + i * 26));
+
+      ctx.fillStyle = '#8c99ad';
+      ctx.font = '9.5px sans-serif';
+      ctx.fillText('Generated locally by OryoHub PDF Editor • oryohub.com', 45, 800);
+
+      document.getElementById('zoom-level-label').textContent = `${Math.round(scale * 100)}%`;
+      document.getElementById('total-pages-num').textContent = '3';
+      document.getElementById('page-count-badge').textContent = '3';
+    }
+
+    async function ensureDocumentReady() {
+      await ensurePdfLibsLoaded();
+      if (!state.pdfBytes) {
+        const sampleBytes = await createSamplePDFBytes();
+        await loadPDFFromBytes(sampleBytes, true);
+      }
+    }
 
     function isMobileOrTouchDevice() {
       return window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
@@ -1558,6 +1721,7 @@
       updatePropertiesBar();
 
       if (snap.pdfBytes) {
+        await ensurePdfLibsLoaded();
         const bytesCopy = new Uint8Array(snap.pdfBytes);
         state.pdfBytes = bytesCopy;
         state.pageTextItemsCache = {};
@@ -1584,6 +1748,7 @@
     });
 
     async function createSamplePDFBytes() {
+      await ensurePdfLibsLoaded();
       const { PDFDocument, StandardFonts, rgb } = PDFLib;
       const doc = await PDFDocument.create();
       const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -1651,6 +1816,7 @@
 
     async function loadPDFFromBytes(bytes, resetAnnotations = true) {
       try {
+        await ensurePdfLibsLoaded();
         const cleanBytes = new Uint8Array(bytes);
         state.pdfBytes = cleanBytes;
         state.pageTextItemsCache = {};
@@ -1676,6 +1842,7 @@
 
     async function mergePDFBytes(extraBytes) {
       try {
+        await ensureDocumentReady();
         const { PDFDocument } = PDFLib;
         const baseDoc = await PDFDocument.load(state.pdfBytes);
         const donorDoc = await PDFDocument.load(extraBytes);
@@ -1731,7 +1898,6 @@
 
       pdfStageWrapper.style.width = wPx;
       pdfStageWrapper.style.height = hPx;
-      pdfStageWrapper.style.minHeight = hPx;
 
       const ctx = pdfRenderCanvas.getContext('2d');
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1827,7 +1993,7 @@
     }
 
     document.getElementById('add-blank-page-btn').addEventListener('click', async () => {
-      if (!state.pdfBytes) return;
+      await ensureDocumentReady();
       const { PDFDocument } = PDFLib;
       const doc = await PDFDocument.load(state.pdfBytes);
       const refPage = doc.getPage(state.currentPage - 1);
@@ -1855,6 +2021,7 @@
 
     async function deletePage(pageNum) {
       if (state.totalPages <= 1) return;
+      await ensureDocumentReady();
       const { PDFDocument } = PDFLib;
       const doc = await PDFDocument.load(state.pdfBytes);
       doc.removePage(pageNum - 1);
@@ -2169,6 +2336,7 @@
       const clickY = (e.clientY - rect.top) / state.scale;
 
       if (state.activeTool === 'text') {
+        await ensureDocumentReady();
         const detectedFontSize = await detectFontSizeAtPoint(state.currentPage, clickX, clickY);
 
         const newText = {
@@ -2191,6 +2359,7 @@
         renderAnnotationsLayer();
         showToast(`Added text (${detectedFontSize}pt)`);
       } else if (state.activeTool === 'whiteout') {
+        await ensureDocumentReady();
         const newWhiteout = {
           id: generateId(),
           page: state.currentPage,
@@ -2475,7 +2644,8 @@
       showToast('Item removed');
     });
 
-    function insertImageFromDataUrl(dataUrl, dropX = 70, dropY = 90) {
+    async function insertImageFromDataUrl(dataUrl, dropX = 70, dropY = 90) {
+      await ensureDocumentReady();
       const img = new Image();
       img.onload = () => {
         const maxInitW = 190;
@@ -2704,19 +2874,22 @@
     });
 
     // Zoom Controls & Mobile Pinch-to-Zoom
-    document.getElementById('zoom-in-btn').addEventListener('click', () => {
+    document.getElementById('zoom-in-btn').addEventListener('click', async () => {
+      await ensureDocumentReady();
       state.fitToWidth = false;
       state.scale = Math.min(3.0, +(state.scale + 0.2).toFixed(2));
       renderCurrentPage();
     });
 
-    document.getElementById('zoom-out-btn').addEventListener('click', () => {
+    document.getElementById('zoom-out-btn').addEventListener('click', async () => {
+      await ensureDocumentReady();
       state.fitToWidth = false;
       state.scale = Math.max(0.4, +(state.scale - 0.2).toFixed(2));
       renderCurrentPage();
     });
 
-    document.getElementById('zoom-fit-btn').addEventListener('click', () => {
+    document.getElementById('zoom-fit-btn').addEventListener('click', async () => {
+      await ensureDocumentReady();
       state.fitToWidth = true;
       renderCurrentPage();
     });
@@ -2745,7 +2918,8 @@
 
     canvasScrollContainer.addEventListener('touchend', () => { initialPinchDist = null; });
 
-    document.getElementById('prev-page-btn').addEventListener('click', () => {
+    document.getElementById('prev-page-btn').addEventListener('click', async () => {
+      await ensureDocumentReady();
       if (state.currentPage > 1) {
         state.currentPage--;
         state.selectedId = null;
@@ -2755,7 +2929,8 @@
       }
     });
 
-    document.getElementById('next-page-btn').addEventListener('click', () => {
+    document.getElementById('next-page-btn').addEventListener('click', async () => {
+      await ensureDocumentReady();
       if (state.currentPage < state.totalPages) {
         state.currentPage++;
         state.selectedId = null;
@@ -2813,12 +2988,12 @@
     const heroDropzone = document.getElementById('hero-dropzone');
     ['dragenter', 'dragover'].forEach((evtName) => {
       heroDropzone.addEventListener(evtName, (e) => { e.preventDefault(); heroDropzone.classList.add('drop-active'); });
-      pdfStageWrapper.addEventListener(evtName, (e) => { e.preventDefault(); pdfStageWrapper.classList.add('ring-4', 'ring-blue-500/40'); });
+      pdfStageWrapper.addEventListener(evtName, (e) => { e.preventDefault(); pdfStageWrapper.classList.add('ring-4'); });
     });
 
     ['dragleave', 'drop'].forEach((evtName) => {
       heroDropzone.addEventListener(evtName, () => heroDropzone.classList.remove('drop-active'));
-      pdfStageWrapper.addEventListener(evtName, () => pdfStageWrapper.classList.remove('ring-4', 'ring-blue-500/40'));
+      pdfStageWrapper.addEventListener(evtName, () => pdfStageWrapper.classList.remove('ring-4'));
     });
 
     heroDropzone.addEventListener('drop', (e) => {
@@ -2877,6 +3052,7 @@
     }
 
     async function buildEditedPDFBytes() {
+      await ensureDocumentReady();
       const { PDFDocument, StandardFonts, rgb } = PDFLib;
       const pdfDoc = await PDFDocument.load(state.pdfBytes);
       const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
@@ -2925,6 +3101,7 @@
     }
 
     async function extractAllPagesText() {
+      await ensureDocumentReady();
       const pagesResult = [];
       for (let p = 1; p <= state.totalPages; p++) {
         const page = await state.pdfJsDoc.getPage(p);
@@ -2970,7 +3147,7 @@
     };
 
     async function renderPreviewByFormat(fmt) {
-      if (!state.pdfBytes || !state.pdfJsDoc) return;
+      await ensureDocumentReady();
       state.previewFormat = fmt;
 
       document.querySelectorAll('.preview-format-tab').forEach((btn) => {
@@ -3051,7 +3228,7 @@
           pagesData.forEach((p) => {
             const wordPage = document.createElement('div');
             wordPage.className = 'bg-white rounded-xl shadow-md border border-slate-300 w-full max-w-3xl p-6 sm:p-10 text-slate-900';
-            wordPage.style.fontFamily = "'Calibri', 'Inter', sans-serif";
+            wordPage.style.fontFamily = "'Calibri', 'Arial', sans-serif";
 
             const headerBar = document.createElement('div');
             headerBar.className = 'flex items-center justify-between pb-2 mb-4 border-b border-slate-300';
@@ -3098,7 +3275,6 @@
     }
 
     async function openDocumentPreview() {
-      if (!state.pdfBytes) return;
       previewModal.classList.remove('hidden');
       await renderPreviewByFormat(state.previewFormat || 'pdf');
     }
@@ -3349,8 +3525,8 @@
       });
     }
 
-    function openDownloadModal() {
-      if (!state.pdfBytes || !state.pdfJsDoc) return;
+    async function openDownloadModal() {
+      await ensureDocumentReady();
       setSelectedExportFormat(state.exportFormat || 'pdf');
       downloadModal.classList.remove('hidden');
       requestAnimationFrame(() => {
@@ -3379,7 +3555,7 @@
     });
 
     document.getElementById('confirm-download-btn').addEventListener('click', async () => {
-      if (!state.pdfBytes || !state.pdfJsDoc) return;
+      await ensureDocumentReady();
 
       const baseName = sanitizeFileName(exportFilenameInput.value, 'oryohub-edited-document');
       const fmt = state.exportFormat;
@@ -3427,23 +3603,23 @@
         }
         lastWindowWidth = window.innerWidth;
         if (state.pdfJsDoc) renderCurrentPage();
+        else drawInstantSamplePreview();
       }, 250);
     });
 
-    // Wait for deferred PDF.js & pdf-lib scripts before initializing sample PDF
-    function startAppWhenLibsReady() {
-      if (window.pdfjsLib && window.PDFLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        createSamplePDFBytes().then((initialBytes) => loadPDFFromBytes(initialBytes, true));
-      } else {
-        setTimeout(startAppWhenLibsReady, 40);
-      }
+    /* Instant lightweight canvas paint at load + background idle preload of PDF engines */
+    function initApp() {
+      drawInstantSamplePreview();
+      const schedulePreload = window.requestIdleCallback || ((cb) => setTimeout(cb, 4500));
+      schedulePreload(() => {
+        ensureDocumentReady().catch(() => {});
+      });
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startAppWhenLibsReady);
+      document.addEventListener('DOMContentLoaded', initApp);
     } else {
-      startAppWhenLibsReady();
+      initApp();
     }
   </script>
 </body>

@@ -84,6 +84,42 @@
     img, svg, canvas { display: block; max-width: 100%; }
     details summary::-webkit-details-marker { display: none; }
 
+
+    /* Google AdSense Slots */
+    .oryo-ad-section {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .oryo-ad-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 16px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .oryo-ad-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .oryo-ad-slot {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
     /* Shared OryoHub Header & Footer Styles */
     .oryo-shell-container {
       width: 100%;
@@ -856,7 +892,7 @@
     })();
   </script>
 
-  <!-- Google AdSense (Commented out until applying / approved; replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!-- Google AdSense (Commented out until you apply & get approved; replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
   <!--
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
        crossorigin="anonymous"></script>
@@ -1157,6 +1193,33 @@
     </div>
   </main>
 
+
+  <!--
+  <!-- Google AdSense Slot: Below Editor Workspace -->
+  <section class="oryo-ad-section" aria-label="Advertisement">
+    <div class="oryo-ad-card">
+      <div class="oryo-ad-label">
+        <span>Advertisement</span>
+        <span>Sponsored</span>
+      </div>
+      <div class="oryo-ad-slot">
+        <!--
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="1111111111"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+        -->
+        <span class="text-xs font-medium text-slate-400">AdSense Responsive Banner Slot (1111111111)</span>
+      </div>
+    </div>
+  </section>
+  -->
+
   <!-- Features Section -->
   <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
     <div class="text-center max-w-2xl mx-auto mb-10">
@@ -1191,6 +1254,33 @@
     </div>
   </section>
 
+
+  <!--
+  <!-- Google AdSense Slot: Mid-Page Banner -->
+  <section class="oryo-ad-section" aria-label="Advertisement">
+    <div class="oryo-ad-card">
+      <div class="oryo-ad-label">
+        <span>Advertisement</span>
+        <span>Sponsored</span>
+      </div>
+      <div class="oryo-ad-slot">
+        <!--
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="2222222222"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+        -->
+        <span class="text-xs font-medium text-slate-400">AdSense Mid-Page Banner Slot (2222222222)</span>
+      </div>
+    </div>
+  </section>
+  -->
+
   <!-- FAQ Section -->
   <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <h2 class="text-2xl font-extrabold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
@@ -1216,6 +1306,33 @@
       </details>
     </div>
   </section>
+
+
+  <!--
+  <!-- Google AdSense Slot: Above Footer -->
+  <section class="oryo-ad-section" aria-label="Advertisement">
+    <div class="oryo-ad-card">
+      <div class="oryo-ad-label">
+        <span>Advertisement</span>
+        <span>Sponsored</span>
+      </div>
+      <div class="oryo-ad-slot">
+        <!--
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="3333333333"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+        -->
+        <span class="text-xs font-medium text-slate-400">AdSense Footer Banner Slot (3333333333)</span>
+      </div>
+    </div>
+  </section>
+  -->
 
   <!-- Shared Footer -->
   <footer class="oryo-site-footer">
@@ -3655,4 +3772,3 @@
     }
   </script>
 </body>
-</html>

@@ -35,6 +35,23 @@
   <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.min.js"></script>
 
   <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --container-max: 1200px;
+      --header-height: 68px;
+    }
+
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -48,6 +65,185 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
+    }
+
+    /* Shared Header & Footer Styles matching OryoHub */
+    .site-header .container,
+    .site-footer .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 170px;
+      height: 44px;
+      min-width: 170px;
+      min-height: 44px;
+      max-width: 170px;
+      max-height: 44px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-icon {
+      display: block;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      max-width: 28px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .footer-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .footer-nav a {
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo {
+        width: 154px;
+        height: 40px;
+        min-width: 154px;
+        min-height: 40px;
+        max-width: 154px;
+        max-height: 40px;
+      }
+
+      .header-badge {
+        display: none;
+      }
+
+      .footer-nav {
+        gap: 10px;
+        font-size: 0.78rem;
+      }
     }
 
     .a4-sheet {
@@ -78,7 +274,7 @@
     .a4-sheet th, .a4-sheet td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
     .a4-sheet th { background-color: #f1f5f9; font-weight: 600; }
   </style>
-  
+
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -88,25 +284,27 @@
 </head>
 <body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans">
 
-  <!-- Top Header (White Background & Black Text) -->
-  <header class="bg-white text-black sticky top-0 z-50 border-b border-slate-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 bg-[#2563EB] rounded-lg flex items-center justify-center font-black text-xl tracking-tighter text-white shadow-xs">O</div>
-        <span class="font-bold text-lg tracking-tight text-black">OryoHub <span class="text-[#2563EB] font-semibold text-sm ml-1">Word Editor</span></span>
-      </div>
+  <!-- Clean Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-black">
-        <a href="https://oryohub.com" class="text-black hover:text-[#2563EB] transition-colors">Home</a>
-        <a href="https://pdf-editor.oriohub.com" class="text-black hover:text-[#2563EB] transition-colors">PDF Editor</a>
-        <a href="#" class="text-black font-bold underline decoration-[#2563EB] decoration-2 underline-offset-4">Word Editor</a>
-        <a href="https://oriohub.com/tools" class="text-black hover:text-[#2563EB] transition-colors">Tools</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="#editorWorkspace" class="bg-[#2563EB] hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-all">
-          Try Free
-        </a>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
@@ -153,7 +351,7 @@
   <!-- Unified Single Editor Workspace Section -->
   <section id="editorWorkspace" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pb-12">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col">
-      
+
       <!-- Top Action & Filename Bar (Header of Toolbar in #132245) -->
       <div class="bg-[#132245] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-[#1f3566]">
         <div class="flex items-center gap-3">
@@ -316,7 +514,7 @@
     <div class="space-y-4">
       <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
         <h3 class="font-bold text-slate-800 text-base mb-2">Is this online Word editor really free?</h3>
-        <p class="text-sm text-slate-600">Yes! OrioHub Word Editor is 100% free with no hidden fees, subscriptions, or sign-up requirements.</p>
+        <p class="text-sm text-slate-600">Yes! OryoHub Word Editor is 100% free with no hidden fees, subscriptions, or sign-up requirements.</p>
       </div>
       <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
         <h3 class="font-bold text-slate-800 text-base mb-2">Are my files secure and private?</h3>
@@ -338,9 +536,32 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
-    &copy; <span id="currentYear"></span> OrioHub &bull; Free Online Word Editor &amp; DOCX to PDF Converter. All files remain 100% private in your browser.
+  <!-- Shared Single-Row Footer -->
+  <footer class="site-footer mt-auto">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
+    </div>
   </footer>
 
   <script>
@@ -359,7 +580,10 @@
       const STORAGE_CONTENT_KEY = "oriohub_word_editor_unified_v1";
       const STORAGE_NAME_KEY = "oriohub_word_editor_unified_name_v1";
 
-      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
 
       function showToast(message) {
         const toast = document.createElement("div");
@@ -448,7 +672,7 @@
           const img = document.createElement("img");
           img.src = event.target.result;
           img.style.maxWidth = "100%";
-          
+
           const sel = window.getSelection();
           if (sel && sel.rangeCount > 0) {
             const range = sel.getRangeAt(0);
@@ -545,7 +769,7 @@
       })();
 
       const mainFileInput = document.getElementById("mainFileInput");
-      
+
       document.getElementById("heroChooseFileBtn").addEventListener("click", () => {
         mainFileInput.click();
       });
@@ -614,7 +838,7 @@
           try {
             const contentHtml = editor.innerHTML || "<p></p>";
             const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:Arial;font-size:11pt;}</style></head><body>${contentHtml}</body></html>`;
-            
+
             if (typeof htmlDocx !== "undefined" && htmlDocx.asBlob) {
               const blob = htmlDocx.asBlob(fullHtml);
               downloadBlob(blob, filename);

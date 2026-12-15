@@ -303,7 +303,7 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-    <!-- Title + Currency Selector -->
+    <!-- Title + World Country/Currency Selector -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-200/70 mb-2">
@@ -318,12 +318,75 @@
         </p>
       </div>
 
-      <!-- Currency Switcher -->
-      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 self-start sm:self-auto">
-        <button type="button" data-curr="$" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer">USD ($)</button>
-        <button type="button" data-curr="Rs " class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">PKR (Rs)</button>
-        <button type="button" data-curr="€" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">EUR (€)</button>
-        <button type="button" data-curr="£" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">GBP (£)</button>
+      <!-- Select Country & World Currency Dropdown -->
+      <div class="relative self-start sm:self-auto" id="countrySelectorWrapper">
+        <button
+          id="selectCountryBtn"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="countryDropdownPanel"
+          class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 shadow-xs transition-all cursor-pointer min-h-[44px]"
+        >
+          <span id="selectedCountryFlag" class="text-base leading-none" aria-hidden="true">🇺🇸</span>
+          <span class="text-left leading-tight">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-600">Select Country</span>
+            <span id="selectedCurrencyLabel" class="block text-xs sm:text-sm font-bold text-slate-900">United States (USD $)</span>
+          </span>
+          <svg id="countryChevron" class="w-4 h-4 text-slate-500 transition-transform duration-150 ml-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Panel (Responsive: Bottom Sheet on Mobile, Popover on Tablet/Desktop) -->
+        <div
+          id="countryDropdownPanel"
+          role="dialog"
+          aria-label="Choose country and currency"
+          class="hidden fixed inset-x-0 bottom-0 sm:inset-auto sm:right-0 sm:mt-2 z-50 w-full sm:w-[410px] max-h-[82vh] sm:max-h-[460px] flex flex-col rounded-t-2xl sm:rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
+        >
+          <!-- Top Bar & Search -->
+          <div class="p-3.5 border-b border-slate-100 bg-slate-50/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">World Currencies by Country</span>
+              <button
+                id="closeCountryDropdownBtn"
+                type="button"
+                class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-slate-200/70 cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+
+            <div class="relative">
+              <input
+                id="countrySearchInput"
+                type="search"
+                autocomplete="off"
+                placeholder="Search country, currency, code (e.g. PKR, EUR)..."
+                class="w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+              </svg>
+            </div>
+
+            <!-- Quick Popular Strip -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 custom-scrollbar" id="popularCurrenciesBar" aria-label="Popular currencies">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Scrollable List -->
+          <div
+            id="countryCurrencyList"
+            role="listbox"
+            aria-label="All world countries and currencies"
+            class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-slate-100"
+          >
+            <!-- Populated by JS -->
+          </div>
+        </div>
       </div>
     </div>
 
@@ -348,7 +411,7 @@
           <div class="flex items-center justify-between gap-2">
             <label for="loanAmountInput" class="text-sm font-semibold text-slate-700">Loan Amount</label>
             <div class="flex items-center gap-1.5">
-              <span id="amountPrefix" class="text-xs font-mono font-semibold text-slate-400">$</span>
+              <span id="amountPrefix" class="text-xs font-mono font-semibold text-slate-500">$</span>
               <input
                 id="loanAmountInput"
                 type="number"
@@ -428,7 +491,7 @@
               Extra Monthly Payment <span class="text-xs font-normal text-slate-400">(Optional)</span>
             </label>
             <div class="flex items-center gap-1.5">
-              <span id="extraPrefix" class="text-xs font-mono font-semibold text-slate-400">$</span>
+              <span id="extraPrefix" class="text-xs font-mono font-semibold text-slate-500">$</span>
               <input
                 id="extraPaymentInput"
                 type="number"
@@ -595,8 +658,160 @@
         yearEl.textContent = String(new Date().getFullYear());
       }
 
+      // World Countries & Currencies Catalog (Code, Currency Name, Symbol, Decimals, Flag, Country)
+      const WORLD_CURRENCIES = [
+        { country: 'United States', code: 'USD', name: 'US Dollar', symbol: '$', decimals: 2, flag: '🇺🇸' },
+        { country: 'Pakistan', code: 'PKR', name: 'Pakistani Rupee', symbol: 'Rs ', decimals: 2, flag: '🇵🇰' },
+        { country: 'Eurozone (Germany, France, Italy, Spain & more)', code: 'EUR', name: 'Euro', symbol: '€', decimals: 2, flag: '🇪🇺' },
+        { country: 'United Kingdom', code: 'GBP', name: 'British Pound', symbol: '£', decimals: 2, flag: '🇬🇧' },
+        { country: 'United Arab Emirates', code: 'AED', name: 'UAE Dirham', symbol: 'AED ', decimals: 2, flag: '🇦🇪' },
+        { country: 'Saudi Arabia', code: 'SAR', name: 'Saudi Riyal', symbol: 'SAR ', decimals: 2, flag: '🇸🇦' },
+        { country: 'Canada', code: 'CAD', name: 'Canadian Dollar', symbol: 'CA$', decimals: 2, flag: '🇨🇦' },
+        { country: 'Australia', code: 'AUD', name: 'Australian Dollar', symbol: 'A$', decimals: 2, flag: '🇦🇺' },
+        { country: 'Japan', code: 'JPY', name: 'Japanese Yen', symbol: '¥', decimals: 0, flag: '🇯🇵' },
+        { country: 'India', code: 'INR', name: 'Indian Rupee', symbol: '₹', decimals: 2, flag: '🇮🇳' },
+        { country: 'Afghanistan', code: 'AFN', name: 'Afghan Afghani', symbol: '؋', decimals: 2, flag: '🇦🇫' },
+        { country: 'Albania', code: 'ALL', name: 'Albanian Lek', symbol: 'L', decimals: 2, flag: '🇦🇱' },
+        { country: 'Algeria', code: 'DZD', name: 'Algerian Dinar', symbol: 'DA', decimals: 2, flag: '🇩🇿' },
+        { country: 'Angola', code: 'AOA', name: 'Angolan Kwanza', symbol: 'Kz', decimals: 2, flag: '🇦🇴' },
+        { country: 'Argentina', code: 'ARS', name: 'Argentine Peso', symbol: 'AR$', decimals: 2, flag: '🇦🇷' },
+        { country: 'Armenia', code: 'AMD', name: 'Armenian Dram', symbol: '֏', decimals: 2, flag: '🇦🇲' },
+        { country: 'Azerbaijan', code: 'AZN', name: 'Azerbaijani Manat', symbol: '₼', decimals: 2, flag: '🇦🇿' },
+        { country: 'Bahamas', code: 'BSD', name: 'Bahamian Dollar', symbol: 'B$', decimals: 2, flag: '🇧🇸' },
+        { country: 'Bahrain', code: 'BHD', name: 'Bahraini Dinar', symbol: 'BD ', decimals: 3, flag: '🇧🇭' },
+        { country: 'Bangladesh', code: 'BDT', name: 'Bangladeshi Taka', symbol: '৳', decimals: 2, flag: '🇧🇩' },
+        { country: 'Barbados', code: 'BBD', name: 'Barbadian Dollar', symbol: 'Bds$', decimals: 2, flag: '🇧🇧' },
+        { country: 'Belarus', code: 'BYN', name: 'Belarusian Ruble', symbol: 'Br', decimals: 2, flag: '🇧🇾' },
+        { country: 'Belize', code: 'BZD', name: 'Belize Dollar', symbol: 'BZ$', decimals: 2, flag: '🇧🇿' },
+        { country: 'Benin / West Africa', code: 'XOF', name: 'West African CFA Franc', symbol: 'CFA ', decimals: 0, flag: '🇧🇯' },
+        { country: 'Bhutan', code: 'BTN', name: 'Bhutanese Ngultrum', symbol: 'Nu.', decimals: 2, flag: '🇧🇹' },
+        { country: 'Bolivia', code: 'BOB', name: 'Bolivian Boliviano', symbol: 'Bs.', decimals: 2, flag: '🇧🇴' },
+        { country: 'Bosnia & Herzegovina', code: 'BAM', name: 'Convertible Mark', symbol: 'KM', decimals: 2, flag: '🇧🇦' },
+        { country: 'Botswana', code: 'BWP', name: 'Botswana Pula', symbol: 'P', decimals: 2, flag: '🇧🇼' },
+        { country: 'Brazil', code: 'BRL', name: 'Brazilian Real', symbol: 'R$', decimals: 2, flag: '🇧🇷' },
+        { country: 'Brunei', code: 'BND', name: 'Brunei Dollar', symbol: 'B$', decimals: 2, flag: '🇧🇳' },
+        { country: 'Bulgaria', code: 'BGN', name: 'Bulgarian Lev', symbol: 'лв', decimals: 2, flag: '🇧🇬' },
+        { country: 'Burundi', code: 'BIF', name: 'Burundian Franc', symbol: 'FBu', decimals: 0, flag: '🇧🇮' },
+        { country: 'Cambodia', code: 'KHR', name: 'Cambodian Riel', symbol: '៛', decimals: 2, flag: '🇰🇭' },
+        { country: 'Cameroon / Central Africa', code: 'XAF', name: 'Central African CFA Franc', symbol: 'FCFA ', decimals: 0, flag: '🇨🇲' },
+        { country: 'Cape Verde', code: 'CVE', name: 'Cape Verdean Escudo', symbol: 'Esc', decimals: 2, flag: '🇨🇻' },
+        { country: 'Cayman Islands', code: 'KYD', name: 'Cayman Islands Dollar', symbol: 'CI$', decimals: 2, flag: '🇰🇾' },
+        { country: 'Chile', code: 'CLP', name: 'Chilean Peso', symbol: 'CLP$', decimals: 0, flag: '🇨🇱' },
+        { country: 'China', code: 'CNY', name: 'Chinese Yuan', symbol: '¥', decimals: 2, flag: '🇨🇳' },
+        { country: 'Colombia', code: 'COP', name: 'Colombian Peso', symbol: 'COL$', decimals: 2, flag: '🇨🇴' },
+        { country: 'Comoros', code: 'KMF', name: 'Comorian Franc', symbol: 'CF', decimals: 0, flag: '🇰🇲' },
+        { country: 'Congo (DRC)', code: 'CDF', name: 'Congolese Franc', symbol: 'FC', decimals: 2, flag: '🇨🇩' },
+        { country: 'Costa Rica', code: 'CRC', name: 'Costa Rican Colón', symbol: '₡', decimals: 2, flag: '🇨🇷' },
+        { country: 'Croatia', code: 'EUR', name: 'Euro', symbol: '€', decimals: 2, flag: '🇭🇷' },
+        { country: 'Cuba', code: 'CUP', name: 'Cuban Peso', symbol: '$MN', decimals: 2, flag: '🇨🇺' },
+        { country: 'Czech Republic', code: 'CZK', name: 'Czech Koruna', symbol: 'Kč', decimals: 2, flag: '🇨🇿' },
+        { country: 'Denmark', code: 'DKK', name: 'Danish Krone', symbol: 'kr', decimals: 2, flag: '🇩🇰' },
+        { country: 'Djibouti', code: 'DJF', name: 'Djiboutian Franc', symbol: 'Fdj', decimals: 0, flag: '🇩🇯' },
+        { country: 'Dominican Republic', code: 'DOP', name: 'Dominican Peso', symbol: 'RD$', decimals: 2, flag: '🇩🇴' },
+        { country: 'Egypt', code: 'EGP', name: 'Egyptian Pound', symbol: 'E£', decimals: 2, flag: '🇪🇬' },
+        { country: 'El Salvador', code: 'SVC', name: 'Salvadoran Colón', symbol: '₡', decimals: 2, flag: '🇸🇻' },
+        { country: 'Eritrea', code: 'ERN', name: 'Eritrean Nakfa', symbol: 'Nfk', decimals: 2, flag: '🇪🇷' },
+        { country: 'Eswatini', code: 'SZL', name: 'Swazi Lilangeni', symbol: 'E', decimals: 2, flag: '🇸🇿' },
+        { country: 'Ethiopia', code: 'ETB', name: 'Ethiopian Birr', symbol: 'Br', decimals: 2, flag: '🇪🇹' },
+        { country: 'Fiji', code: 'FJD', name: 'Fijian Dollar', symbol: 'FJ$', decimals: 2, flag: '🇫🇯' },
+        { country: 'Gambia', code: 'GMD', name: 'Gambian Dalasi', symbol: 'D', decimals: 2, flag: '🇬🇲' },
+        { country: 'Georgia', code: 'GEL', name: 'Georgian Lari', symbol: '₾', decimals: 2, flag: '🇬🇪' },
+        { country: 'Ghana', code: 'GHS', name: 'Ghanaian Cedi', symbol: 'GH₵', decimals: 2, flag: '🇬🇭' },
+        { country: 'Guatemala', code: 'GTQ', name: 'Guatemalan Quetzal', symbol: 'Q', decimals: 2, flag: '🇬🇹' },
+        { country: 'Guinea', code: 'GNF', name: 'Guinean Franc', symbol: 'FG', decimals: 0, flag: '🇬🇳' },
+        { country: 'Guyana', code: 'GYD', name: 'Guyanese Dollar', symbol: 'G$', decimals: 2, flag: '🇬🇾' },
+        { country: 'Haiti', code: 'HTG', name: 'Haitian Gourde', symbol: 'G', decimals: 2, flag: '🇭🇹' },
+        { country: 'Honduras', code: 'HNL', name: 'Honduran Lempira', symbol: 'L', decimals: 2, flag: '🇭🇳' },
+        { country: 'Hong Kong', code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$', decimals: 2, flag: '🇭🇰' },
+        { country: 'Hungary', code: 'HUF', name: 'Hungarian Forint', symbol: 'Ft', decimals: 0, flag: '🇭🇺' },
+        { country: 'Iceland', code: 'ISK', name: 'Icelandic Króna', symbol: 'kr', decimals: 0, flag: '🇮🇸' },
+        { country: 'Indonesia', code: 'IDR', name: 'Indonesian Rupiah', symbol: 'Rp ', decimals: 0, flag: '🇮🇩' },
+        { country: 'Iran', code: 'IRR', name: 'Iranian Rial', symbol: '﷼', decimals: 0, flag: '🇮🇷' },
+        { country: 'Iraq', code: 'IQD', name: 'Iraqi Dinar', symbol: 'IQD ', decimals: 0, flag: '🇮🇶' },
+        { country: 'Israel', code: 'ILS', name: 'Israeli New Shekel', symbol: '₪', decimals: 2, flag: '🇮🇱' },
+        { country: 'Jamaica', code: 'JMD', name: 'Jamaican Dollar', symbol: 'J$', decimals: 2, flag: '🇯🇲' },
+        { country: 'Jordan', code: 'JOD', name: 'Jordanian Dinar', symbol: 'JD ', decimals: 3, flag: '🇯🇴' },
+        { country: 'Kazakhstan', code: 'KZT', name: 'Kazakhstani Tenge', symbol: '₸', decimals: 2, flag: '🇰🇿' },
+        { country: 'Kenya', code: 'KES', name: 'Kenyan Shilling', symbol: 'KSh ', decimals: 2, flag: '🇰🇪' },
+        { country: 'Kuwait', code: 'KWD', name: 'Kuwaiti Dinar', symbol: 'KD ', decimals: 3, flag: '🇰🇼' },
+        { country: 'Kyrgyzstan', code: 'KGS', name: 'Kyrgyzstani Som', symbol: 'с', decimals: 2, flag: '🇰🇬' },
+        { country: 'Laos', code: 'LAK', name: 'Lao Kip', symbol: '₭', decimals: 0, flag: '🇱🇦' },
+        { country: 'Lebanon', code: 'LBP', name: 'Lebanese Pound', symbol: 'L£', decimals: 0, flag: '🇱🇧' },
+        { country: 'Lesotho', code: 'LSL', name: 'Lesotho Loti', symbol: 'L', decimals: 2, flag: '🇱🇸' },
+        { country: 'Liberia', code: 'LRD', name: 'Liberian Dollar', symbol: 'L$', decimals: 2, flag: '🇱🇷' },
+        { country: 'Libya', code: 'LYD', name: 'Libyan Dinar', symbol: 'LD ', decimals: 3, flag: '🇱🇾' },
+        { country: 'Macau', code: 'MOP', name: 'Macanese Pataca', symbol: 'MOP$', decimals: 2, flag: '🇲🇴' },
+        { country: 'Madagascar', code: 'MGA', name: 'Malagasy Ariary', symbol: 'Ar', decimals: 0, flag: '🇲🇬' },
+        { country: 'Malawi', code: 'MWK', name: 'Malawian Kwacha', symbol: 'MK', decimals: 2, flag: '🇲🇼' },
+        { country: 'Malaysia', code: 'MYR', name: 'Malaysian Ringgit', symbol: 'RM ', decimals: 2, flag: '🇲🇾' },
+        { country: 'Maldives', code: 'MVR', name: 'Maldivian Rufiyaa', symbol: 'Rf', decimals: 2, flag: '🇲🇻' },
+        { country: 'Mauritania', code: 'MRU', name: 'Mauritanian Ouguiya', symbol: 'UM', decimals: 2, flag: '🇲🇷' },
+        { country: 'Mauritius', code: 'MUR', name: 'Mauritian Rupee', symbol: '₨', decimals: 2, flag: '🇲🇺' },
+        { country: 'Mexico', code: 'MXN', name: 'Mexican Peso', symbol: 'MX$', decimals: 2, flag: '🇲🇽' },
+        { country: 'Moldova', code: 'MDL', name: 'Moldovan Leu', symbol: 'L', decimals: 2, flag: '🇲🇩' },
+        { country: 'Mongolia', code: 'MNT', name: 'Mongolian Tögrög', symbol: '₮', decimals: 2, flag: '🇲🇳' },
+        { country: 'Morocco', code: 'MAD', name: 'Moroccan Dirham', symbol: 'MAD ', decimals: 2, flag: '🇲🇦' },
+        { country: 'Mozambique', code: 'MZN', name: 'Mozambican Metical', symbol: 'MT', decimals: 2, flag: '🇲🇿' },
+        { country: 'Myanmar', code: 'MMK', name: 'Myanmar Kyat', symbol: 'K', decimals: 2, flag: '🇲🇲' },
+        { country: 'Namibia', code: 'NAD', name: 'Namibian Dollar', symbol: 'N$', decimals: 2, flag: '🇳🇦' },
+        { country: 'Nepal', code: 'NPR', name: 'Nepalese Rupee', symbol: '₨', decimals: 2, flag: '🇳🇵' },
+        { country: 'New Zealand', code: 'NZD', name: 'New Zealand Dollar', symbol: 'NZ$', decimals: 2, flag: '🇳🇿' },
+        { country: 'Nicaragua', code: 'NIO', name: 'Nicaraguan Córdoba', symbol: 'C$', decimals: 2, flag: '🇳🇮' },
+        { country: 'Nigeria', code: 'NGN', name: 'Nigerian Naira', symbol: '₦', decimals: 2, flag: '🇳🇬' },
+        { country: 'North Macedonia', code: 'MKD', name: 'Macedonian Denar', symbol: 'ден', decimals: 2, flag: '🇲🇰' },
+        { country: 'Norway', code: 'NOK', name: 'Norwegian Krone', symbol: 'kr', decimals: 2, flag: '🇳🇴' },
+        { country: 'Oman', code: 'OMR', name: 'Omani Rial', symbol: 'OMR ', decimals: 3, flag: '🇴🇲' },
+        { country: 'Panama', code: 'PAB', name: 'Panamanian Balboa', symbol: 'B/.', decimals: 2, flag: '🇵🇦' },
+        { country: 'Papua New Guinea', code: 'PGK', name: 'Papua New Guinean Kina', symbol: 'K', decimals: 2, flag: '🇵🇬' },
+        { country: 'Paraguay', code: 'PYG', name: 'Paraguayan Guaraní', symbol: '₲', decimals: 0, flag: '🇵🇾' },
+        { country: 'Peru', code: 'PEN', name: 'Peruvian Sol', symbol: 'S/', decimals: 2, flag: '🇵🇪' },
+        { country: 'Philippines', code: 'PHP', name: 'Philippine Peso', symbol: '₱', decimals: 2, flag: '🇵🇭' },
+        { country: 'Poland', code: 'PLN', name: 'Polish Złoty', symbol: 'zł', decimals: 2, flag: '🇵🇱' },
+        { country: 'Qatar', code: 'QAR', name: 'Qatari Riyal', symbol: 'QR ', decimals: 2, flag: '🇶🇦' },
+        { country: 'Romania', code: 'RON', name: 'Romanian Leu', symbol: 'lei', decimals: 2, flag: '🇷🇴' },
+        { country: 'Russia', code: 'RUB', name: 'Russian Ruble', symbol: '₽', decimals: 2, flag: '🇷🇺' },
+        { country: 'Rwanda', code: 'RWF', name: 'Rwandan Franc', symbol: 'FRw', decimals: 0, flag: '🇷🇼' },
+        { country: 'Samoa', code: 'WST', name: 'Samoan Tālā', symbol: 'WS$', decimals: 2, flag: '🇼🇸' },
+        { country: 'Serbia', code: 'RSD', name: 'Serbian Dinar', symbol: 'дин.', decimals: 2, flag: '🇷🇸' },
+        { country: 'Seychelles', code: 'SCR', name: 'Seychellois Rupee', symbol: '₨', decimals: 2, flag: '🇸🇨' },
+        { country: 'Sierra Leone', code: 'SLE', name: 'Sierra Leonean Leone', symbol: 'Le', decimals: 2, flag: '🇸🇱' },
+        { country: 'Singapore', code: 'SGD', name: 'Singapore Dollar', symbol: 'S$', decimals: 2, flag: '🇸🇬' },
+        { country: 'Solomon Islands', code: 'SBD', name: 'Solomon Islands Dollar', symbol: 'SI$', decimals: 2, flag: '🇸🇧' },
+        { country: 'Somalia', code: 'SOS', name: 'Somali Shilling', symbol: 'Sh.So.', decimals: 2, flag: '🇸🇴' },
+        { country: 'South Africa', code: 'ZAR', name: 'South African Rand', symbol: 'R', decimals: 2, flag: '🇿🇦' },
+        { country: 'South Korea', code: 'KRW', name: 'South Korean Won', symbol: '₩', decimals: 0, flag: '🇰🇷' },
+        { country: 'South Sudan', code: 'SSP', name: 'South Sudanese Pound', symbol: '£', decimals: 2, flag: '🇸🇸' },
+        { country: 'Sri Lanka', code: 'LKR', name: 'Sri Lankan Rupee', symbol: 'Rs ', decimals: 2, flag: '🇱🇰' },
+        { country: 'Sudan', code: 'SDG', name: 'Sudanese Pound', symbol: 'ج.س.', decimals: 2, flag: '🇸🇩' },
+        { country: 'Suriname', code: 'SRD', name: 'Surinamese Dollar', symbol: 'SR$', decimals: 2, flag: '🇸🇷' },
+        { country: 'Sweden', code: 'SEK', name: 'Swedish Krona', symbol: 'kr', decimals: 2, flag: '🇸🇪' },
+        { country: 'Switzerland', code: 'CHF', name: 'Swiss Franc', symbol: 'CHF ', decimals: 2, flag: '🇨🇭' },
+        { country: 'Syria', code: 'SYP', name: 'Syrian Pound', symbol: '£S', decimals: 2, flag: '🇸🇾' },
+        { country: 'Taiwan', code: 'TWD', name: 'New Taiwan Dollar', symbol: 'NT$', decimals: 2, flag: '🇹🇼' },
+        { country: 'Tajikistan', code: 'TJS', name: 'Tajikistani Somoni', symbol: 'SM', decimals: 2, flag: '🇹🇯' },
+        { country: 'Tanzania', code: 'TZS', name: 'Tanzanian Shilling', symbol: 'TSh ', decimals: 2, flag: '🇹🇿' },
+        { country: 'Thailand', code: 'THB', name: 'Thai Baht', symbol: '฿', decimals: 2, flag: '🇹🇭' },
+        { country: 'Tonga', code: 'TOP', name: 'Tongan Paʻanga', symbol: 'T$', decimals: 2, flag: '🇹🇴' },
+        { country: 'Trinidad & Tobago', code: 'TTD', name: 'Trinidad & Tobago Dollar', symbol: 'TT$', decimals: 2, flag: '🇹🇹' },
+        { country: 'Tunisia', code: 'TND', name: 'Tunisian Dinar', symbol: 'DT ', decimals: 3, flag: '🇹🇳' },
+        { country: 'Turkey', code: 'TRY', name: 'Turkish Lira', symbol: '₺', decimals: 2, flag: '🇹🇷' },
+        { country: 'Turkmenistan', code: 'TMT', name: 'Turkmenistan Manat', symbol: 'm', decimals: 2, flag: '🇹🇲' },
+        { country: 'Uganda', code: 'UGX', name: 'Ugandan Shilling', symbol: 'USh ', decimals: 0, flag: '🇺🇬' },
+        { country: 'Ukraine', code: 'UAH', name: 'Ukrainian Hryvnia', symbol: '₴', decimals: 2, flag: '🇺🇦' },
+        { country: 'Uruguay', code: 'UYU', name: 'Uruguayan Peso', symbol: '$U', decimals: 2, flag: '🇺🇾' },
+        { country: 'Uzbekistan', code: 'UZS', name: 'Uzbekistani Soʻm', symbol: 'soʻm ', decimals: 2, flag: '🇺🇿' },
+        { country: 'Vanuatu', code: 'VUV', name: 'Vanuatu Vatu', symbol: 'VT', decimals: 0, flag: '🇻🇺' },
+        { country: 'Venezuela', code: 'VES', name: 'Venezuelan Bolívar', symbol: 'Bs.S', decimals: 2, flag: '🇻🇪' },
+        { country: 'Vietnam', code: 'VND', name: 'Vietnamese Đồng', symbol: '₫', decimals: 0, flag: '🇻🇳' },
+        { country: 'Yemen', code: 'YER', name: 'Yemeni Rial', symbol: '﷼', decimals: 2, flag: '🇾🇪' },
+        { country: 'Zambia', code: 'ZMW', name: 'Zambian Kwacha', symbol: 'ZK', decimals: 2, flag: '🇿🇲' },
+        { country: 'Zimbabwe', code: 'ZWG', name: 'Zimbabwe Gold', symbol: 'ZiG ', decimals: 2, flag: '🇿🇼' }
+      ];
+
+      const POPULAR_CODES = ['USD', 'PKR', 'EUR', 'GBP', 'AED', 'SAR', 'CAD', 'AUD', 'JPY', 'INR'];
+
       const state = {
-        currency: '$',
+        currencyItem: WORLD_CURRENCIES[0], // Default USD
         amount: 25000,
         rate: 7.5,
         termValue: 5,
@@ -605,13 +820,23 @@
         scheduleView: 'yearly', // 'yearly' | 'monthly'
         monthlyRows: [],
         yearlyRows: [],
-        summaryText: ''
+        summaryText: '',
+        dropdownOpen: false
       };
 
       const el = {
-        currBtns: document.querySelectorAll('.curr-btn'),
-        resetBtn: document.getElementById('resetBtn'),
+        countrySelectorWrapper: document.getElementById('countrySelectorWrapper'),
+        selectCountryBtn: document.getElementById('selectCountryBtn'),
+        selectedCountryFlag: document.getElementById('selectedCountryFlag'),
+        selectedCurrencyLabel: document.getElementById('selectedCurrencyLabel'),
+        countryChevron: document.getElementById('countryChevron'),
+        countryDropdownPanel: document.getElementById('countryDropdownPanel'),
+        closeCountryDropdownBtn: document.getElementById('closeCountryDropdownBtn'),
+        countrySearchInput: document.getElementById('countrySearchInput'),
+        popularCurrenciesBar: document.getElementById('popularCurrenciesBar'),
+        countryCurrencyList: document.getElementById('countryCurrencyList'),
 
+        resetBtn: document.getElementById('resetBtn'),
         amountPrefix: document.getElementById('amountPrefix'),
         extraPrefix: document.getElementById('extraPrefix'),
         loanAmountInput: document.getElementById('loanAmountInput'),
@@ -651,27 +876,156 @@
         exportCsvBtn: document.getElementById('exportCsvBtn')
       };
 
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function formatMoney(val) {
         const num = Number.isFinite(val) ? val : 0;
-        return `${state.currency}${num.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
+        const decimals = state.currencyItem ? state.currencyItem.decimals : 2;
+        const symbol = state.currencyItem ? state.currencyItem.symbol : '$';
+        return `${symbol}${num.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
         })}`;
       }
 
-      function setCurrency(symbol) {
-        state.currency = symbol;
-        el.amountPrefix.textContent = symbol.trim();
-        el.extraPrefix.textContent = symbol.trim();
+      function renderPopularStrip() {
+        const popularItems = POPULAR_CODES
+          .map((code) => WORLD_CURRENCIES.find((c) => c.code === code))
+          .filter(Boolean);
 
-        el.currBtns.forEach((btn) => {
-          const active = btn.dataset.curr === symbol;
-          btn.className = active
-            ? 'curr-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer'
-            : 'curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+        el.popularCurrenciesBar.innerHTML = popularItems
+          .map((item) => {
+            const isSelected =
+              state.currencyItem.country === item.country && state.currencyItem.code === item.code;
+            const activeClass = isSelected
+              ? 'bg-blue-600 text-white border-blue-600'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+            return `
+              <button
+                type="button"
+                data-country="${escapeHtml(item.country)}"
+                data-code="${escapeHtml(item.code)}"
+                class="pop-curr-btn shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${activeClass}"
+              >
+                ${escapeHtml(item.flag)} ${escapeHtml(item.code)}
+              </button>
+            `;
+          })
+          .join('');
+
+        el.popularCurrenciesBar.querySelectorAll('.pop-curr-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const match = WORLD_CURRENCIES.find(
+              (c) => c.country === btn.dataset.country && c.code === btn.dataset.code
+            );
+            if (match) {
+              selectCurrencyItem(match, true);
+            }
+          });
         });
+      }
 
+      function renderCurrencyList(filterQuery) {
+        const q = (filterQuery || '').trim().toLowerCase();
+        const filtered = q
+          ? WORLD_CURRENCIES.filter(
+              (c) =>
+                c.country.toLowerCase().includes(q) ||
+                c.code.toLowerCase().includes(q) ||
+                c.name.toLowerCase().includes(q) ||
+                c.symbol.toLowerCase().includes(q)
+            )
+          : WORLD_CURRENCIES;
+
+        if (!filtered.length) {
+          el.countryCurrencyList.innerHTML = `
+            <div class="p-6 text-center text-xs text-slate-500">
+              No matching country or currency found for "<strong>${escapeHtml(filterQuery)}</strong>".
+            </div>
+          `;
+          return;
+        }
+
+        el.countryCurrencyList.innerHTML = filtered
+          .map((item) => {
+            const isSelected =
+              state.currencyItem.country === item.country && state.currencyItem.code === item.code;
+            return `
+              <button
+                type="button"
+                role="option"
+                aria-selected="${isSelected ? 'true' : 'false'}"
+                data-country="${escapeHtml(item.country)}"
+                data-code="${escapeHtml(item.code)}"
+                class="curr-option-btn w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-blue-50/70 transition-colors cursor-pointer ${isSelected ? 'bg-blue-50' : 'bg-white'}"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="text-lg leading-none shrink-0" aria-hidden="true">${escapeHtml(item.flag)}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.country)}</div>
+                    <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.name)}</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 flex items-center gap-2">
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-800">${escapeHtml(item.code)}</span>
+                  <span class="text-xs font-mono font-semibold text-blue-600 min-w-[34px]">${escapeHtml(item.symbol.trim())}</span>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        el.countryCurrencyList.querySelectorAll('.curr-option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const match = WORLD_CURRENCIES.find(
+              (c) => c.country === btn.dataset.country && c.code === btn.dataset.code
+            );
+            if (match) {
+              selectCurrencyItem(match, true);
+            }
+          });
+        });
+      }
+
+      function selectCurrencyItem(item, closeAfterSelect) {
+        state.currencyItem = item;
+        const cleanPrefix = item.symbol.trim() || item.code;
+        el.amountPrefix.textContent = cleanPrefix;
+        el.extraPrefix.textContent = cleanPrefix;
+        el.selectedCountryFlag.textContent = item.flag;
+        el.selectedCurrencyLabel.textContent = `${item.country} (${item.code} ${cleanPrefix})`;
+
+        renderPopularStrip();
+        renderCurrencyList(el.countrySearchInput.value);
         calculateLoan();
+
+        if (closeAfterSelect) {
+          setDropdownOpen(false);
+        }
+      }
+
+      function setDropdownOpen(open) {
+        state.dropdownOpen = Boolean(open);
+        el.countryDropdownPanel.classList.toggle('hidden', !state.dropdownOpen);
+        el.selectCountryBtn.setAttribute('aria-expanded', state.dropdownOpen ? 'true' : 'false');
+        el.countryChevron.classList.toggle('rotate-180', state.dropdownOpen);
+
+        if (state.dropdownOpen) {
+          renderPopularStrip();
+          renderCurrencyList(el.countrySearchInput.value);
+          // Focus search smoothly on non-touch/desktop without forcing awkward jumps on mobile
+          setTimeout(() => {
+            if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+              el.countrySearchInput.focus();
+            }
+          }, 30);
+        }
       }
 
       function setTermUnit(unit) {
@@ -804,7 +1158,7 @@
           el.interestSavedBadge.classList.add('hidden');
         }
 
-        state.summaryText = `Loan Summary (OryoHub): Amount ${formatMoney(principal)} @ ${annualRate}% for ${totalMonths} mos | Monthly Payment: ${formatMoney(baseEmi + extra)} | Total Interest: ${formatMoney(totalInterestPaid)} | Total Repayment: ${formatMoney(grandTotal)}`;
+        state.summaryText = `Loan Summary (OryoHub — ${state.currencyItem.country}, ${state.currencyItem.code}): Amount ${formatMoney(principal)} @ ${annualRate}% for ${totalMonths} mos | Monthly Payment: ${formatMoney(baseEmi + extra)} | Total Interest: ${formatMoney(totalInterestPaid)} | Total Repayment: ${formatMoney(grandTotal)}`;
 
         renderScheduleTable();
       }
@@ -840,7 +1194,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `oryohub-loan-schedule-${state.scheduleView}.csv`;
+        a.download = `oryohub-loan-schedule-${state.currencyItem.code.toLowerCase()}-${state.scheduleView}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -887,14 +1241,38 @@
         }
       }
 
-      // Bind Events
+      // Bind Country & Currency Dropdown Events
+      el.selectCountryBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDropdownOpen(!state.dropdownOpen);
+      });
+
+      el.closeCountryDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDropdownOpen(false);
+      });
+
+      el.countrySearchInput.addEventListener('input', (e) => {
+        renderCurrencyList(e.target.value);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (state.dropdownOpen && !el.countrySelectorWrapper.contains(e.target)) {
+          setDropdownOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.dropdownOpen) {
+          setDropdownOpen(false);
+          el.selectCountryBtn.focus();
+        }
+      });
+
+      // Bind Calculator Events
       el.resetBtn.addEventListener('click', resetAll);
       el.copySummaryBtn.addEventListener('click', copySummary);
       el.exportCsvBtn.addEventListener('click', exportCsv);
-
-      el.currBtns.forEach((btn) => {
-        btn.addEventListener('click', () => setCurrency(btn.dataset.curr));
-      });
 
       el.loanAmountInput.addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
@@ -964,6 +1342,8 @@
         renderScheduleTable();
       });
 
+      renderPopularStrip();
+      renderCurrencyList('');
       calculateLoan();
     })();
   </script>

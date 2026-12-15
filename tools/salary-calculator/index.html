@@ -4,37 +4,769 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Salary Calculator — OryoHub</title>
-  <meta name="description" content="Convert and calculate hourly, daily, weekly, monthly, and annual gross and net salary with bonuses and deductions on OryoHub." />
+  <meta name="description" content="Convert and calculate hourly, daily, weekly, monthly, and annual gross and net salary with bonuses, deductions, and world currencies on OryoHub." />
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="../../assets/images/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
+
   <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --container-max: 1200px;
+      --header-height: 68px;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-sans {
+      font-family: var(--font-sans);
+    }
+
+    .oryo-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Sticky Header matching OryoHub */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      min-width: 170px;
+      min-height: 44px;
+      max-width: 170px;
+      max-height: 44px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    /* Main Layout */
+    .main-shell {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 1152px;
+      margin-inline: auto;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .main-shell {
+        padding: 32px 24px;
+      }
+    }
+
+    .page-top-bar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .page-top-bar {
+        flex-direction: row;
+        align-items: flex-end;
+      }
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid rgba(191, 219, 254, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .category-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #0ea5e9;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+    }
+
+    @media (min-width: 640px) {
+      .page-title {
+        font-size: 1.875rem;
+      }
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: #475569;
+    }
+
+    /* Country & Currency Selector */
+    .country-selector-wrap {
+      position: relative;
+      align-self: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .country-selector-wrap {
+        align-self: auto;
+      }
+    }
+
+    .country-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .country-btn:hover {
+      background-color: #f8fafc;
+    }
+
+    .country-btn-meta {
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .country-btn-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+    }
+
+    .country-btn-value {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (min-width: 640px) {
+      .country-btn-value {
+        font-size: 0.875rem;
+      }
+    }
+
+    .chevron-icon {
+      width: 16px;
+      height: 16px;
+      color: #475569;
+      transition: transform 0.15s ease;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+
+    .rotate-180 {
+      transform: rotate(180deg);
+    }
+
+    .country-dropdown-panel {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 50;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px 16px 0 0;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .country-dropdown-panel {
+        position: absolute;
+        inset-inline: auto;
+        bottom: auto;
+        right: 0;
+        margin-top: 8px;
+        width: 410px;
+        max-height: 460px;
+        border-radius: 16px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .dropdown-top {
+      padding: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      background-color: rgba(248, 250, 252, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dropdown-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dropdown-heading {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #334155;
+    }
+
+    .dropdown-close-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      background: transparent;
+      border: 0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .dropdown-close-btn:hover {
+      color: #0f172a;
+      background-color: #e2e8f0;
+    }
+
+    .search-input-wrap {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      padding: 8px 12px 8px 36px;
+      font-size: 0.875rem;
+      color: #0f172a;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 0;
+    }
+
+    .search-icon {
+      width: 16px;
+      height: 16px;
+      color: #475569;
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .popular-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pop-curr-btn {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pop-curr-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .pop-curr-btn.is-selected {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .country-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+    }
+
+    .curr-option-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-bottom: 1px solid #f1f5f9;
+      background-color: #ffffff;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .curr-option-btn:hover {
+      background-color: rgba(239, 246, 255, 0.75);
+    }
+
+    .curr-option-btn.is-selected {
+      background-color: #eff6ff;
+    }
+
+    .curr-option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .curr-option-text {
+      min-width: 0;
+    }
+
+    .curr-country-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .curr-currency-name {
+      font-size: 11px;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .curr-option-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .curr-code-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .curr-symbol-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    /* Main Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .calc-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .col-inputs {
+        grid-column: span 5 / span 5;
+      }
+      .col-results {
+        grid-column: span 7 / span 7;
+      }
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-pad {
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card-pad {
+        padding: 24px;
+      }
+    }
+
+    .inputs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .col-results {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .reset-link-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .reset-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .salary-row-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .salary-amt-col {
+      grid-column: span 7 / span 7;
+      position: relative;
+    }
+
+    .salary-freq-col {
+      grid-column: span 5 / span 5;
+    }
+
+    .field-prefix-abs {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      pointer-events: none;
+    }
+
+    .salary-amt-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      padding: 10px 12px 10px 40px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    @media (min-width: 640px) {
+      .salary-amt-input {
+        font-size: 1rem;
+      }
+    }
+
+    .salary-amt-input:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 0;
+    }
+
+    .freq-select {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      padding: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .freq-select {
+        font-size: 0.875rem;
+      }
+    }
+
+    .freq-select:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 0;
+    }
+
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sub-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub-field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+
+    .sub-field-label {
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .sub-field-val {
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .small-num-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .small-num-input:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 0;
+    }
+
+    .pct-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .pct-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    @media (min-width: 640px) {
+      .pct-row-top {
+        font-size: 0.875rem;
+      }
+    }
+
+    .pct-val-green {
+      font-weight: 700;
+      color: #047857;
+    }
+
+    .pct-val-rose {
+      font-weight: 700;
+      color: #be123c;
+    }
+
+    /* Range Slider */
     input[type="range"].oryo-slider {
       -webkit-appearance: none;
       appearance: none;
+      width: 100%;
       height: 6px;
       border-radius: 9999px;
       background: #e2e8f0;
       outline: none;
-    }
-
-    .dark input[type="range"].oryo-slider {
-      background: #334155;
+      margin: 0;
     }
 
     input[type="range"].oryo-slider::-webkit-slider-thumb {
@@ -64,140 +796,787 @@
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
       transition: transform 0.15s ease;
     }
+
+    .copy-btn-wrap {
+      padding-top: 4px;
+    }
+
+    .copy-summary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(90deg, #0ea5e9, #2563eb, #7c3aed);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .copy-summary-btn:hover {
+      opacity: 0.95;
+    }
+
+    /* Highlight Cards */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .highlight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .highlight-card {
+      padding: 20px;
+    }
+
+    .kicker-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    .highlight-net-blue {
+      margin: 4px 0 0;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    @media (min-width: 640px) {
+      .highlight-net-blue {
+        font-size: 1.875rem;
+      }
+    }
+
+    .highlight-net-dark {
+      margin: 4px 0 0;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    @media (min-width: 640px) {
+      .highlight-net-dark {
+        font-size: 1.875rem;
+      }
+    }
+
+    .highlight-gross-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    /* Breakdown Table Card */
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-head-bar {
+      padding: 14px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-card-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .table-meta-note {
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .table-overflow {
+      overflow-x: auto;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+
+    .pay-table {
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .pay-table {
+        font-size: 0.875rem;
+      }
+    }
+
+    .pay-thead {
+      background-color: #f8fafc;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pay-th {
+      padding: 12px 16px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .pay-th {
+        padding: 12px 20px;
+      }
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .pay-tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.15s ease;
+    }
+
+    .pay-tbody tr:hover {
+      background-color: rgba(248, 250, 252, 0.85);
+    }
+
+    .pay-td-label {
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: #334155;
+    }
+
+    @media (min-width: 640px) {
+      .pay-td-label {
+        padding: 12px 20px;
+      }
+    }
+
+    .pay-td-gross {
+      padding: 12px 16px;
+      color: #334155;
+    }
+
+    @media (min-width: 640px) {
+      .pay-td-gross {
+        padding: 12px 20px;
+      }
+    }
+
+    .pay-td-net {
+      padding: 12px 16px;
+      text-align: right;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    @media (min-width: 640px) {
+      .pay-td-net {
+        padding: 12px 20px;
+      }
+    }
+
+    /* Guide & FAQ Sections */
+    .guide-card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .guide-header {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .guide-header {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .guide-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+    }
+
+    .guide-heading {
+      margin: 2px 0 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .guide-sub {
+      font-size: 0.75rem;
+      color: #475569;
+    }
+
+    .steps-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .step-box {
+      padding: 16px;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      border: 1px solid rgba(226, 232, 240, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 0.75rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    .faq-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-list-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    details.oryo-faq-item {
+      padding: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      transition: background-color 0.15s ease;
+    }
+
+    details.oryo-faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    details.oryo-faq-item[open] {
+      background-color: rgba(248, 250, 252, 0.75);
+    }
+
+    details.oryo-faq-item > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0f172a;
+      user-select: none;
+    }
+
+    details.oryo-faq-item > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 16px;
+      height: 16px;
+      color: #475569;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details.oryo-faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      margin: 10px 0 0;
+      font-size: 0.75rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    @media (min-width: 640px) {
+      .faq-answer {
+        font-size: 0.875rem;
+      }
+    }
+
+    .faq-code-inline {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* AdSense Wrapper */
+    .ad-box-outer {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .ad-box-top-wrap {
+      width: 100%;
+      max-width: 1152px;
+      margin-inline: auto;
+      padding: 20px 16px 0;
+    }
+
+    @media (min-width: 640px) {
+      .ad-box-top-wrap {
+        padding-inline: 24px;
+      }
+    }
+
+    /* Shared Single-Row Footer matching OryoHub */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      max-width: 28px;
+      max-height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .footer-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .footer-nav a {
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo {
+        width: 154px;
+        height: 40px;
+        min-width: 154px;
+        min-height: 40px;
+        max-width: 154px;
+        max-height: 40px;
+      }
+
+      .header-badge {
+        display: none;
+      }
+
+      .footer-nav {
+        gap: 10px;
+        font-size: 0.78rem;
+      }
+    }
   </style>
-  
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+
+  <!-- SEO / AEO / GEO Structured Data (WebApplication, HowTo, FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Salary Calculator",
+        "url": "https://oryohub.com/tools/salary-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript. Runs 100% client-side in the browser.",
+        "isAccessibleForFree": true,
+        "description": "Free client-side Salary Calculator to convert hourly, daily, weekly, monthly, and annual gross and net pay with bonuses, tax/deductions, and world currency formatting."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Calculate Gross and Net Salary on OryoHub",
+        "description": "Convert pay across hourly, daily, weekly, monthly, and annual periods with bonus and deduction percentages in four steps.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Select your country and currency",
+            "text": "Open the country and currency selector to choose your currency symbol, code, and decimal places."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Enter base salary and pay frequency",
+            "text": "Type your base pay amount and select whether it is hourly, daily, weekly, monthly, or yearly."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Set work hours, bonus, and deductions",
+            "text": "Adjust hours per week, days per week, annual bonus percentage, and tax or deduction percentage."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Review gross vs. net pay and copy summary",
+            "text": "Compare gross and net figures across every pay period and click Copy Salary Breakdown to copy the result."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the calculator convert pay across hourly, daily, weekly, monthly, and yearly periods?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your base salary is normalized to an annual base amount using a 52-week year (weekly × 52, daily × days per week × 52, hourly × hours per week × 52, or monthly × 12), then divided into hourly, daily, weekly, monthly, and yearly rows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are annual bonus and tax or deduction percentages applied?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Annual gross pay equals annual base salary multiplied by (1 + bonus% / 100). Annual net pay then applies the tax and deduction percentage to annual gross pay: annual gross × (1 - deductions% / 100)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the currency selector convert exchange rates or format currency display?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The world country and currency selector formats your salary numbers with the selected country's currency symbol and decimal places (such as 0, 2, or 3 decimals) without altering your entered salary amount via live exchange rates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my salary data stored on a server or kept private in my browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All salary, bonus, and deduction calculations run 100% client-side inside your browser using JavaScript. Your income details are not sent to or stored on a backend server by the calculator."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Staged Google AdSense Head Script (Uncomment and replace ca-pub-XXXXXXXXXXXXXXXX after approval) -->
+  <!--
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+       crossorigin="anonymous"></script>
+  -->
+
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    window.addEventListener('load', function () {
+      var loadGtm = function () {
+        if (document.getElementById('oryo-gtm-script')) return;
+        var s = document.createElement('script');
+        s.id = 'oryo-gtm-script';
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+        document.head.appendChild(s);
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadGtm, { timeout: 2000 });
+      } else {
+        setTimeout(loadGtm, 500);
+      }
+    });
   </script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+<body>
 
-  <!-- Sticky OryoHub Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand + Home Link -->
-      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-          <img
-            src="../../assets/images/icon.svg"
-            alt="OryoHub Logo"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="oryoGradSal" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="50%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradSal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
-            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
-          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Salary Calculator</span>
-        </div>
+  <!-- Clean Sticky Header matching OryoHub -->
+  <header class="site-header" id="top">
+    <div class="oryo-container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
       </a>
 
-      <!-- Right Navigation & Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a
-          href="https://oryohub.com"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span>All Tools</span>
-        </a>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          aria-label="Toggle dark or light theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-        >
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
 
+  <!-- Staged Top Responsive AdSense Block (Uncomment after AdSense approval) -->
+  <!--
+  <div class="ad-box-top-wrap">
+    <div class="ad-box-outer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1111111111"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+  -->
+
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-    <!-- Title + Currency Switcher -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+  <main class="main-shell">
+    <!-- Title + World Country/Currency Selector -->
+    <div class="page-top-bar">
       <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        <div class="category-pill">
+          <span class="category-dot" aria-hidden="true"></span>
           Income &amp; Payroll Utility
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <h1 class="page-title">
           Salary Calculator
         </h1>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <p class="page-subtitle">
           Convert pay across hourly, daily, weekly, monthly, and annual periods with bonuses and tax/deductions.
         </p>
       </div>
 
-      <!-- Currency Switcher -->
-      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 self-start sm:self-auto">
-        <button type="button" data-curr="Rs " class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">PKR (Rs)</button>
-        <button type="button" data-curr="$" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">USD ($)</button>
-        <button type="button" data-curr="€" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">EUR (€)</button>
-        <button type="button" data-curr="£" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">GBP (£)</button>
+      <!-- Select Country & World Currency Dropdown -->
+      <div class="country-selector-wrap" id="countrySelectorWrapper">
+        <button
+          id="selectCountryBtn"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="countryDropdownPanel"
+          class="country-btn"
+        >
+          <span id="selectedCountryFlag" aria-hidden="true">🇵🇰</span>
+          <span class="country-btn-meta">
+            <span class="country-btn-kicker">Select Country</span>
+            <span id="selectedCurrencyLabel" class="country-btn-value">Pakistan (PKR Rs)</span>
+          </span>
+          <svg id="countryChevron" class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Panel (Responsive: Bottom Sheet on Mobile, Popover on Tablet/Desktop) -->
+        <div
+          id="countryDropdownPanel"
+          role="dialog"
+          aria-label="Choose country and currency"
+          class="hidden country-dropdown-panel"
+        >
+          <!-- Top Bar & Search -->
+          <div class="dropdown-top">
+            <div class="dropdown-top-row">
+              <span class="dropdown-heading">World Currencies by Country</span>
+              <button
+                id="closeCountryDropdownBtn"
+                type="button"
+                class="dropdown-close-btn"
+              >
+                Close
+              </button>
+            </div>
+
+            <div class="search-input-wrap">
+              <input
+                id="countrySearchInput"
+                type="search"
+                autocomplete="off"
+                placeholder="Search country, currency, code (e.g. PKR, EUR)..."
+                class="search-input"
+              />
+              <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+              </svg>
+            </div>
+
+            <!-- Quick Popular Strip -->
+            <div class="popular-bar custom-scrollbar" id="popularCurrenciesBar" aria-label="Popular currencies">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Scrollable List -->
+          <div
+            id="countryCurrencyList"
+            role="listbox"
+            aria-label="All world countries and currencies"
+            class="country-list custom-scrollbar"
+          >
+            <!-- Populated by JS -->
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- 2-Column Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="calc-grid">
 
       <!-- Left Column: Pay Inputs (5 cols) -->
-      <section aria-label="Salary inputs" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Compensation Inputs</h2>
+      <section aria-label="Salary inputs" class="col-inputs card card-pad inputs-stack">
+        <div class="section-head-row">
+          <h2 class="section-heading">Compensation Inputs</h2>
           <button
             id="resetBtn"
             type="button"
-            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+            class="reset-link-btn"
           >
             Reset
           </button>
         </div>
 
         <!-- Base Salary Amount & Frequency -->
-        <div class="space-y-2">
-          <label for="salaryAmountInput" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <div class="field-group">
+          <label for="salaryAmountInput" class="field-label">
             Base Salary Amount
           </label>
-          <div class="grid grid-cols-12 gap-2">
-            <div class="col-span-7 relative">
-              <span id="currPrefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-400">Rs</span>
+          <div class="salary-row-grid">
+            <div class="salary-amt-col">
+              <span id="currPrefix" class="font-mono field-prefix-abs">Rs</span>
               <input
                 id="salaryAmountInput"
                 type="number"
                 min="0"
                 step="any"
                 value="50000"
-                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-10 pr-3 py-2.5 text-sm sm:text-base font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="font-mono salary-amt-input"
               />
             </div>
-            <div class="col-span-5">
+            <div class="salary-freq-col">
               <select
                 id="payFrequencySelect"
                 aria-label="Salary pay period"
-                class="w-full h-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                class="freq-select"
               >
                 <option value="hourly">Per Hour</option>
                 <option value="daily">Per Day</option>
@@ -210,11 +1589,11 @@
         </div>
 
         <!-- Hours per Week & Days per Week -->
-        <div class="grid grid-cols-2 gap-3">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <label for="hoursPerWeekInput" class="font-semibold text-slate-600 dark:text-slate-300">Hours / Week</label>
-              <span id="hoursValLabel" class="font-mono font-bold text-blue-600 dark:text-sky-400">40h</span>
+        <div class="two-col-inputs">
+          <div class="sub-field">
+            <div class="sub-field-top">
+              <label for="hoursPerWeekInput" class="sub-field-label">Hours / Week</label>
+              <span id="hoursValLabel" class="font-mono sub-field-val">40h</span>
             </div>
             <input
               id="hoursPerWeekInput"
@@ -223,14 +1602,14 @@
               max="120"
               step="1"
               value="40"
-              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="font-mono small-num-input"
             />
           </div>
 
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <label for="daysPerWeekInput" class="font-semibold text-slate-600 dark:text-slate-300">Days / Week</label>
-              <span id="daysValLabel" class="font-mono font-bold text-blue-600 dark:text-sky-400">5d</span>
+          <div class="sub-field">
+            <div class="sub-field-top">
+              <label for="daysPerWeekInput" class="sub-field-label">Days / Week</label>
+              <span id="daysValLabel" class="font-mono sub-field-val">5d</span>
             </div>
             <input
               id="daysPerWeekInput"
@@ -239,38 +1618,56 @@
               max="7"
               step="1"
               value="5"
-              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="font-mono small-num-input"
             />
           </div>
         </div>
 
         <!-- Annual Bonus (%) & Tax / Deductions (%) -->
-        <div class="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs sm:text-sm">
-              <label for="bonusPctInput" class="font-semibold text-slate-700 dark:text-slate-200">Annual Bonus (%)</label>
-              <span id="bonusPctLabel" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+        <div class="pct-stack">
+          <div class="field-group">
+            <div class="pct-row-top">
+              <label for="bonusPctInput">Annual Bonus (%)</label>
+              <span id="bonusPctLabel" class="font-mono pct-val-green">0%</span>
             </div>
-            <input id="bonusPctInput" type="range" min="0" max="100" step="1" value="0" class="oryo-slider w-full" />
+            <input
+              id="bonusPctInput"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="0"
+              aria-label="Annual Bonus Percentage Slider"
+              class="oryo-slider"
+            />
           </div>
 
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs sm:text-sm">
-              <label for="deductionPctInput" class="font-semibold text-slate-700 dark:text-slate-200">Tax &amp; Deductions (%)</label>
-              <span id="deductionPctLabel" class="font-mono font-bold text-rose-600 dark:text-rose-400">0%</span>
+          <div class="field-group">
+            <div class="pct-row-top">
+              <label for="deductionPctInput">Tax &amp; Deductions (%)</label>
+              <span id="deductionPctLabel" class="font-mono pct-val-rose">0%</span>
             </div>
-            <input id="deductionPctInput" type="range" min="0" max="50" step="0.5" value="0" class="oryo-slider w-full" />
+            <input
+              id="deductionPctInput"
+              type="range"
+              min="0"
+              max="50"
+              step="0.5"
+              value="0"
+              aria-label="Tax and Deductions Percentage Slider"
+              class="oryo-slider"
+            />
           </div>
         </div>
 
         <!-- Copy Summary CTA -->
-        <div class="pt-1">
+        <div class="copy-btn-wrap">
           <button
             id="copySummaryBtn"
             type="button"
-            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            class="copy-summary-btn"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
             <span id="copySummaryText">Copy Salary Breakdown</span>
@@ -279,39 +1676,39 @@
       </section>
 
       <!-- Right Column: Gross vs Net Breakdown Table (7 cols) -->
-      <section aria-label="Salary breakdown" class="lg:col-span-7 space-y-6">
+      <section aria-label="Salary breakdown" class="col-results">
         <!-- Highlight Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Take-Home (Net)</span>
-            <p id="netMonthlyDisplay" class="text-2xl sm:text-3xl font-extrabold font-mono text-blue-600 dark:text-sky-400 mt-1">Rs 50,000.00</p>
-            <span id="grossMonthlySub" class="block text-xs text-slate-400 font-mono mt-1">Gross: Rs 50,000.00 / mo</span>
+        <div class="highlight-grid">
+          <div class="card highlight-card">
+            <span class="kicker-label">Monthly Take-Home (Net)</span>
+            <p id="netMonthlyDisplay" class="font-mono highlight-net-blue">Rs 50,000.00</p>
+            <span id="grossMonthlySub" class="font-mono highlight-gross-sub">Gross: Rs 50,000.00 / mo</span>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Annual Total (Net)</span>
-            <p id="netYearlyDisplay" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">Rs 600,000.00</p>
-            <span id="grossYearlySub" class="block text-xs text-slate-400 font-mono mt-1">Gross: Rs 600,000.00 / yr</span>
+          <div class="card highlight-card">
+            <span class="kicker-label">Annual Total (Net)</span>
+            <p id="netYearlyDisplay" class="font-mono highlight-net-dark">Rs 600,000.00</p>
+            <span id="grossYearlySub" class="font-mono highlight-gross-sub">Gross: Rs 600,000.00 / yr</span>
           </div>
         </div>
 
         <!-- Period Conversion Matrix -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Pay Period Breakdown</h3>
-            <span class="text-[11px] font-mono text-slate-400">52 wks / 12 mos / yr</span>
+        <div class="card table-card">
+          <div class="table-head-bar">
+            <h3 class="table-card-title">Pay Period Breakdown</h3>
+            <span class="font-mono table-meta-note">52 wks / 12 mos / yr</span>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead class="bg-slate-50 dark:bg-slate-800/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+          <div class="table-overflow custom-scrollbar">
+            <table class="pay-table">
+              <thead class="pay-thead">
                 <tr>
-                  <th class="py-3 px-4 sm:px-5 font-semibold">Period</th>
-                  <th class="py-3 px-4 sm:px-5 font-semibold">Gross Pay</th>
-                  <th class="py-3 px-4 sm:px-5 font-semibold text-right">Net Pay</th>
+                  <th class="pay-th">Period</th>
+                  <th class="pay-th">Gross Pay</th>
+                  <th class="pay-th text-right">Net Pay</th>
                 </tr>
               </thead>
-              <tbody id="payBreakdownBody" class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-xs sm:text-sm">
+              <tbody id="payBreakdownBody" class="font-mono pay-tbody">
                 <!-- Populated dynamically -->
               </tbody>
             </table>
@@ -319,17 +1716,153 @@
         </div>
       </section>
     </div>
+
+    <!-- How to Use Guide (SEO / AEO / GEO-Ready) -->
+    <section aria-labelledby="howToUseHeading" class="card card-pad guide-card-stack">
+      <div class="guide-header">
+        <div>
+          <span class="guide-kicker">Quick Guide</span>
+          <h2 id="howToUseHeading" class="guide-heading">How to Use the Salary Calculator</h2>
+        </div>
+        <span class="guide-sub">Instant client-side gross &amp; net pay conversion</span>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="step-box">
+          <span class="font-mono step-num">1</span>
+          <h3 class="step-title">Select Country &amp; Currency</h3>
+          <p class="step-desc">
+            Open the country selector to choose your currency symbol, code, and decimal places.
+          </p>
+        </li>
+
+        <li class="step-box">
+          <span class="font-mono step-num">2</span>
+          <h3 class="step-title">Enter Base Pay &amp; Period</h3>
+          <p class="step-desc">
+            Type your salary amount and choose whether it is hourly, daily, weekly, monthly, or yearly.
+          </p>
+        </li>
+
+        <li class="step-box">
+          <span class="font-mono step-num">3</span>
+          <h3 class="step-title">Set Hours, Bonus &amp; Deductions</h3>
+          <p class="step-desc">
+            Adjust weekly hours and days, then slide annual bonus and tax/deduction percentages.
+          </p>
+        </li>
+
+        <li class="step-box">
+          <span class="font-mono step-num">4</span>
+          <h3 class="step-title">Compare Gross vs. Net &amp; Copy</h3>
+          <p class="step-desc">
+            Review hourly through annual gross and net figures, then click Copy Salary Breakdown.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section aria-labelledby="faqHeading" class="card card-pad faq-stack">
+      <div class="section-head-row">
+        <div>
+          <span class="guide-kicker">Salary FAQs</span>
+          <h2 id="faqHeading" class="guide-heading">Frequently Asked Questions</h2>
+        </div>
+      </div>
+
+      <div class="faq-list-box">
+        <details class="oryo-faq-item" open>
+          <summary>
+            <span>How does the calculator convert pay across hourly, daily, weekly, monthly, and yearly periods?</span>
+            <svg class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="faq-answer">
+            Your base input is first converted to an annual base figure using a <span class="font-mono faq-code-inline">52-week</span> year (hourly &times; hours/week &times; 52, daily &times; days/week &times; 52, weekly &times; 52, monthly &times; 12, or yearly as entered), and then broken down across every pay period.
+          </p>
+        </details>
+
+        <details class="oryo-faq-item">
+          <summary>
+            <span>How are annual bonus and tax or deduction percentages calculated?</span>
+            <svg class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="faq-answer">
+            Annual gross pay increases your annual base salary by your bonus percentage (<span class="font-mono faq-code-inline">Annual Base &times; (1 + Bonus% / 100)</span>). Annual net pay then subtracts your tax and deduction percentage from annual gross pay (<span class="font-mono faq-code-inline">Annual Gross &times; (1 &minus; Deductions% / 100)</span>).
+          </p>
+        </details>
+
+        <details class="oryo-faq-item">
+          <summary>
+            <span>Does selecting a country change my salary number with exchange rates or format currency?</span>
+            <svg class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="faq-answer">
+            The country and currency selector formats your salary outputs using that country&rsquo;s currency symbol and decimal count (such as <span class="font-mono faq-code-inline">0</span>, <span class="font-mono faq-code-inline">2</span>, or <span class="font-mono faq-code-inline">3</span> decimals) without converting your entered amount using live exchange rates.
+          </p>
+        </details>
+
+        <details class="oryo-faq-item">
+          <summary>
+            <span>Is my salary data stored on a server or kept private in my browser?</span>
+            <svg class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="faq-answer">
+            All salary, bonus, and deduction calculations run 100% client-side inside your browser. Your pay rate, work hours, bonus, and deduction inputs are not saved to a backend database by the calculator.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Staged Bottom Responsive AdSense Block (Uncomment after AdSense approval) -->
+    <!--
+    <div class="ad-box-outer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    -->
   </main>
 
-  <!-- OryoHub Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-2">
-        <span>Part of</span>
-        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
-        <span>• Free Browser Utilities</span>
+  <!-- Shared Single-Row Footer matching OryoHub -->
+  <footer class="site-footer">
+    <div class="oryo-container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
       </div>
-      <span>Calculated locally in your browser.</span>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
@@ -337,23 +1870,188 @@
     (function () {
       'use strict';
 
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // World Countries & Currencies Catalog (Code, Currency Name, Symbol, Decimals, Flag, Country)
+      const WORLD_CURRENCIES = [
+        { country: 'Pakistan', code: 'PKR', name: 'Pakistani Rupee', symbol: 'Rs ', decimals: 2, flag: '🇵🇰' },
+        { country: 'United States', code: 'USD', name: 'US Dollar', symbol: '$', decimals: 2, flag: '🇺🇸' },
+        { country: 'Eurozone (Germany, France, Italy, Spain & more)', code: 'EUR', name: 'Euro', symbol: '€', decimals: 2, flag: '🇪🇺' },
+        { country: 'United Kingdom', code: 'GBP', name: 'British Pound', symbol: '£', decimals: 2, flag: '🇬🇧' },
+        { country: 'United Arab Emirates', code: 'AED', name: 'UAE Dirham', symbol: 'AED ', decimals: 2, flag: '🇦🇪' },
+        { country: 'Saudi Arabia', code: 'SAR', name: 'Saudi Riyal', symbol: 'SAR ', decimals: 2, flag: '🇸🇦' },
+        { country: 'Canada', code: 'CAD', name: 'Canadian Dollar', symbol: 'CA$', decimals: 2, flag: '🇨🇦' },
+        { country: 'Australia', code: 'AUD', name: 'Australian Dollar', symbol: 'A$', decimals: 2, flag: '🇦🇺' },
+        { country: 'Japan', code: 'JPY', name: 'Japanese Yen', symbol: '¥', decimals: 0, flag: '🇯🇵' },
+        { country: 'India', code: 'INR', name: 'Indian Rupee', symbol: '₹', decimals: 2, flag: '🇮🇳' },
+        { country: 'Afghanistan', code: 'AFN', name: 'Afghan Afghani', symbol: '؋', decimals: 2, flag: '🇦🇫' },
+        { country: 'Albania', code: 'ALL', name: 'Albanian Lek', symbol: 'L', decimals: 2, flag: '🇦🇱' },
+        { country: 'Algeria', code: 'DZD', name: 'Algerian Dinar', symbol: 'DA', decimals: 2, flag: '🇩🇿' },
+        { country: 'Angola', code: 'AOA', name: 'Angolan Kwanza', symbol: 'Kz', decimals: 2, flag: '🇦🇴' },
+        { country: 'Argentina', code: 'ARS', name: 'Argentine Peso', symbol: 'AR$', decimals: 2, flag: '🇦🇷' },
+        { country: 'Armenia', code: 'AMD', name: 'Armenian Dram', symbol: '֏', decimals: 2, flag: '🇦🇲' },
+        { country: 'Azerbaijan', code: 'AZN', name: 'Azerbaijani Manat', symbol: '₼', decimals: 2, flag: '🇦🇿' },
+        { country: 'Bahamas', code: 'BSD', name: 'Bahamian Dollar', symbol: 'B$', decimals: 2, flag: '🇧🇸' },
+        { country: 'Bahrain', code: 'BHD', name: 'Bahraini Dinar', symbol: 'BD ', decimals: 3, flag: '🇧🇭' },
+        { country: 'Bangladesh', code: 'BDT', name: 'Bangladeshi Taka', symbol: '৳', decimals: 2, flag: '🇧🇩' },
+        { country: 'Barbados', code: 'BBD', name: 'Barbadian Dollar', symbol: 'Bds$', decimals: 2, flag: '🇧🇧' },
+        { country: 'Belarus', code: 'BYN', name: 'Belarusian Ruble', symbol: 'Br', decimals: 2, flag: '🇧🇾' },
+        { country: 'Belize', code: 'BZD', name: 'Belize Dollar', symbol: 'BZ$', decimals: 2, flag: '🇧🇿' },
+        { country: 'Benin / West Africa', code: 'XOF', name: 'West African CFA Franc', symbol: 'CFA ', decimals: 0, flag: '🇧🇯' },
+        { country: 'Bhutan', code: 'BTN', name: 'Bhutanese Ngultrum', symbol: 'Nu.', decimals: 2, flag: '🇧🇹' },
+        { country: 'Bolivia', code: 'BOB', name: 'Bolivian Boliviano', symbol: 'Bs.', decimals: 2, flag: '🇧🇴' },
+        { country: 'Bosnia & Herzegovina', code: 'BAM', name: 'Convertible Mark', symbol: 'KM', decimals: 2, flag: '🇧🇦' },
+        { country: 'Botswana', code: 'BWP', name: 'Botswana Pula', symbol: 'P', decimals: 2, flag: '🇧🇼' },
+        { country: 'Brazil', code: 'BRL', name: 'Brazilian Real', symbol: 'R$', decimals: 2, flag: '🇧🇷' },
+        { country: 'Brunei', code: 'BND', name: 'Brunei Dollar', symbol: 'B$', decimals: 2, flag: '🇧🇳' },
+        { country: 'Bulgaria', code: 'BGN', name: 'Bulgarian Lev', symbol: 'лв', decimals: 2, flag: '🇧🇬' },
+        { country: 'Burundi', code: 'BIF', name: 'Burundian Franc', symbol: 'FBu', decimals: 0, flag: '🇧🇮' },
+        { country: 'Cambodia', code: 'KHR', name: 'Cambodian Riel', symbol: '៛', decimals: 2, flag: '🇰🇭' },
+        { country: 'Cameroon / Central Africa', code: 'XAF', name: 'Central African CFA Franc', symbol: 'FCFA ', decimals: 0, flag: '🇨🇲' },
+        { country: 'Cape Verde', code: 'CVE', name: 'Cape Verdean Escudo', symbol: 'Esc', decimals: 2, flag: '🇨🇻' },
+        { country: 'Cayman Islands', code: 'KYD', name: 'Cayman Islands Dollar', symbol: 'CI$', decimals: 2, flag: '🇰🇾' },
+        { country: 'Chile', code: 'CLP', name: 'Chilean Peso', symbol: 'CLP$', decimals: 0, flag: '🇨🇱' },
+        { country: 'China', code: 'CNY', name: 'Chinese Yuan', symbol: '¥', decimals: 2, flag: '🇨🇳' },
+        { country: 'Colombia', code: 'COP', name: 'Colombian Peso', symbol: 'COL$', decimals: 2, flag: '🇨🇴' },
+        { country: 'Comoros', code: 'KMF', name: 'Comorian Franc', symbol: 'CF', decimals: 0, flag: '🇰🇲' },
+        { country: 'Congo (DRC)', code: 'CDF', name: 'Congolese Franc', symbol: 'FC', decimals: 2, flag: '🇨🇩' },
+        { country: 'Costa Rica', code: 'CRC', name: 'Costa Rican Colón', symbol: '₡', decimals: 2, flag: '🇨🇷' },
+        { country: 'Croatia', code: 'EUR', name: 'Euro', symbol: '€', decimals: 2, flag: '🇭🇷' },
+        { country: 'Cuba', code: 'CUP', name: 'Cuban Peso', symbol: '$MN', decimals: 2, flag: '🇨🇺' },
+        { country: 'Czech Republic', code: 'CZK', name: 'Czech Koruna', symbol: 'Kč', decimals: 2, flag: '🇨🇿' },
+        { country: 'Denmark', code: 'DKK', name: 'Danish Krone', symbol: 'kr', decimals: 2, flag: '🇩🇰' },
+        { country: 'Djibouti', code: 'DJF', name: 'Djiboutian Franc', symbol: 'Fdj', decimals: 0, flag: '🇩🇯' },
+        { country: 'Dominican Republic', code: 'DOP', name: 'Dominican Peso', symbol: 'RD$', decimals: 2, flag: '🇩🇴' },
+        { country: 'Egypt', code: 'EGP', name: 'Egyptian Pound', symbol: 'E£', decimals: 2, flag: '🇪🇬' },
+        { country: 'El Salvador', code: 'SVC', name: 'Salvadoran Colón', symbol: '₡', decimals: 2, flag: '🇸🇻' },
+        { country: 'Eritrea', code: 'ERN', name: 'Eritrean Nakfa', symbol: 'Nfk', decimals: 2, flag: '🇪🇷' },
+        { country: 'Eswatini', code: 'SZL', name: 'Swazi Lilangeni', symbol: 'E', decimals: 2, flag: '🇸🇿' },
+        { country: 'Ethiopia', code: 'ETB', name: 'Ethiopian Birr', symbol: 'Br', decimals: 2, flag: '🇪🇹' },
+        { country: 'Fiji', code: 'FJD', name: 'Fijian Dollar', symbol: 'FJ$', decimals: 2, flag: '🇫🇯' },
+        { country: 'Gambia', code: 'GMD', name: 'Gambian Dalasi', symbol: 'D', decimals: 2, flag: '🇬🇲' },
+        { country: 'Georgia', code: 'GEL', name: 'Georgian Lari', symbol: '₾', decimals: 2, flag: '🇬🇪' },
+        { country: 'Ghana', code: 'GHS', name: 'Ghanaian Cedi', symbol: 'GH₵', decimals: 2, flag: '🇬🇭' },
+        { country: 'Guatemala', code: 'GTQ', name: 'Guatemalan Quetzal', symbol: 'Q', decimals: 2, flag: '🇬🇹' },
+        { country: 'Guinea', code: 'GNF', name: 'Guinean Franc', symbol: 'FG', decimals: 0, flag: '🇬🇳' },
+        { country: 'Guyana', code: 'GYD', name: 'Guyanese Dollar', symbol: 'G$', decimals: 2, flag: '🇬🇾' },
+        { country: 'Haiti', code: 'HTG', name: 'Haitian Gourde', symbol: 'G', decimals: 2, flag: '🇭🇹' },
+        { country: 'Honduras', code: 'HNL', name: 'Honduran Lempira', symbol: 'L', decimals: 2, flag: '🇭🇳' },
+        { country: 'Hong Kong', code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$', decimals: 2, flag: '🇭🇰' },
+        { country: 'Hungary', code: 'HUF', name: 'Hungarian Forint', symbol: 'Ft', decimals: 0, flag: '🇭🇺' },
+        { country: 'Iceland', code: 'ISK', name: 'Icelandic Króna', symbol: 'kr', decimals: 0, flag: '🇮🇸' },
+        { country: 'Indonesia', code: 'IDR', name: 'Indonesian Rupiah', symbol: 'Rp ', decimals: 0, flag: '🇮🇩' },
+        { country: 'Iran', code: 'IRR', name: 'Iranian Rial', symbol: '﷼', decimals: 0, flag: '🇮🇷' },
+        { country: 'Iraq', code: 'IQD', name: 'Iraqi Dinar', symbol: 'IQD ', decimals: 0, flag: '🇮🇶' },
+        { country: 'Israel', code: 'ILS', name: 'Israeli New Shekel', symbol: '₪', decimals: 2, flag: '🇮🇱' },
+        { country: 'Jamaica', code: 'JMD', name: 'Jamaican Dollar', symbol: 'J$', decimals: 2, flag: '🇯🇲' },
+        { country: 'Jordan', code: 'JOD', name: 'Jordanian Dinar', symbol: 'JD ', decimals: 3, flag: '🇯🇴' },
+        { country: 'Kazakhstan', code: 'KZT', name: 'Kazakhstani Tenge', symbol: '₸', decimals: 2, flag: '🇰🇿' },
+        { country: 'Kenya', code: 'KES', name: 'Kenyan Shilling', symbol: 'KSh ', decimals: 2, flag: '🇰🇪' },
+        { country: 'Kuwait', code: 'KWD', name: 'Kuwaiti Dinar', symbol: 'KD ', decimals: 3, flag: '🇰🇼' },
+        { country: 'Kyrgyzstan', code: 'KGS', name: 'Kyrgyzstani Som', symbol: 'с', decimals: 2, flag: '🇰🇬' },
+        { country: 'Laos', code: 'LAK', name: 'Lao Kip', symbol: '₭', decimals: 0, flag: '🇱🇦' },
+        { country: 'Lebanon', code: 'LBP', name: 'Lebanese Pound', symbol: 'L£', decimals: 0, flag: '🇱🇧' },
+        { country: 'Lesotho', code: 'LSL', name: 'Lesotho Loti', symbol: 'L', decimals: 2, flag: '🇱🇸' },
+        { country: 'Liberia', code: 'LRD', name: 'Liberian Dollar', symbol: 'L$', decimals: 2, flag: '🇱🇷' },
+        { country: 'Libya', code: 'LYD', name: 'Libyan Dinar', symbol: 'LD ', decimals: 3, flag: '🇱🇾' },
+        { country: 'Macau', code: 'MOP', name: 'Macanese Pataca', symbol: 'MOP$', decimals: 2, flag: '🇲🇴' },
+        { country: 'Madagascar', code: 'MGA', name: 'Malagasy Ariary', symbol: 'Ar', decimals: 0, flag: '🇲🇬' },
+        { country: 'Malawi', code: 'MWK', name: 'Malawian Kwacha', symbol: 'MK', decimals: 2, flag: '🇲🇼' },
+        { country: 'Malaysia', code: 'MYR', name: 'Malaysian Ringgit', symbol: 'RM ', decimals: 2, flag: '🇲🇾' },
+        { country: 'Maldives', code: 'MVR', name: 'Maldivian Rufiyaa', symbol: 'Rf', decimals: 2, flag: '🇲🇻' },
+        { country: 'Mauritania', code: 'MRU', name: 'Mauritanian Ouguiya', symbol: 'UM', decimals: 2, flag: '🇲🇷' },
+        { country: 'Mauritius', code: 'MUR', name: 'Mauritian Rupee', symbol: '₨', decimals: 2, flag: '🇲🇺' },
+        { country: 'Mexico', code: 'MXN', name: 'Mexican Peso', symbol: 'MX$', decimals: 2, flag: '🇲🇽' },
+        { country: 'Moldova', code: 'MDL', name: 'Moldovan Leu', symbol: 'L', decimals: 2, flag: '🇲🇩' },
+        { country: 'Mongolia', code: 'MNT', name: 'Mongolian Tögrög', symbol: '₮', decimals: 2, flag: '🇲🇳' },
+        { country: 'Morocco', code: 'MAD', name: 'Moroccan Dirham', symbol: 'MAD ', decimals: 2, flag: '🇲🇦' },
+        { country: 'Mozambique', code: 'MZN', name: 'Mozambican Metical', symbol: 'MT', decimals: 2, flag: '🇲🇿' },
+        { country: 'Myanmar', code: 'MMK', name: 'Myanmar Kyat', symbol: 'K', decimals: 2, flag: '🇲🇲' },
+        { country: 'Namibia', code: 'NAD', name: 'Namibian Dollar', symbol: 'N$', decimals: 2, flag: '🇳🇦' },
+        { country: 'Nepal', code: 'NPR', name: 'Nepalese Rupee', symbol: '₨', decimals: 2, flag: '🇳🇵' },
+        { country: 'New Zealand', code: 'NZD', name: 'New Zealand Dollar', symbol: 'NZ$', decimals: 2, flag: '🇳🇿' },
+        { country: 'Nicaragua', code: 'NIO', name: 'Nicaraguan Córdoba', symbol: 'C$', decimals: 2, flag: '🇳🇮' },
+        { country: 'Nigeria', code: 'NGN', name: 'Nigerian Naira', symbol: '₦', decimals: 2, flag: '🇳🇬' },
+        { country: 'North Macedonia', code: 'MKD', name: 'Macedonian Denar', symbol: 'ден', decimals: 2, flag: '🇲🇰' },
+        { country: 'Norway', code: 'NOK', name: 'Norwegian Krone', symbol: 'kr', decimals: 2, flag: '🇳🇴' },
+        { country: 'Oman', code: 'OMR', name: 'Omani Rial', symbol: 'OMR ', decimals: 3, flag: '🇴🇲' },
+        { country: 'Panama', code: 'PAB', name: 'Panamanian Balboa', symbol: 'B/.', decimals: 2, flag: '🇵🇦' },
+        { country: 'Papua New Guinea', code: 'PGK', name: 'Papua New Guinean Kina', symbol: 'K', decimals: 2, flag: '🇵🇬' },
+        { country: 'Paraguay', code: 'PYG', name: 'Paraguayan Guaraní', symbol: '₲', decimals: 0, flag: '🇵🇾' },
+        { country: 'Peru', code: 'PEN', name: 'Peruvian Sol', symbol: 'S/', decimals: 2, flag: '🇵🇪' },
+        { country: 'Philippines', code: 'PHP', name: 'Philippine Peso', symbol: '₱', decimals: 2, flag: '🇵🇭' },
+        { country: 'Poland', code: 'PLN', name: 'Polish Złoty', symbol: 'zł', decimals: 2, flag: '🇵🇱' },
+        { country: 'Qatar', code: 'QAR', name: 'Qatari Riyal', symbol: 'QR ', decimals: 2, flag: '🇶🇦' },
+        { country: 'Romania', code: 'RON', name: 'Romanian Leu', symbol: 'lei', decimals: 2, flag: '🇷🇴' },
+        { country: 'Russia', code: 'RUB', name: 'Russian Ruble', symbol: '₽', decimals: 2, flag: '🇷🇺' },
+        { country: 'Rwanda', code: 'RWF', name: 'Rwandan Franc', symbol: 'FRw', decimals: 0, flag: '🇷🇼' },
+        { country: 'Samoa', code: 'WST', name: 'Samoan Tālā', symbol: 'WS$', decimals: 2, flag: '🇼🇸' },
+        { country: 'Serbia', code: 'RSD', name: 'Serbian Dinar', symbol: 'дин.', decimals: 2, flag: '🇷🇸' },
+        { country: 'Seychelles', code: 'SCR', name: 'Seychellois Rupee', symbol: '₨', decimals: 2, flag: '🇸🇨' },
+        { country: 'Sierra Leone', code: 'SLE', name: 'Sierra Leonean Leone', symbol: 'Le', decimals: 2, flag: '🇸🇱' },
+        { country: 'Singapore', code: 'SGD', name: 'Singapore Dollar', symbol: 'S$', decimals: 2, flag: '🇸🇬' },
+        { country: 'Solomon Islands', code: 'SBD', name: 'Solomon Islands Dollar', symbol: 'SI$', decimals: 2, flag: '🇸🇧' },
+        { country: 'Somalia', code: 'SOS', name: 'Somali Shilling', symbol: 'Sh.So.', decimals: 2, flag: '🇸🇴' },
+        { country: 'South Africa', code: 'ZAR', name: 'South African Rand', symbol: 'R', decimals: 2, flag: '🇿🇦' },
+        { country: 'South Korea', code: 'KRW', name: 'South Korean Won', symbol: '₩', decimals: 0, flag: '🇰🇷' },
+        { country: 'South Sudan', code: 'SSP', name: 'South Sudanese Pound', symbol: '£', decimals: 2, flag: '🇸🇸' },
+        { country: 'Sri Lanka', code: 'LKR', name: 'Sri Lankan Rupee', symbol: 'Rs ', decimals: 2, flag: '🇱🇰' },
+        { country: 'Sudan', code: 'SDG', name: 'Sudanese Pound', symbol: 'ج.س.', decimals: 2, flag: '🇸🇩' },
+        { country: 'Suriname', code: 'SRD', name: 'Surinamese Dollar', symbol: 'SR$', decimals: 2, flag: '🇸🇷' },
+        { country: 'Sweden', code: 'SEK', name: 'Swedish Krona', symbol: 'kr', decimals: 2, flag: '🇸🇪' },
+        { country: 'Switzerland', code: 'CHF', name: 'Swiss Franc', symbol: 'CHF ', decimals: 2, flag: '🇨🇭' },
+        { country: 'Syria', code: 'SYP', name: 'Syrian Pound', symbol: '£S', decimals: 2, flag: '🇸🇾' },
+        { country: 'Taiwan', code: 'TWD', name: 'New Taiwan Dollar', symbol: 'NT$', decimals: 2, flag: '🇹🇼' },
+        { country: 'Tajikistan', code: 'TJS', name: 'Tajikistani Somoni', symbol: 'SM', decimals: 2, flag: '🇹🇯' },
+        { country: 'Tanzania', code: 'TZS', name: 'Tanzanian Shilling', symbol: 'TSh ', decimals: 2, flag: '🇹🇿' },
+        { country: 'Thailand', code: 'THB', name: 'Thai Baht', symbol: '฿', decimals: 2, flag: '🇹🇭' },
+        { country: 'Tonga', code: 'TOP', name: 'Tongan Paʻanga', symbol: 'T$', decimals: 2, flag: '🇹🇴' },
+        { country: 'Trinidad & Tobago', code: 'TTD', name: 'Trinidad & Tobago Dollar', symbol: 'TT$', decimals: 2, flag: '🇹🇹' },
+        { country: 'Tunisia', code: 'TND', name: 'Tunisian Dinar', symbol: 'DT ', decimals: 3, flag: '🇹🇳' },
+        { country: 'Turkey', code: 'TRY', name: 'Turkish Lira', symbol: '₺', decimals: 2, flag: '🇹🇷' },
+        { country: 'Turkmenistan', code: 'TMT', name: 'Turkmenistan Manat', symbol: 'm', decimals: 2, flag: '🇹🇲' },
+        { country: 'Uganda', code: 'UGX', name: 'Ugandan Shilling', symbol: 'USh ', decimals: 0, flag: '🇺🇬' },
+        { country: 'Ukraine', code: 'UAH', name: 'Ukrainian Hryvnia', symbol: '₴', decimals: 2, flag: '🇺🇦' },
+        { country: 'Uruguay', code: 'UYU', name: 'Uruguayan Peso', symbol: '$U', decimals: 2, flag: '🇺🇾' },
+        { country: 'Uzbekistan', code: 'UZS', name: 'Uzbekistani Soʻm', symbol: 'soʻm ', decimals: 2, flag: '🇺🇿' },
+        { country: 'Vanuatu', code: 'VUV', name: 'Vanuatu Vatu', symbol: 'VT', decimals: 0, flag: '🇻🇺' },
+        { country: 'Venezuela', code: 'VES', name: 'Venezuelan Bolívar', symbol: 'Bs.S', decimals: 2, flag: '🇻🇪' },
+        { country: 'Vietnam', code: 'VND', name: 'Vietnamese Đồng', symbol: '₫', decimals: 0, flag: '🇻🇳' },
+        { country: 'Yemen', code: 'YER', name: 'Yemeni Rial', symbol: '﷼', decimals: 2, flag: '🇾🇪' },
+        { country: 'Zambia', code: 'ZMW', name: 'Zambian Kwacha', symbol: 'ZK', decimals: 2, flag: '🇿🇲' },
+        { country: 'Zimbabwe', code: 'ZWG', name: 'Zimbabwe Gold', symbol: 'ZiG ', decimals: 2, flag: '🇿🇼' }
+      ];
+
+      const POPULAR_CODES = ['PKR', 'USD', 'EUR', 'GBP', 'AED', 'SAR', 'CAD', 'AUD', 'JPY', 'INR'];
+
       const state = {
-        currency: 'Rs ',
+        currencyItem: WORLD_CURRENCIES[0], // Default PKR (Rs) matching your original default
         amount: 50000,
         frequency: 'monthly', // 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly'
         hoursPerWeek: 40,
         daysPerWeek: 5,
         bonusPct: 0,
         deductionPct: 0,
-        summaryText: ''
+        summaryText: '',
+        dropdownOpen: false
       };
 
       const el = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
-        currBtns: document.querySelectorAll('.curr-btn'),
-        resetBtn: document.getElementById('resetBtn'),
+        countrySelectorWrapper: document.getElementById('countrySelectorWrapper'),
+        selectCountryBtn: document.getElementById('selectCountryBtn'),
+        selectedCountryFlag: document.getElementById('selectedCountryFlag'),
+        selectedCurrencyLabel: document.getElementById('selectedCurrencyLabel'),
+        countryChevron: document.getElementById('countryChevron'),
+        countryDropdownPanel: document.getElementById('countryDropdownPanel'),
+        closeCountryDropdownBtn: document.getElementById('closeCountryDropdownBtn'),
+        countrySearchInput: document.getElementById('countrySearchInput'),
+        popularCurrenciesBar: document.getElementById('popularCurrenciesBar'),
+        countryCurrencyList: document.getElementById('countryCurrencyList'),
 
+        resetBtn: document.getElementById('resetBtn'),
         currPrefix: document.getElementById('currPrefix'),
         salaryAmountInput: document.getElementById('salaryAmountInput'),
         payFrequencySelect: document.getElementById('payFrequencySelect'),
@@ -377,40 +2075,152 @@
         payBreakdownBody: document.getElementById('payBreakdownBody')
       };
 
-      function initTheme() {
-        try {
-          const saved = localStorage.getItem('oryohub_theme');
-          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            el.html.classList.add('dark');
-          }
-        } catch (_) {}
-      }
-
-      function toggleTheme() {
-        const isDark = el.html.classList.toggle('dark');
-        try {
-          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
-        } catch (_) {}
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
       function formatMoney(num) {
         const val = Number.isFinite(num) ? num : 0;
-        return `${state.currency}${val.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
+        const decimals = state.currencyItem ? state.currencyItem.decimals : 2;
+        const symbol = state.currencyItem ? state.currencyItem.symbol : 'Rs ';
+        return `${symbol}${val.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
         })}`;
       }
 
-      function setCurrency(symbol) {
-        state.currency = symbol;
-        el.currPrefix.textContent = symbol.trim();
-        el.currBtns.forEach((btn) => {
-          const active = btn.dataset.curr === symbol;
-          btn.className = active
-            ? 'curr-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer'
-            : 'curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+      function renderPopularStrip() {
+        const popularItems = POPULAR_CODES
+          .map((code) => WORLD_CURRENCIES.find((c) => c.code === code))
+          .filter(Boolean);
+
+        el.popularCurrenciesBar.innerHTML = popularItems
+          .map((item) => {
+            const isSelected =
+              state.currencyItem.country === item.country && state.currencyItem.code === item.code;
+            const activeClass = isSelected ? ' is-selected' : '';
+            return `
+              <button
+                type="button"
+                data-country="${escapeHtml(item.country)}"
+                data-code="${escapeHtml(item.code)}"
+                class="pop-curr-btn${activeClass}"
+              >
+                ${escapeHtml(item.flag)} ${escapeHtml(item.code)}
+              </button>
+            `;
+          })
+          .join('');
+
+        el.popularCurrenciesBar.querySelectorAll('.pop-curr-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const match = WORLD_CURRENCIES.find(
+              (c) => c.country === btn.dataset.country && c.code === btn.dataset.code
+            );
+            if (match) {
+              selectCurrencyItem(match, true);
+            }
+          });
         });
+      }
+
+      function renderCurrencyList(filterQuery) {
+        const q = (filterQuery || '').trim().toLowerCase();
+        const filtered = q
+          ? WORLD_CURRENCIES.filter(
+              (c) =>
+                c.country.toLowerCase().includes(q) ||
+                c.code.toLowerCase().includes(q) ||
+                c.name.toLowerCase().includes(q) ||
+                c.symbol.toLowerCase().includes(q)
+            )
+          : WORLD_CURRENCIES;
+
+        if (!filtered.length) {
+          el.countryCurrencyList.innerHTML = `
+            <div style="padding:24px;text-align:center;font-size:0.75rem;color:#475569;">
+              No matching country or currency found for "<strong>${escapeHtml(filterQuery)}</strong>".
+            </div>
+          `;
+          return;
+        }
+
+        el.countryCurrencyList.innerHTML = filtered
+          .map((item) => {
+            const isSelected =
+              state.currencyItem.country === item.country && state.currencyItem.code === item.code;
+            return `
+              <button
+                type="button"
+                role="option"
+                aria-selected="${isSelected ? 'true' : 'false'}"
+                data-country="${escapeHtml(item.country)}"
+                data-code="${escapeHtml(item.code)}"
+                class="curr-option-btn${isSelected ? ' is-selected' : ''}"
+              >
+                <div class="curr-option-left">
+                  <span style="font-size:1.125rem;line-height:1;flex-shrink:0;" aria-hidden="true">${escapeHtml(item.flag)}</span>
+                  <div class="curr-option-text">
+                    <div class="curr-country-name">${escapeHtml(item.country)}</div>
+                    <div class="curr-currency-name">${escapeHtml(item.name)}</div>
+                  </div>
+                </div>
+                <div class="curr-option-right">
+                  <span class="font-mono curr-code-badge">${escapeHtml(item.code)}</span>
+                  <span class="font-mono curr-symbol-label">${escapeHtml(item.symbol.trim())}</span>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        el.countryCurrencyList.querySelectorAll('.curr-option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const match = WORLD_CURRENCIES.find(
+              (c) => c.country === btn.dataset.country && c.code === btn.dataset.code
+            );
+            if (match) {
+              selectCurrencyItem(match, true);
+            }
+          });
+        });
+      }
+
+      function selectCurrencyItem(item, closeAfterSelect) {
+        state.currencyItem = item;
+        const cleanPrefix = item.symbol.trim() || item.code;
+        el.currPrefix.textContent = cleanPrefix;
+        el.selectedCountryFlag.textContent = item.flag;
+        el.selectedCurrencyLabel.textContent = `${item.country} (${item.code} ${cleanPrefix})`;
+
+        renderPopularStrip();
+        renderCurrencyList(el.countrySearchInput.value);
         calculateSalary();
+
+        if (closeAfterSelect) {
+          setDropdownOpen(false);
+        }
+      }
+
+      function setDropdownOpen(open) {
+        state.dropdownOpen = Boolean(open);
+        el.countryDropdownPanel.classList.toggle('hidden', !state.dropdownOpen);
+        el.selectCountryBtn.setAttribute('aria-expanded', state.dropdownOpen ? 'true' : 'false');
+        el.countryChevron.classList.toggle('rotate-180', state.dropdownOpen);
+
+        if (state.dropdownOpen) {
+          renderPopularStrip();
+          renderCurrencyList(el.countrySearchInput.value);
+          setTimeout(() => {
+            if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+              el.countrySearchInput.focus();
+            }
+          }, 30);
+        }
       }
 
       function calculateSalary() {
@@ -473,16 +2283,16 @@
         el.payBreakdownBody.innerHTML = rows
           .map(
             (r) => `
-              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                <td class="py-3 px-4 sm:px-5 font-sans font-semibold text-slate-700 dark:text-slate-200">${r.label}</td>
-                <td class="py-3 px-4 sm:px-5 text-slate-600 dark:text-slate-300">${formatMoney(r.gross)}</td>
-                <td class="py-3 px-4 sm:px-5 text-right font-bold text-blue-600 dark:text-sky-400">${formatMoney(r.net)}</td>
+              <tr>
+                <td class="pay-td-label">${r.label}</td>
+                <td class="pay-td-gross">${formatMoney(r.gross)}</td>
+                <td class="pay-td-net">${formatMoney(r.net)}</td>
               </tr>
             `
           )
           .join('');
 
-        state.summaryText = `Salary Breakdown (OryoHub): Monthly Net ${formatMoney(monthlyRow.net)} (Gross ${formatMoney(monthlyRow.gross)}) | Yearly Net ${formatMoney(yearlyRow.net)} (Gross ${formatMoney(yearlyRow.gross)})`;
+        state.summaryText = `Salary Breakdown (OryoHub — ${state.currencyItem.country}, ${state.currencyItem.code}): Monthly Net ${formatMoney(monthlyRow.net)} (Gross ${formatMoney(monthlyRow.gross)}) | Yearly Net ${formatMoney(yearlyRow.net)} (Gross ${formatMoney(yearlyRow.gross)})`;
       }
 
       function copySummary() {
@@ -526,14 +2336,37 @@
         calculateSalary();
       }
 
-      // Bind Events
-      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      // Bind Country & Currency Dropdown Events
+      el.selectCountryBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDropdownOpen(!state.dropdownOpen);
+      });
+
+      el.closeCountryDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDropdownOpen(false);
+      });
+
+      el.countrySearchInput.addEventListener('input', (e) => {
+        renderCurrencyList(e.target.value);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (state.dropdownOpen && !el.countrySelectorWrapper.contains(e.target)) {
+          setDropdownOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.dropdownOpen) {
+          setDropdownOpen(false);
+          el.selectCountryBtn.focus();
+        }
+      });
+
+      // Bind Calculator Events
       el.resetBtn.addEventListener('click', resetAll);
       el.copySummaryBtn.addEventListener('click', copySummary);
-
-      el.currBtns.forEach((btn) => {
-        btn.addEventListener('click', () => setCurrency(btn.dataset.curr));
-      });
 
       el.salaryAmountInput.addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
@@ -572,7 +2405,8 @@
         calculateSalary();
       });
 
-      initTheme();
+      renderPopularStrip();
+      renderCurrencyList('');
       calculateSalary();
     })();
   </script>

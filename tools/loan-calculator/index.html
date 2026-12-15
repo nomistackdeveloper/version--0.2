@@ -179,6 +179,18 @@
       border-radius: 9999px;
     }
 
+    /* FAQ Accordion Styling matching OryoHub */
+    details.oryo-faq-item > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details.oryo-faq-item > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.oryo-faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
     /* Shared Single-Row Footer matching OryoHub */
     .site-footer {
       background-color: var(--bg-surface);
@@ -267,6 +279,95 @@
     }
   </style>
 
+  <!-- SEO / AEO / GEO Structured Data (WebApplication, HowTo, FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Loan & EMI Calculator",
+        "url": "https://oryohub.com/tools/loan-emi-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript. Runs 100% client-side in the browser.",
+        "isAccessibleForFree": true,
+        "description": "Free client-side Loan and EMI Calculator with world currency formatting, extra monthly payment modeling, payoff date projection, CSV export, and yearly or monthly amortization schedules."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Calculate Loan EMI and Amortization on OryoHub",
+        "description": "Estimate monthly loan payments, total interest, payoff timeline, and an exportable amortization schedule in four steps.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Select your country and currency",
+            "text": "Open the country and currency selector to choose your preferred currency symbol and decimal format."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Enter loan amount, APR, and term",
+            "text": "Adjust the loan principal, annual percentage rate (APR), and loan duration in years or months using the inputs or sliders."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Add optional extra monthly payments",
+            "text": "Enter an extra monthly principal payment to see how much interest you save and how early your payoff date becomes."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Review the schedule and copy or export results",
+            "text": "Switch between yearly and monthly amortization rows, copy the loan summary, or export the schedule to CSV."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the reducing-balance EMI formula work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard Equated Monthly Installment (EMI) uses EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the loan principal, r is the monthly interest rate (annual rate divided by 12 and 100), and n is the total number of monthly installments. Because interest each month is calculated on the remaining principal balance, the interest share drops and the principal share rises over time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do extra monthly payments cut total interest and payoff time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An extra monthly payment goes directly toward reducing your remaining loan principal after that month's interest is covered. Lowering the principal faster shrinks the base used to calculate interest in every following month, which reduces total interest paid and shortens the loan payoff timeline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the calculator handle 0% interest loans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When the annual interest rate is set to 0%, no monthly interest accrues on the balance. The base monthly payment equals the loan principal divided by the total number of months (P / n), and any extra monthly payment simply pays down the principal even faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my loan data stored on a server or kept private in my browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All EMI, interest, and amortization calculations run 100% client-side inside your web browser using JavaScript. Your loan amounts, interest rates, and extra payment figures are not sent to or stored on an external server by the calculator."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Staged Google AdSense Head Script (Uncomment and replace ca-pub-XXXXXXXXXXXXXXXX after approval) -->
+  <!--
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+       crossorigin="anonymous"></script>
+  -->
+
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -300,6 +401,23 @@
       </div>
     </div>
   </header>
+
+  <!-- Staged Top Responsive AdSense Block (Uncomment after AdSense approval) -->
+  <!--
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+    <div class="bg-white rounded-2xl border border-slate-200 p-2.5 text-center overflow-hidden">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1111111111"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+  -->
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
@@ -619,6 +737,124 @@
         </div>
       </section>
     </div>
+
+    <!-- How to Use Guide (SEO / AEO / GEO-Ready) -->
+    <section aria-labelledby="howToUseHeading" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600">Quick Guide</span>
+          <h2 id="howToUseHeading" class="text-lg font-bold text-slate-900 mt-0.5">How to Use the Loan &amp; EMI Calculator</h2>
+        </div>
+        <span class="text-xs text-slate-500">Instant browser-based amortization &amp; payoff planning</span>
+      </div>
+
+      <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-mono font-bold">1</span>
+          <h3 class="text-sm font-bold text-slate-900">Choose Country &amp; Currency</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Click the country selector at the top to pick your currency symbol, code, and decimal precision.
+          </p>
+        </li>
+
+        <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-mono font-bold">2</span>
+          <h3 class="text-sm font-bold text-slate-900">Enter Principal, APR &amp; Term</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Type exact values or drag the sliders for loan amount, annual interest rate (APR), and term in years or months.
+          </p>
+        </li>
+
+        <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-mono font-bold">3</span>
+          <h3 class="text-sm font-bold text-slate-900">Test Extra Monthly Payments</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Add an optional extra monthly payment to see your updated payoff month, total interest, and interest saved.
+          </p>
+        </li>
+
+        <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-mono font-bold">4</span>
+          <h3 class="text-sm font-bold text-slate-900">Inspect, Copy or Export CSV</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Toggle Yearly or Monthly schedule rows, copy a quick text summary, or download the schedule as a CSV file.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Authentic Borrower FAQs -->
+    <section aria-labelledby="faqHeading" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="border-b border-slate-100 pb-3.5">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600">Borrower FAQs</span>
+        <h2 id="faqHeading" class="text-lg font-bold text-slate-900 mt-0.5">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden bg-white">
+        <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors" open>
+          <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
+            <span>How does the reducing-balance EMI formula work?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The standard reducing-balance EMI formula is <span class="font-mono font-semibold text-slate-800">EMI = P &times; r &times; (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> &minus; 1)</span>, where <span class="font-mono font-semibold text-slate-800">P</span> is your loan principal, <span class="font-mono font-semibold text-slate-800">r</span> is the monthly interest rate (annual APR &divide; 12 &divide; 100), and <span class="font-mono font-semibold text-slate-800">n</span> is the total number of monthly payments. Each month, interest is charged on the remaining principal balance, so early payments include more interest and later payments pay down principal faster.
+          </p>
+        </details>
+
+        <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors">
+          <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
+            <span>How do extra monthly payments cut total interest and payoff time?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Any extra monthly amount you add goes straight toward reducing your remaining loan principal after that month&rsquo;s interest is covered. Because future monthly interest is calculated on a smaller balance, you pay less cumulative interest and reach a zero balance ahead of the original schedule.
+          </p>
+        </details>
+
+        <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors">
+          <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
+            <span>How does the calculator handle 0% interest loans?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            When you enter <span class="font-mono font-semibold text-slate-800">0</span> for the interest rate, no interest accrues on the balance. Your base monthly payment is simply the principal divided by the number of months (<span class="font-mono font-semibold text-slate-800">P &divide; n</span>), total interest is zero, and any extra monthly payment reduces the payoff count even further.
+          </p>
+        </details>
+
+        <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors">
+          <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
+            <span>Is my loan information stored on a server or kept private in my browser?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            All EMI calculations, payoff projections, and amortization tables run 100% client-side in your browser. Your loan amount, interest rate, extra payments, and generated schedules are processed locally without saving your loan numbers to a backend database.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Staged Bottom Responsive AdSense Block (Uncomment after AdSense approval) -->
+    <!--
+    <div class="bg-white rounded-2xl border border-slate-200 p-2.5 text-center overflow-hidden">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    -->
   </main>
 
   <!-- Shared Single-Row Footer matching OryoHub -->
@@ -1349,3 +1585,4 @@
   </script>
 </body>
 </html>
+Want me to tweak the FAQ styling or adjust any schema details before you push it to your repo[cite: 1]?

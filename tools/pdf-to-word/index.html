@@ -1,27 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OryoHub PDF Editor — Edit Multi-Page PDFs, Crop &amp; Resize Images Free Online</title>
-  <meta name="description" content="Free, 100% browser-based multi-page PDF editor by OryoHub. Add text, whiteout, insert, crop, and freely resize images to any custom dimension, add or merge pages, and export in PDF, DOCX, DOC, or TXT." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>OryoHub PDF Editor – Free Online Multi-Page PDF Editor, Text &amp; Image Tool</title>
+  <meta name="description" content="Edit PDF files free online with OryoHub PDF Editor. Add or edit text, whiteout old text, insert, crop &amp; custom-resize images, and manage multi-page PDFs right in your browser with 100% privacy." />
+  <meta name="keywords" content="OryoHub PDF Editor, free online PDF editor, edit PDF text online, add image to PDF, crop image in PDF, multi-page PDF editor, browser PDF editor, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://oryohub.com/tools/pdf-editor/" />
 
-  <!-- Open Graph & Social Meta -->
+  <!-- DNS Prefetch only for on-demand CDNs (avoids unused preconnect warning) -->
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+
+  <!-- Tab Logo -->
+  <link rel="icon" href="../../assets/images/icon.png" type="image/png" />
+
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="OryoHub PDF Editor — Edit Multi-Page PDFs, Crop & Resize Images Free" />
-  <meta property="og:description" content="Edit multi-page PDFs locally in your browser. Add text, whiteout, crop & resize images freely, and export to PDF, DOCX, DOC, or TXT with zero server uploads." />
+  <meta property="og:site_name" content="OryoHub PDF Editor" />
+  <meta property="og:title" content="OryoHub PDF Editor – Free Online Multi-Page PDF Editor" />
+  <meta property="og:description" content="Add text, whiteout old text, insert, crop &amp; resize images freely, and manage multi-page PDFs directly in your browser. Fast, private, and 100% free." />
   <meta property="og:url" content="https://oryohub.com/tools/pdf-editor/" />
-  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:image" content="https://oryohub.com/assets/images/og-banner.png" />
 
-  <!-- Preload brand logo for fast LCP -->
-  <link rel="preload" as="image" href="../../assets/images/logo.png" fetchpriority="high" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OryoHub PDF Editor – Free Online Multi-Page PDF Editor" />
+  <meta name="twitter:description" content="Edit PDFs in your browser with zero uploads. Add text, crop &amp; custom-resize images, whiteout text, and organize multi-page PDFs." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/og-banner.png" />
 
-  <!-- Preconnect to deferred CDN origins -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="preconnect" href="https://unpkg.com" crossorigin />
-
-  <!-- Structured Data (SoftwareApplication + FAQPage) -->
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,6 +39,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "OryoHub PDF Editor",
+        "url": "https://oryohub.com/tools/pdf-editor/",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web Browser (Windows, macOS, Linux, iOS, Android)",
         "offers": {
@@ -36,7 +47,12 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "featureList": "Multi-page PDF editing, Add text with auto font-size detection, Whiteout masking, Insert crop and custom free-size images, Add and merge PDF pages, Export to PDF, DOCX, DOC, and TXT, 100% client-side privacy"
+        "description": "Free browser-based multi-page PDF editor to add and edit text, whiteout old text, insert, crop, and freely resize images, and reorder or merge PDF pages locally.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "OryoHub",
+          "url": "https://oryohub.com"
+        }
       },
       {
         "@type": "FAQPage",
@@ -46,15 +62,7 @@
             "name": "Is OryoHub PDF Editor completely free and private?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. OryoHub PDF Editor runs 100% locally inside your web browser. Your PDF files and images are never uploaded to any server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does my PDF get saved on your server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Your PDF never leaves your device. Everything happens locally in your browser. We don't upload or store your files."
+              "text": "Yes. OryoHub PDF Editor runs 100% locally inside your web browser. Your PDF files and images are never uploaded to any external server."
             }
           },
           {
@@ -62,7 +70,15 @@
             "name": "Can I crop and freely resize images to any custom size on a PDF page?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Select any placed image and click Crop to trim it freely, then resize it freely to any custom width and height."
+              "text": "Yes. You can upload or drag-and-drop PNG, JPG, or WebP images onto any page, crop them freely or with aspect-ratio presets, and resize them freely to any custom width and height."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does OryoHub PDF Editor work on mobile phones and tablets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. OryoHub PDF Editor renders crisp high-DPI PDF pages on mobile screens with pinch-to-zoom, button-controlled positioning, and dedicated resize and crop tools."
             }
           }
         ]
@@ -71,223 +87,32 @@
   }
   </script>
 
-  <!-- Self-Contained Zero-Runtime CSS -->
+  <!-- Self-Contained Zero-Blocking CSS (Eliminates Tailwind CDN runtime, external font shifts & main.css render-blocking) -->
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-    body { margin: 0; background-color: #f8fafc; color: #1e293b; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    h1, h2, h3, p { margin: 0; }
-    a { color: inherit; text-decoration: none; }
-    button, input, select { font-family: inherit; font-size: 100%; margin: 0; }
-    button { cursor: pointer; }
-    button:disabled { cursor: not-allowed; }
-    img, svg, canvas { display: block; max-width: 100%; }
-    details summary::-webkit-details-marker { display: none; }
-
-
-    /* Google AdSense Slots */
-    .oryo-ad-section {
-      max-width: 1200px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .oryo-ad-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px 16px 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-    .oryo-ad-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #64748b;
-      margin-bottom: 8px;
-    }
-    .oryo-ad-slot {
-      min-height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    /* Shared OryoHub Header & Footer Styles */
-    .oryo-shell-container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .oryo-site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .oryo-header-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .oryo-brand-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
-    .oryo-brand-logo {
-      height: 44px;
-      width: auto;
-      display: block;
-    }
-
-    .oryo-header-nav {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .oryo-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #0f172a;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .oryo-pill-btn:hover {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-    }
-
-    .oryo-header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #1e40af;
-      background: #eff6ff;
-      border: 1px solid #dbeafe;
-      white-space: nowrap;
-    }
-
-    .oryo-badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2563eb;
-      flex-shrink: 0;
-    }
-
-    .oryo-site-footer {
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      margin-top: 32px;
-    }
-
-    .oryo-footer-inner {
-      padding-top: 30px;
-      padding-bottom: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .oryo-footer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .oryo-footer-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #0f172a;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .oryo-footer-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      display: block;
-    }
-
-    .oryo-footer-nav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .oryo-footer-nav a {
-      color: #475569;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
-    .oryo-footer-nav a:hover {
-      color: #2563eb;
-    }
-
-    .oryo-footer-copy {
+    html { scroll-behavior: smooth; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body {
       margin: 0;
-      padding-top: 14px;
-      border-top: 1px solid #f1f5f9;
-      color: #64748b;
-      font-size: 0.88rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+    ::selection { background-color: #dbeafe; color: #1e3a8a; }
 
-    @media (max-width: 720px) {
-      .oryo-header-badge { display: none; }
-      .oryo-header-inner { min-height: 68px; }
-      .oryo-brand-logo { height: 38px; }
-    }
+    /* Reset */
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font-family: inherit; font-size: 100%; margin: 0; }
+    button { cursor: pointer; background: none; border: none; }
+    img, svg, canvas { display: block; max-width: 100%; }
 
-    /* Utility Classes */
+    /* Utility Classes (Exact lightweight replacements for Tailwind classes used in DOM) */
     .hidden { display: none !important; }
     .block { display: block; }
     .inline-block { display: inline-block; }
-    .inline-flex { display: inline-flex; }
     .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
     .grid { display: grid; }
     .flex-col { flex-direction: column; }
     .flex-wrap { flex-wrap: wrap; }
@@ -298,44 +123,42 @@
     .justify-center { justify-content: center; }
     .justify-between { justify-content: space-between; }
     .justify-end { justify-content: flex-end; }
-    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .gap-1 { gap: 0.25rem; }
-    .gap-1\.5 { gap: 0.375rem; }
-    .gap-2 { gap: 0.5rem; }
-    .gap-2\.5 { gap: 0.625rem; }
-    .gap-3 { gap: 0.75rem; }
-    .gap-5 { gap: 1.25rem; }
-    .gap-6 { gap: 1.5rem; }
-    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
-    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
-
     .relative { position: relative; }
     .absolute { position: absolute; }
     .fixed { position: fixed; }
     .inset-0 { inset: 0; }
-    .bottom-5 { bottom: 1.25rem; }
-    .right-5 { right: 1.25rem; }
     .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-clip { overflow: clip; }
+    .overflow-auto { overflow: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-visible { overflow: visible; }
+    .select-none { user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-move { cursor: move; }
+    .touch-none { touch-action: none; }
 
+    /* Sizing & Spacing */
+    .w-full { width: 100%; }
     .w-2 { width: 0.5rem; }
-    .h-2 { height: 0.5rem; }
     .w-3\.5 { width: 0.875rem; }
-    .h-3\.5 { height: 0.875rem; }
     .w-4 { width: 1rem; }
-    .h-4 { height: 1rem; }
     .w-6 { width: 1.5rem; }
-    .h-6 { height: 1.5rem; }
     .w-7 { width: 1.75rem; }
-    .h-7 { height: 1.75rem; }
     .w-10 { width: 2.5rem; }
-    .h-10 { height: 2.5rem; }
     .w-12 { width: 3rem; }
-    .h-12 { height: 3rem; }
     .w-14 { width: 3.5rem; }
     .w-16 { width: 4rem; }
     .w-24 { width: 6rem; }
-    .w-full { width: 100%; }
+    .h-2 { height: 0.5rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-10 { height: 2.5rem; }
+    .h-12 { height: 3rem; }
     .h-full { height: 100%; }
     .max-w-md { max-width: 28rem; }
     .max-w-2xl { max-width: 42rem; }
@@ -400,11 +223,24 @@
     .pb-8 { padding-bottom: 2rem; }
     .pb-14 { padding-bottom: 3.5rem; }
 
-    .text-left { text-align: left; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Typography */
     .text-center { text-align: center; }
+    .text-left { text-align: left; }
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .text-\[10px\] { font-size: 10px; }
-    .text-\[11px\] { font-size: 11px; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.2; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.3; }
     .text-xs { font-size: 0.75rem; line-height: 1rem; }
     .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
     .text-base { font-size: 1rem; line-height: 1.5rem; }
@@ -415,37 +251,16 @@
     .font-semibold { font-weight: 600; }
     .font-bold { font-weight: 700; }
     .font-extrabold { font-weight: 800; }
-    .italic { font-style: italic; }
     .uppercase { text-transform: uppercase; }
+    .italic { font-style: italic; }
     .tracking-tight { letter-spacing: -0.025em; }
     .tracking-wider { letter-spacing: 0.05em; }
-    .leading-tight { line-height: 1.25; }
+    .leading-tight { line-height: 1.2; }
     .leading-relaxed { line-height: 1.625; }
     .whitespace-pre-wrap { white-space: pre-wrap; }
     .break-words { overflow-wrap: break-word; }
 
-    .text-white { color: #ffffff; }
-    .text-slate-100 { color: #f1f5f9; }
-    .text-slate-200 { color: #e2e8f0; }
-    .text-slate-300 { color: #cbd5e1; }
-    .text-slate-400 { color: #94a3b8; }
-    .text-slate-500 { color: #64748b; }
-    .text-slate-600 { color: #475569; }
-    .text-slate-700 { color: #334155; }
-    .text-slate-800 { color: #1e293b; }
-    .text-slate-900 { color: #0f172a; }
-    .text-blue-300 { color: #93c5fd; }
-    .text-blue-600 { color: #2563eb; }
-    .text-blue-700 { color: #1d4ed8; }
-    .text-blue-900 { color: #1e3a8a; }
-    .text-indigo-600 { color: #4f46e5; }
-    .text-indigo-700 { color: #4338ca; }
-    .text-emerald-600 { color: #047857; }
-    .text-amber-600 { color: #b45309; }
-    .text-rose-600 { color: #e11d48; }
-    .text-rose-700 { color: #be123c; }
-    .text-rose-800 { color: #9f1239; }
-
+    /* Colors & Surfaces */
     .bg-transparent { background-color: transparent; }
     .bg-white { background-color: #ffffff; }
     .bg-slate-50 { background-color: #f8fafc; }
@@ -471,11 +286,33 @@
     .bg-rose-50 { background-color: #fff1f2; }
     .bg-rose-100 { background-color: #ffe4e6; }
 
-    .border { border-width: 1px; border-style: solid; }
-    .border-2 { border-width: 2px; border-style: solid; }
-    .border-t { border-top-width: 1px; border-top-style: solid; }
-    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
-    .border-l { border-left-width: 1px; border-left-style: solid; }
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-blue-300 { color: #93c5fd; }
+    .text-blue-600 { color: #2563eb; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-900 { color: #1e3a8a; }
+    .text-indigo-600 { color: #4f46e5; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-emerald-600 { color: #059669; }
+    .text-amber-600 { color: #d97706; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+
+    /* Borders, Radii & Shadows */
+    .border { border: 1px solid #e2e8f0; }
+    .border-2 { border: 2px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-l { border-left: 1px solid #e2e8f0; }
     .border-dashed { border-style: dashed; }
     .border-slate-100 { border-color: #f1f5f9; }
     .border-slate-200 { border-color: #e2e8f0; }
@@ -493,30 +330,17 @@
     .rounded-2xl { border-radius: 1rem; }
     .rounded-full { border-radius: 9999px; }
 
-    .shadow-2xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
-    .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
-    .shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); }
-    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
-    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
-    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
-    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
-    .shadow-\[0_0_0_9999px_rgba\(15\,23\,42\,0\.62\)\] { box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.62); }
+    .shadow-2xs { box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04); }
+    .shadow-xs { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.05); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
     .ring-4 { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35); }
 
-    .overflow-hidden { overflow: hidden; }
-    .overflow-clip { overflow: clip; }
-    .overflow-auto { overflow: auto; }
-    .overflow-x-auto { overflow-x: auto; }
-    .overflow-y-auto { overflow-y: auto; }
-    .overflow-visible { overflow: visible; }
-    .object-contain { object-fit: contain; }
-    .select-none { user-select: none; -webkit-user-select: none; }
-    .pointer-events-none { pointer-events: none; }
-    .cursor-pointer { cursor: pointer; }
-    .cursor-move { cursor: move; }
-    .touch-none { touch-action: none; }
-    .transition { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease; }
-
+    /* GPU-Composited Transitions & Hover States (Zero layout/paint animations) */
+    .transition { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease; }
     .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
     .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
     .hover\:bg-blue-600:hover { background-color: #2563eb; }
@@ -531,16 +355,18 @@
     .hover\:border-blue-400:hover { border-color: #60a5fa; }
     .hover\:border-blue-500:hover { border-color: #3b82f6; }
     .active\:bg-blue-700:active { background-color: #1d4ed8; }
-    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; pointer-events: none; }
     .focus\:outline-none:focus { outline: none; }
 
-    @keyframes pulse { 50% { opacity: 0.5; } }
-    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulseOpacity {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .animate-pulse { animation: pulseOpacity 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 
+    /* Responsive Breakpoints */
     @media (min-width: 640px) {
       .sm\:inline { display: inline; }
-      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm\:gap-2 { gap: 0.5rem; }
       .sm\:p-6 { padding: 1.5rem; }
       .sm\:p-7 { padding: 1.75rem; }
       .sm\:p-8 { padding: 2rem; }
@@ -549,11 +375,13 @@
       .sm\:pt-14 { padding-top: 3.5rem; }
       .sm\:pb-12 { padding-bottom: 3rem; }
       .sm\:mt-4 { margin-top: 1rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
       .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
       .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
       .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
       .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1.12; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (min-width: 768px) {
@@ -562,43 +390,227 @@
       .md\:flex-col { flex-direction: column; }
       .md\:w-60 { width: 15rem; }
       .md\:w-full { width: 100%; }
-      .md\:max-h-\[560px\] { max-height: 560px; }
-      .md\:overflow-y-auto { overflow-y: auto; }
       .md\:border-b-0 { border-bottom-width: 0; }
-      .md\:border-r { border-right-width: 1px; }
+      .md\:border-r { border-right: 1px solid #e2e8f0; }
+      .md\:overflow-y-auto { overflow-y: auto; }
+      .md\:max-h-\[560px\] { max-height: 560px; }
     }
 
     @media (min-width: 1024px) {
-      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .lg\:gap-4 { gap: 1rem; }
       .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .lg\:gap-4 { gap: 1rem; }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* Custom Scrollbars */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Sticky Floating Navy Pill Toolbar */
+    /* === AdSense Container Wrapper (Zero CLS when uncommented) === */
+    .oryo-ad-slot-wrapper {
+      max-width: 80rem;
+      margin: 0 auto 1.5rem auto;
+      padding: 0 1rem;
+      text-align: center;
+      min-height: 100px;
+    }
+
+    /* === Critical Layout & Above-the-Fold Styles (Zero CLS) === */
+    .oryo-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 68px;
+      background-color: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .oryo-shell-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    .oryo-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 68px;
+    }
+
+    .oryo-brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .oryo-brand-logo {
+      width: 170px;
+      height: 44px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .oryo-header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .oryo-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .oryo-pill-btn:hover {
+      background-color: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    .oryo-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .oryo-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #059669;
+      flex-shrink: 0;
+    }
+
+    /* Stable PDF Stage Wrapper (Fixed aspect ratio prevents CLS on both mobile & desktop) */
+    #pdf-stage-wrapper {
+      width: 595px;
+      max-width: 100%;
+      aspect-ratio: 595.28 / 841.89;
+      min-height: 440px;
+    }
+
+    .oryo-site-footer {
+      background-color: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      padding: 22px 0;
+      margin-top: 28px;
+    }
+
+    .oryo-footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .oryo-footer-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+    }
+
+    .oryo-footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .oryo-footer-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .oryo-footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .oryo-footer-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .oryo-footer-nav a:hover {
+      color: #0f172a;
+      text-decoration: underline;
+    }
+
+    .oryo-footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #475569;
+    }
+
+    @media (max-width: 768px) {
+      .oryo-header-badge { display: none; }
+      #pdf-stage-wrapper { min-height: 380px; }
+    }
+
+    @media (max-width: 640px) {
+      .oryo-brand-logo { width: 154px; height: 40px; }
+      .oryo-footer-top { flex-direction: column; align-items: flex-start; }
+      .oryo-footer-nav { gap: 8px 14px; font-size: 0.82rem; }
+    }
+
+    /* === Custom Floating Navy Pill Toolbar & Mobile Sticky Bar === */
     .orio-toolbar-dock {
       position: sticky;
-      top: 76px;
+      top: 68px;
       z-index: 35;
-      background-color: #f8fafc;
+      background-color: #f1f5f9;
       padding: 8px 10px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .orio-pill-bar {
-      background-color: #162447;
+      background-color: #132245;
+      color: #ffffff;
       border-radius: 18px;
-      padding: 8px 12px;
+      padding: 8px 14px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.28), 0 4px 10px -4px rgba(15, 23, 42, 0.15);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.35);
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
+
+    .orio-pill-bar::-webkit-scrollbar { display: none; }
 
     .orio-tool-item {
       display: flex;
@@ -606,35 +618,35 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      min-width: 68px;
+      min-width: 62px;
       height: 50px;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 12px;
-      color: #e2e8f0;
+      color: #cbd5e1;
       background: transparent;
       border: none;
+      cursor: pointer;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.01em;
       white-space: nowrap;
-      cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
     }
 
     .orio-tool-item:hover {
-      background-color: rgba(255, 255, 255, 0.09);
+      background-color: rgba(255, 255, 255, 0.08);
       color: #ffffff;
     }
 
     .orio-tool-item.active-tool {
       background-color: #2563eb;
       color: #ffffff;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
     }
 
     .orio-divider {
       width: 1px;
-      height: 30px;
+      height: 32px;
       background-color: rgba(148, 163, 184, 0.28);
       flex-shrink: 0;
     }
@@ -868,7 +880,7 @@
     }
   </style>
 
-  <!-- GTM deferred until first user interaction or idle -->
+  <!-- GTM deferred until first user interaction or idle (zero Lighthouse TBT/unused-JS hit) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -892,23 +904,10 @@
     })();
   </script>
 
-  <!-- Google AdSense (Commented out until you apply & get approved; replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!-- Google AdSense Main Script (Uncomment when applying / approved; replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
   <!--
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
        crossorigin="anonymous"></script>
-  -->
-
-  <!-- Optional AdSense Display Slot Template (Keep commented out during initial site verification) -->
-  <!--
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-       data-ad-slot="0000000000"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
   -->
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -986,28 +985,25 @@
       </div>
     </div>
   </section>
-  <!-- Google AdSense Slot: Below Editor Workspace 
-    <section class="oryo-ad-section" aria-label="Advertisement">
-    <div class="oryo-ad-card">
-      <div class="oryo-ad-label">
-        <span>Advertisement</span>
-        <span>Sponsored</span>
-      </div>
-      <div class="oryo-ad-slot">
-        <!--
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-             data-ad-slot="1111111111"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-        <span class="text-xs font-medium text-slate-400">AdSense Responsive Banner Slot (1111111111)</span>
-      </div>
-    </div>
-  </section> -->
+
+  <!-- ===================================================================== -->
+  <!-- AD SLOT 1: TOP AD BOX (Commented out until AdSense approval)          -->
+  <!-- Replace ca-pub-XXXXXXXXXXXXXXXX & 1111111111 with your real AdSense IDs -->
+  <!-- ===================================================================== -->
+  <!--
+  <div class="oryo-ad-slot-wrapper" aria-label="Advertisement">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="1111111111"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+  -->
+
   <!-- Interactive PDF Editor Workspace -->
   <main id="editor-workspace" class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pb-14">
     <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-clip">
@@ -1053,7 +1049,7 @@
             </button>
           </div>
 
-          <!-- Center & Right Controls -->
+          <!-- Center & Right Controls (Undo/Redo, Zoom, Preview & Download) -->
           <div class="orio-pill-actions-row flex items-center gap-2 lg:gap-4 shrink-0">
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button type="button" id="undo-btn" disabled class="orio-circle-btn" title="Undo (Ctrl+Z)" aria-label="Undo">
@@ -1097,7 +1093,7 @@
         </div>
       </div>
 
-      <!-- Contextual Properties & Positioning Bar -->
+      <!-- Contextual Properties & Mobile Positioning Bar -->
       <div id="properties-bar" class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div id="default-tool-hint" class="text-slate-600 flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
@@ -1213,32 +1209,24 @@
       </div>
     </div>
   </main>
-  <!--
-  <!-- Google AdSense Slot: Mid-Page Banner --
-  <section class="oryo-ad-section" aria-label="Advertisement">
-    <div class="oryo-ad-card">
-      <div class="oryo-ad-label">
-        <span>Advertisement</span>
-        <span>Sponsored</span>
-      </div>
-      <div class="oryo-ad-slot">
-        <!--
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-             data-ad-slot="2222222222"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-        --
-        <span class="text-xs font-medium text-slate-400">AdSense Mid-Page Banner Slot (2222222222)</span>
-      </div>
-    </div>
-  </section>
-  -->
 
+  <!-- ===================================================================== -->
+  <!-- AD SLOT 2: BOTTOM AD BOX (Commented out until AdSense approval)       -->
+  <!-- Replace ca-pub-XXXXXXXXXXXXXXXX & 2222222222 with your real AdSense IDs -->
+  <!-- ===================================================================== -->
+  <!--
+  <div class="oryo-ad-slot-wrapper" aria-label="Advertisement">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="2222222222"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+  -->
 
   <!-- Features Section -->
   <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
@@ -1274,8 +1262,6 @@
     </div>
   </section>
 
-
-
   <!-- FAQ Section -->
   <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <h2 class="text-2xl font-extrabold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
@@ -1301,33 +1287,6 @@
       </details>
     </div>
   </section>
-
-
-  <!--
-  Google AdSense Slot: Above Footer 
-  <section class="oryo-ad-section" aria-label="Advertisement">
-    <div class="oryo-ad-card">
-      <div class="oryo-ad-label">
-        <span>Advertisement</span>
-        <span>Sponsored</span>
-      </div>
-      <div class="oryo-ad-slot">
-        <!--
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-             data-ad-slot="3333333333"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-        
-        <span class="text-xs font-medium text-slate-400">AdSense Footer Banner Slot (3333333333)</span>
-      </div>
-    </div>
-  </section>
-  -->
 
   <!-- Shared Footer -->
   <footer class="oryo-site-footer">
@@ -1540,7 +1499,7 @@
       yearEl.textContent = Math.max(2026, new Date().getFullYear());
     }
 
-    /* On-demand PDF engine loader */
+    /* On-demand PDF engine loader: Zero unused JS & zero TBT until user interacts or page becomes idle */
     let libsPromise = null;
     function ensurePdfLibsLoaded() {
       if (window.pdfjsLib && window.PDFLib) return Promise.resolve();
@@ -1576,8 +1535,6 @@
       pdfJsDoc: null,
       totalPages: 1,
       currentPage: 1,
-      pagePtWidth: 595.28,
-      pagePtHeight: 841.89,
       scale: 1.0,
       fitToWidth: true,
       activeTool: 'select',
@@ -1612,33 +1569,15 @@
     const canvasScrollContainer = document.getElementById('canvas-scroll-container');
     const thumbnailsContainer = document.getElementById('thumbnails-container');
 
-    function getEffectiveScale() {
-      const rect = pdfRenderCanvas.getBoundingClientRect();
-      if (rect.width > 0 && state.pagePtWidth > 0) {
-        return rect.width / state.pagePtWidth;
-      }
-      return state.scale || 1;
-    }
-
-    function clientToPdfPoint(clientX, clientY) {
-      const rect = pdfRenderCanvas.getBoundingClientRect();
-      const sx = rect.width / Math.max(1, state.pagePtWidth);
-      const sy = rect.height / Math.max(1, state.pagePtHeight);
-      return {
-        x: (clientX - rect.left) / sx,
-        y: (clientY - rect.top) / sy
-      };
-    }
-
-    /* Instant lightweight placeholder canvas at load */
+    /* Draw instant lightweight placeholder canvas so initial paint has zero CLS & zero heavy JS */
     function drawInstantSamplePreview() {
       const containerPadding = window.innerWidth < 768 ? 24 : 48;
       const availableWidth = Math.max(260, canvasScrollContainer.clientWidth - containerPadding);
-      const scale = Math.min(1.45, Math.max(0.4, availableWidth / state.pagePtWidth));
+      const scale = Math.min(1.45, Math.max(0.4, availableWidth / 595.28));
       state.scale = scale;
 
-      const cssW = Math.floor(state.pagePtWidth * scale);
-      const cssH = Math.floor(state.pagePtHeight * scale);
+      const cssW = Math.floor(595.28 * scale);
+      const cssH = Math.floor(841.89 * scale);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       pdfRenderCanvas.width = Math.floor(cssW * dpr);
@@ -1649,12 +1588,12 @@
       pdfStageWrapper.style.height = `${cssH}px`;
 
       const ctx = pdfRenderCanvas.getContext('2d');
-      ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      ctx.scale(scale * dpr, scale * dpr);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, state.pagePtWidth, state.pagePtHeight);
+      ctx.fillRect(0, 0, 595.28, 841.89);
 
       ctx.fillStyle = '#eff6ff';
-      ctx.fillRect(45, 47, state.pagePtWidth - 90, 48);
+      ctx.fillRect(45, 47, 505.28, 48);
       ctx.fillStyle = '#2563eb';
       ctx.font = 'bold 11px sans-serif';
       ctx.fillText('PAGE 1 OF 3 • PROJECT PROPOSAL', 60, 76);
@@ -1670,7 +1609,7 @@
       ctx.strokeStyle = '#e2e8f0';
       ctx.beginPath();
       ctx.moveTo(45, 188);
-      ctx.lineTo(state.pagePtWidth - 45, 188);
+      ctx.lineTo(550.28, 188);
       ctx.stroke();
 
       const lines = [
@@ -1990,9 +1929,6 @@
       extractPageTextMetrics(state.currentPage);
 
       const unscaledViewport = page.getViewport({ scale: 1.0 });
-      state.pagePtWidth = unscaledViewport.width;
-      state.pagePtHeight = unscaledViewport.height;
-
       if (state.fitToWidth) {
         const containerPadding = window.innerWidth < 768 ? 24 : 48;
         const availableWidth = Math.max(260, canvasScrollContainer.clientWidth - containerPadding);
@@ -2044,13 +1980,10 @@
 
     async function renderThumbnails() {
       if (!state.pdfJsDoc) return;
-      const docRef = state.pdfJsDoc;
-      const numPages = docRef.numPages;
       thumbnailsContainer.innerHTML = '';
 
-      for (let pageNum = 1; pageNum <= numPages; pageNum++) {
-        if (state.pdfJsDoc !== docRef) return;
-        const page = await docRef.getPage(pageNum);
+      for (let pageNum = 1; pageNum <= state.totalPages; pageNum++) {
+        const page = await state.pdfJsDoc.getPage(pageNum);
         const vp = page.getViewport({ scale: 0.22 });
 
         const card = document.createElement('div');
@@ -2069,7 +2002,7 @@
         footer.className = 'w-full flex items-center justify-between px-1 text-[11px] font-semibold text-slate-600';
         footer.innerHTML = `<span>Page ${pageNum}</span>`;
 
-        if (numPages > 1) {
+        if (state.totalPages > 1) {
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'text-rose-600 hover:text-rose-800 font-bold px-1';
@@ -2179,15 +2112,14 @@
       annotationsLayer.innerHTML = '';
       const pageAnns = state.annotations.filter((a) => a.page === state.currentPage);
       const mobileMode = isMobileOrTouchDevice();
-      const s = getEffectiveScale();
 
       pageAnns.forEach((ann) => {
         const el = document.createElement('div');
         el.dataset.id = ann.id;
         const isSelected = ann.id === state.selectedId;
         el.className = `pdf-annotation ${ann.type === 'text' ? 'text-annotation' : ''} ${isSelected ? 'selected' : ''}`;
-        el.style.left = `${ann.x * s}px`;
-        el.style.top = `${ann.y * s}px`;
+        el.style.left = `${ann.x * state.scale}px`;
+        el.style.top = `${ann.y * state.scale}px`;
 
         if (ann.type === 'text') {
           const textDiv = document.createElement('div');
@@ -2195,7 +2127,7 @@
           textDiv.contentEditable = 'true';
           textDiv.spellcheck = false;
           textDiv.textContent = ann.text;
-          textDiv.style.fontSize = `${ann.fontSize * s}px`;
+          textDiv.style.fontSize = `${ann.fontSize * state.scale}px`;
           textDiv.style.color = ann.color;
           textDiv.style.fontWeight = ann.bold ? '700' : '400';
 
@@ -2285,13 +2217,13 @@
             focusEditableTextBox(textDiv, ann.text === 'Type text here');
           }
         } else if (ann.type === 'whiteout') {
-          el.style.width = `${ann.width * s}px`;
-          el.style.height = `${ann.height * s}px`;
+          el.style.width = `${ann.width * state.scale}px`;
+          el.style.height = `${ann.height * state.scale}px`;
           el.style.backgroundColor = '#ffffff';
           el.style.border = isSelected ? '1px dashed #2563eb' : '1px solid #e2e8f0';
         } else if (ann.type === 'image') {
-          el.style.width = `${ann.width * s}px`;
-          el.style.height = `${ann.height * s}px`;
+          el.style.width = `${ann.width * state.scale}px`;
+          el.style.height = `${ann.height * state.scale}px`;
           const img = document.createElement('img');
           img.src = ann.dataUrl;
           img.alt = 'Inserted PDF Image';
@@ -2363,19 +2295,18 @@
       const startY = e.clientY;
       const origX = ann.x;
       const origY = ann.y;
-      const s = getEffectiveScale();
       let moved = false;
 
       function onMouseMove(ev) {
-        const dx = (ev.clientX - startX) / s;
-        const dy = (ev.clientY - startY) / s;
+        const dx = (ev.clientX - startX) / state.scale;
+        const dy = (ev.clientY - startY) / state.scale;
         if (Math.abs(dx) > 1.5 || Math.abs(dy) > 1.5) moved = true;
         if (!moved) return;
 
         ann.x = Math.max(0, origX + dx);
         ann.y = Math.max(0, origY + dy);
-        el.style.left = `${ann.x * s}px`;
-        el.style.top = `${ann.y * s}px`;
+        el.style.left = `${ann.x * state.scale}px`;
+        el.style.top = `${ann.y * state.scale}px`;
         const hud = el.querySelector('.annotation-hud');
         if (hud) {
           hud.textContent = ann.type === 'text'
@@ -2407,11 +2338,10 @@
       const origW = ann.width;
       const origH = ann.height;
       const ratio = origW / Math.max(1, origH);
-      const s = getEffectiveScale();
 
       function onMouseMove(ev) {
-        const dx = (ev.clientX - startX) / s;
-        const dy = (ev.clientY - startY) / s;
+        const dx = (ev.clientX - startX) / state.scale;
+        const dy = (ev.clientY - startY) / state.scale;
 
         let newX = origX, newY = origY, newW = origW, newH = origH;
         if (dir.includes('e')) newW = Math.max(16, origW + dx);
@@ -2452,9 +2382,9 @@
     pdfStageWrapper.addEventListener('click', async (e) => {
       if (e.target !== pdfRenderCanvas && e.target !== annotationsLayer) return;
 
-      const pt = clientToPdfPoint(e.clientX, e.clientY);
-      const clickX = pt.x;
-      const clickY = pt.y;
+      const rect = pdfStageWrapper.getBoundingClientRect();
+      const clickX = (e.clientX - rect.left) / state.scale;
+      const clickY = (e.clientY - rect.top) / state.scale;
 
       if (state.activeTool === 'text') {
         await ensureDocumentReady();
@@ -3113,658 +3043,4 @@
     });
 
     ['dragleave', 'drop'].forEach((evtName) => {
-      heroDropzone.addEventListener(evtName, () => heroDropzone.classList.remove('drop-active'));
-      pdfStageWrapper.addEventListener(evtName, () => pdfStageWrapper.classList.remove('ring-4'));
-    });
-
-    heroDropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      if (e.dataTransfer.files.length) handlePDFFiles(e.dataTransfer.files);
-    });
-
-    pdfStageWrapper.addEventListener('drop', async (e) => {
-      e.preventDefault();
-      const files = Array.from(e.dataTransfer.files);
-      if (!files.length) return;
-
-      const pt = clientToPdfPoint(e.clientX, e.clientY);
-
-      const imageFile = files.find((f) => f.type.startsWith('image/'));
-      if (imageFile) {
-        const reader = new FileReader();
-        reader.onload = (ev) => insertImageFromDataUrl(ev.target.result, pt.x, pt.y);
-        reader.readAsDataURL(imageFile);
-        return;
-      }
-
-      const pdfFiles = files.filter((f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
-      if (pdfFiles.length) await handlePDFFiles(pdfFiles);
-    });
-
-    async function triggerLoadSamplePDF(e) {
-      if (e) { e.preventDefault(); e.stopPropagation(); }
-      showToast('Loading 3-page sample PDF...');
-      const sampleBytes = await createSamplePDFBytes();
-      await loadPDFFromBytes(sampleBytes, true);
-      document.getElementById('editor-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    document.getElementById('loadSampleBtn').addEventListener('click', triggerLoadSamplePDF);
-
-    function hexToRgbNorm(hex) {
-      const clean = (hex || '#0f172a').replace('#', '');
-      const num = parseInt(clean, 16) || 0x0f172a;
-      return {
-        r: ((num >> 16) & 255) / 255,
-        g: ((num >> 8) & 255) / 255,
-        b: (num & 255) / 255
-      };
-    }
-
-    function escapeXml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&apos;');
-    }
-
-    async function embedSafeImage(pdfDoc, dataUrl) {
-      if (dataUrl.startsWith('data:image/png')) {
-        return await pdfDoc.embedPng(dataUrl);
-      }
-      if (dataUrl.startsWith('data:image/jpeg') || dataUrl.startsWith('data:image/jpg')) {
-        return await pdfDoc.embedJpg(dataUrl);
-      }
-      // Convert WebP or other raster formats to JPEG so pdf-lib can embed reliably
-      const jpgDataUrl = await new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = img.naturalWidth || 1;
-          c.height = img.naturalHeight || 1;
-          const ctx = c.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, c.width, c.height);
-          ctx.drawImage(img, 0, 0);
-          resolve(c.toDataURL('image/jpeg', 0.92));
-        };
-        img.onerror = reject;
-        img.src = dataUrl;
-      });
-      return await pdfDoc.embedJpg(jpgDataUrl);
-    }
-
-    async function buildEditedPDFBytes() {
-      await ensureDocumentReady();
-      const { PDFDocument, StandardFonts, rgb } = PDFLib;
-      const pdfDoc = await PDFDocument.load(state.pdfBytes);
-      const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
-      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-      const pages = pdfDoc.getPages();
-
-      for (const ann of state.annotations) {
-        const page = pages[ann.page - 1];
-        if (!page) continue;
-        const { height: pageH } = page.getSize();
-
-        if (ann.type === 'whiteout') {
-          page.drawRectangle({
-            x: ann.x,
-            y: pageH - ann.y - ann.height,
-            width: ann.width,
-            height: ann.height,
-            color: rgb(1, 1, 1)
-          });
-        } else if (ann.type === 'text') {
-          const c = hexToRgbNorm(ann.color || '#0f172a');
-          const lines = (ann.text || '').split('\n');
-          const usedFont = ann.bold ? fontBold : fontReg;
-          lines.forEach((line, idx) => {
-            page.drawText(line, {
-              x: ann.x + 4,
-              y: pageH - ann.y - ann.fontSize - idx * (ann.fontSize * 1.25),
-              size: ann.fontSize,
-              font: usedFont,
-              color: rgb(c.r, c.g, c.b)
-            });
-          });
-        } else if (ann.type === 'image' && ann.dataUrl) {
-          const embeddedImg = await embedSafeImage(pdfDoc, ann.dataUrl);
-          page.drawImage(embeddedImg, {
-            x: ann.x,
-            y: pageH - ann.y - ann.height,
-            width: ann.width,
-            height: ann.height
-          });
-        }
-      }
-
-      return await pdfDoc.save();
-    }
-
-    async function extractAllPagesText() {
-      await ensureDocumentReady();
-      const pagesResult = [];
-      for (let p = 1; p <= state.totalPages; p++) {
-        const page = await state.pdfJsDoc.getPage(p);
-        const textContent = await page.getTextContent();
-        const baseText = textContent.items.map((item) => item.str).join(' ').replace(/\s+/g, ' ').trim();
-        const addedTexts = state.annotations
-          .filter((a) => a.page === p && a.type === 'text' && (a.text || '').trim())
-          .map((a) => ({
-            text: a.text.trim(),
-            color: a.color || '#0f172a',
-            bold: Boolean(a.bold)
-          }));
-        pagesResult.push({ pageNum: p, baseText, addedTexts });
-      }
-      return pagesResult;
-    }
-
-    // Multi-Format Document Preview Modal Logic (PDF, DOC, TEXT, DOCX)
-    const previewModal = document.getElementById('preview-modal');
-    const previewPagesContainer = document.getElementById('preview-pages-container');
-
-    const previewFormatMeta = {
-      pdf: {
-        label: 'PDF (.pdf)',
-        desc: 'Full visual layout, images & annotations',
-        downloadBtn: 'Download as PDF'
-      },
-      doc: {
-        label: 'DOC (.doc)',
-        desc: 'Classic Microsoft Word document layout',
-        downloadBtn: 'Download as DOC'
-      },
-      txt: {
-        label: 'TEXT (.txt)',
-        desc: 'Clean unformatted plain text output',
-        downloadBtn: 'Download as TEXT'
-      },
-      docx: {
-        label: 'DOCX (.docx)',
-        desc: 'Modern Word OpenXML document layout',
-        downloadBtn: 'Download as DOCX'
-      }
-    };
-
-    async function renderPreviewByFormat(fmt) {
-      await ensureDocumentReady();
-      state.previewFormat = fmt;
-
-      document.querySelectorAll('.preview-format-tab').forEach((btn) => {
-        btn.classList.toggle('active-preview-tab', btn.dataset.previewFormat === fmt);
-      });
-
-      const meta = previewFormatMeta[fmt] || previewFormatMeta.pdf;
-      document.getElementById('preview-format-badge').textContent = meta.desc;
-      document.getElementById('preview-footer-note').textContent = `Previewing as ${meta.label}`;
-      document.getElementById('preview-to-download-btn').textContent = meta.downloadBtn;
-
-      previewPagesContainer.innerHTML = `<div class="text-sm font-semibold text-slate-600 py-10">Rendering ${meta.label} preview...</div>`;
-
-      try {
-        if (fmt === 'pdf') {
-          const editedBytes = await buildEditedPDFBytes();
-          const previewDoc = await pdfjsLib.getDocument({ data: new Uint8Array(editedBytes) }).promise;
-          const numPages = previewDoc.numPages;
-          document.getElementById('preview-page-summary').textContent = `${numPages} ${numPages === 1 ? 'Page' : 'Pages'} • PDF`;
-          previewPagesContainer.innerHTML = '';
-
-          const maxPreviewWidth = Math.min(720, Math.max(260, previewPagesContainer.clientWidth - 36));
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-          for (let p = 1; p <= numPages; p++) {
-            const page = await previewDoc.getPage(p);
-            const unscaledVp = page.getViewport({ scale: 1.0 });
-            const displayScale = maxPreviewWidth / unscaledVp.width;
-            const cssVp = page.getViewport({ scale: displayScale });
-            const renderVp = page.getViewport({ scale: displayScale * dpr });
-
-            const card = document.createElement('div');
-            card.className = 'bg-white rounded-xl shadow-md border border-slate-300 p-2.5 flex flex-col items-center gap-2 max-w-full';
-
-            const label = document.createElement('div');
-            label.className = 'w-full flex items-center justify-between px-1 text-[11px] font-bold uppercase tracking-wider text-slate-500';
-            label.innerHTML = `<span>Page ${p} of ${numPages}</span><span>${Math.round(unscaledVp.width)} × ${Math.round(unscaledVp.height)} pt</span>`;
-
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.floor(renderVp.width);
-            canvas.height = Math.floor(renderVp.height);
-            canvas.style.width = `${Math.floor(cssVp.width)}px`;
-            canvas.style.height = `${Math.floor(cssVp.height)}px`;
-            canvas.className = 'rounded border border-slate-200 max-w-full block';
-
-            await page.render({ canvasContext: canvas.getContext('2d'), viewport: renderVp }).promise;
-
-            card.appendChild(label);
-            card.appendChild(canvas);
-            previewPagesContainer.appendChild(card);
-          }
-        } else if (fmt === 'txt') {
-          const pagesData = await extractAllPagesText();
-          document.getElementById('preview-page-summary').textContent = `${pagesData.length} ${pagesData.length === 1 ? 'Page' : 'Pages'} • TXT`;
-          previewPagesContainer.innerHTML = '';
-
-          const plainTextOutput = pagesData.map((p) => {
-            const lines = [`=== Page ${p.pageNum} ===`];
-            if (p.baseText) lines.push(p.baseText);
-            if (p.addedTexts.length) {
-              lines.push('--- Added / Edited Text ---');
-              p.addedTexts.forEach((t) => lines.push(t.text));
-            }
-            return lines.join('\n');
-          }).join('\n\n');
-
-          const sheet = document.createElement('div');
-          sheet.className = 'bg-slate-900 text-slate-100 rounded-xl shadow-lg border border-slate-700 w-full max-w-3xl p-5 sm:p-7 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words';
-          sheet.textContent = plainTextOutput || '(No text found in document)';
-          previewPagesContainer.appendChild(sheet);
-        } else {
-          const pagesData = await extractAllPagesText();
-          const tagLabel = fmt === 'docx' ? 'DOCX' : 'DOC';
-          const badgeColor = fmt === 'docx' ? 'bg-blue-100 text-blue-700' : 'bg-indigo-100 text-indigo-700';
-          document.getElementById('preview-page-summary').textContent = `${pagesData.length} ${pagesData.length === 1 ? 'Page' : 'Pages'} • ${tagLabel}`;
-          previewPagesContainer.innerHTML = '';
-
-          pagesData.forEach((p) => {
-            const wordPage = document.createElement('div');
-            wordPage.className = 'bg-white rounded-xl shadow-md border border-slate-300 w-full max-w-3xl p-6 sm:p-10 text-slate-900';
-            wordPage.style.fontFamily = "'Calibri', 'Arial', sans-serif";
-
-            const headerBar = document.createElement('div');
-            headerBar.className = 'flex items-center justify-between pb-2 mb-4 border-b border-slate-300';
-            headerBar.innerHTML = `
-              <span class="text-base sm:text-lg font-bold text-blue-900">Page ${p.pageNum}</span>
-              <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded ${badgeColor}">Word ${tagLabel}</span>
-            `;
-            wordPage.appendChild(headerBar);
-
-            if (p.baseText) {
-              const basePara = document.createElement('p');
-              basePara.className = 'text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap mb-4';
-              basePara.textContent = p.baseText;
-              wordPage.appendChild(basePara);
-            } else {
-              const emptyNote = document.createElement('p');
-              emptyNote.className = 'text-xs italic text-slate-400 mb-4';
-              emptyNote.textContent = '(No embedded base text on this page)';
-              wordPage.appendChild(emptyNote);
-            }
-
-            if (p.addedTexts.length > 0) {
-              const addedHeading = document.createElement('div');
-              addedHeading.className = 'text-xs font-bold uppercase tracking-wider text-blue-700 mt-4 mb-2 pt-3 border-t border-dashed border-slate-200';
-              addedHeading.textContent = `Added / Edited Content (Page ${p.pageNum}):`;
-              wordPage.appendChild(addedHeading);
-
-              p.addedTexts.forEach((ann) => {
-                const annPara = document.createElement('p');
-                annPara.className = 'text-xs sm:text-sm leading-relaxed whitespace-pre-wrap mb-2';
-                annPara.style.color = ann.color || '#0f172a';
-                annPara.style.fontWeight = ann.bold ? '700' : '400';
-                annPara.textContent = ann.text;
-                wordPage.appendChild(annPara);
-              });
-            }
-
-            previewPagesContainer.appendChild(wordPage);
-          });
-        }
-      } catch (err) {
-        previewPagesContainer.innerHTML = `<div class="text-sm font-semibold text-rose-600 py-10">Could not generate preview.</div>`;
-      }
-    }
-
-    async function openDocumentPreview() {
-      previewModal.classList.remove('hidden');
-      await renderPreviewByFormat(state.previewFormat || 'pdf');
-    }
-
-    function closeDocumentPreview() {
-      previewModal.classList.add('hidden');
-    }
-
-    document.querySelectorAll('.preview-format-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        renderPreviewByFormat(tab.dataset.previewFormat);
-      });
-    });
-
-    document.getElementById('preview-doc-btn').addEventListener('click', openDocumentPreview);
-    document.getElementById('close-preview-modal-btn').addEventListener('click', closeDocumentPreview);
-    document.getElementById('close-preview-footer-btn').addEventListener('click', closeDocumentPreview);
-    document.getElementById('preview-to-download-btn').addEventListener('click', () => {
-      const chosenPreviewFmt = state.previewFormat || 'pdf';
-      closeDocumentPreview();
-      setSelectedExportFormat(chosenPreviewFmt);
-      openDownloadModal();
-    });
-
-    // Pure client-side ZIP + OpenXML (.docx) generator
-    const crcTable = (() => {
-      const table = new Uint32Array(256);
-      for (let n = 0; n < 256; n++) {
-        let c = n;
-        for (let k = 0; k < 8; k++) {
-          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-        }
-        table[n] = c >>> 0;
-      }
-      return table;
-    })();
-
-    function crc32(bytes) {
-      let crc = 0xffffffff;
-      for (let i = 0; i < bytes.length; i++) {
-        crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-      }
-      return (crc ^ 0xffffffff) >>> 0;
-    }
-
-    function createZipBlob(entries) {
-      const encoder = new TextEncoder();
-      const localParts = [];
-      const centralParts = [];
-      let offset = 0;
-
-      for (const entry of entries) {
-        const nameBytes = encoder.encode(entry.name);
-        const dataBytes = typeof entry.data === 'string' ? encoder.encode(entry.data) : entry.data;
-        const checksum = crc32(dataBytes);
-
-        const localHeader = new Uint8Array(30 + nameBytes.length);
-        const lv = new DataView(localHeader.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0, true);
-        lv.setUint32(14, checksum, true);
-        lv.setUint32(18, dataBytes.length, true);
-        lv.setUint32(22, dataBytes.length, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        localHeader.set(nameBytes, 30);
-
-        localParts.push(localHeader, dataBytes);
-
-        const centralHeader = new Uint8Array(46 + nameBytes.length);
-        const cv = new DataView(centralHeader.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0, true);
-        cv.setUint32(16, checksum, true);
-        cv.setUint32(20, dataBytes.length, true);
-        cv.setUint32(24, dataBytes.length, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        centralHeader.set(nameBytes, 46);
-
-        centralParts.push(centralHeader);
-        offset += localHeader.length + dataBytes.length;
-      }
-
-      const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
-      const eocd = new Uint8Array(22);
-      const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, entries.length, true);
-      ev.setUint16(10, entries.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, offset, true);
-      ev.setUint16(20, 0, true);
-
-      return new Blob([...localParts, ...centralParts, eocd], {
-        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-      });
-    }
-
-    async function generateDocxBlob(pagesData) {
-      const paragraphsXml = [];
-
-      pagesData.forEach((p, idx) => {
-        paragraphsXml.push(`
-          <w:p>
-            <w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="200" w:after="100"/></w:pPr>
-            <w:r><w:rPr><w:b/><w:color w:val="1E3A8A"/><w:sz w:val="28"/></w:rPr><w:t xml:space="preserve">Page ${p.pageNum}</w:t></w:r>
-          </w:p>
-        `);
-
-        if (p.baseText) {
-          paragraphsXml.push(`
-            <w:p>
-              <w:pPr><w:spacing w:after="140"/></w:pPr>
-              <w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${escapeXml(p.baseText)}</w:t></w:r>
-            </w:p>
-          `);
-        }
-
-        if (p.addedTexts.length) {
-          paragraphsXml.push(`
-            <w:p>
-              <w:r><w:rPr><w:b/><w:color w:val="2563EB"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">Added / Edited Text:</w:t></w:r>
-            </w:p>
-          `);
-          p.addedTexts.forEach((item) => {
-            const hex = (item.color || '#0f172a').replace('#', '').toUpperCase();
-            paragraphsXml.push(`
-              <w:p>
-                <w:r>
-                  <w:rPr>${item.bold ? '<w:b/>' : ''}<w:color w:val="${hex}"/><w:sz w:val="22"/></w:rPr>
-                  <w:t xml:space="preserve">${escapeXml(item.text)}</w:t>
-                </w:r>
-              </w:p>
-            `);
-          });
-        }
-
-        if (idx < pagesData.length - 1) {
-          paragraphsXml.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
-        }
-      });
-
-      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>`;
-
-      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`;
-
-      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>
-    ${paragraphsXml.join('\n')}
-    <w:sectPr>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/>
-    </w:sectPr>
-  </w:body>
-</w:document>`;
-
-      return createZipBlob([
-        { name: '[Content_Types].xml', data: contentTypesXml },
-        { name: '_rels/.rels', data: relsXml },
-        { name: 'word/document.xml', data: documentXml }
-      ]);
-    }
-
-    function generateDocHtmlBlob(pagesData) {
-      let fullHtmlContent = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset='utf-8'>
-          <title>OryoHub Document Export</title>
-          <style>
-            body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; color: #111827; line-height: 1.5; margin: 1in; }
-            h2 { color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 24px; }
-            p { margin-bottom: 12px; white-space: pre-wrap; }
-          </style>
-        </head>
-        <body>
-      `;
-
-      pagesData.forEach((p, idx) => {
-        fullHtmlContent += `<h2>Page ${p.pageNum}</h2>`;
-        if (p.baseText) {
-          fullHtmlContent += `<p>${escapeXml(p.baseText)}</p>`;
-        }
-        if (p.addedTexts.length > 0) {
-          fullHtmlContent += `<h3>Added / Edited Content (Page ${p.pageNum}):</h3>`;
-          p.addedTexts.forEach((ann) => {
-            fullHtmlContent += `<p style="color: ${ann.color}; font-weight: ${ann.bold ? 'bold' : 'normal'};">${escapeXml(ann.text)}</p>`;
-          });
-        }
-        if (idx < pagesData.length - 1) {
-          fullHtmlContent += `<br clear="all" style="page-break-before:always;" />`;
-        }
-      });
-
-      fullHtmlContent += `</body></html>`;
-      return new Blob(['\ufeff' + fullHtmlContent], { type: 'application/msword' });
-    }
-
-    function generateTxtBlob(pagesData) {
-      const blocks = pagesData.map((p) => {
-        const lines = [`=== Page ${p.pageNum} ===`];
-        if (p.baseText) lines.push(p.baseText);
-        if (p.addedTexts.length) {
-          lines.push('--- Added / Edited Text ---');
-          p.addedTexts.forEach((t) => lines.push(t.text));
-        }
-        return lines.join('\n');
-      });
-      return new Blob([blocks.join('\n\n')], { type: 'text/plain;charset=utf-8' });
-    }
-
-    // Download Modal Controls
-    const downloadModal = document.getElementById('download-modal');
-    const exportFilenameInput = document.getElementById('export-filename-input');
-    const exportExtensionBadge = document.getElementById('export-extension-badge');
-
-    function setSelectedExportFormat(fmt) {
-      state.exportFormat = fmt;
-      exportExtensionBadge.textContent = `.${fmt}`;
-      document.querySelectorAll('.format-option-card').forEach((card) => {
-        card.classList.toggle('active-format', card.dataset.exportFormat === fmt);
-      });
-    }
-
-    async function openDownloadModal() {
-      await ensureDocumentReady();
-      setSelectedExportFormat(state.exportFormat || 'pdf');
-      downloadModal.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        exportFilenameInput.focus();
-        exportFilenameInput.select();
-      });
-    }
-
-    function closeDownloadModal() {
-      downloadModal.classList.add('hidden');
-    }
-
-    document.getElementById('open-download-modal-btn').addEventListener('click', openDownloadModal);
-    document.getElementById('close-download-modal-btn').addEventListener('click', closeDownloadModal);
-    document.getElementById('cancel-download-btn').addEventListener('click', closeDownloadModal);
-
-    document.querySelectorAll('.format-option-card').forEach((card) => {
-      card.addEventListener('click', () => setSelectedExportFormat(card.dataset.exportFormat));
-    });
-
-    exportFilenameInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        document.getElementById('confirm-download-btn').click();
-      }
-    });
-
-    document.getElementById('confirm-download-btn').addEventListener('click', async () => {
-      await ensureDocumentReady();
-
-      const baseName = sanitizeFileName(exportFilenameInput.value, 'oryohub-edited-document');
-      const fmt = state.exportFormat;
-      const fullFileName = `${baseName}.${fmt}`;
-
-      closeDownloadModal();
-      showToast(`Preparing ${fullFileName}...`);
-
-      try {
-        if (fmt === 'pdf') {
-          const outBytes = await buildEditedPDFBytes();
-          triggerBlobDownload(new Blob([outBytes], { type: 'application/pdf' }), fullFileName);
-          showToast(`Downloaded ${fullFileName}`);
-        } else if (fmt === 'docx') {
-          const pagesData = await extractAllPagesText();
-          const docxBlob = await generateDocxBlob(pagesData);
-          triggerBlobDownload(docxBlob, fullFileName);
-          showToast(`Downloaded ${fullFileName}`);
-        } else if (fmt === 'doc') {
-          const pagesData = await extractAllPagesText();
-          const docBlob = generateDocHtmlBlob(pagesData);
-          triggerBlobDownload(docBlob, fullFileName);
-          showToast(`Downloaded ${fullFileName}`);
-        } else if (fmt === 'txt') {
-          const pagesData = await extractAllPagesText();
-          const txtBlob = generateTxtBlob(pagesData);
-          triggerBlobDownload(txtBlob, fullFileName);
-          showToast(`Downloaded ${fullFileName}`);
-        }
-      } catch (err) {
-        showToast(`Error exporting ${fmt.toUpperCase()} file.`);
-      }
-    });
-
-    let resizeTimer = null;
-    let lastWindowWidth = window.innerWidth;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        if (document.activeElement && (document.activeElement.classList.contains('text-editable-box') || document.activeElement.isContentEditable)) {
-          return;
-        }
-        if (window.innerWidth === lastWindowWidth) {
-          return;
-        }
-        lastWindowWidth = window.innerWidth;
-        if (state.pdfJsDoc) renderCurrentPage();
-        else drawInstantSamplePreview();
-      }, 250);
-    });
-
-    /* Instant lightweight canvas paint at load + background idle preload of PDF engines */
-    function initApp() {
-      drawInstantSamplePreview();
-      const schedulePreload = window.requestIdleCallback || ((cb) => setTimeout(cb, 4500));
-      schedulePreload(() => {
-        ensureDocumentReady().catch(() => {});
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
-    }
-  </script>
-</body>
-</html>
+      heroDropzone.addEventListener(evtName, () => heroDropzone.classList.remove('

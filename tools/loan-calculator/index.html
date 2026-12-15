@@ -431,7 +431,7 @@
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
           Loan &amp; EMI Calculator
         </h1>
-        <p class="text-sm text-slate-500 mt-1">
+        <p class="text-sm text-slate-600 mt-1">
           Estimate monthly installments, total interest cost, and full amortization breakdown in real time.
         </p>
       </div>
@@ -448,7 +448,7 @@
         >
           <span id="selectedCountryFlag" class="text-base leading-none" aria-hidden="true">🇺🇸</span>
           <span class="text-left leading-tight">
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-600">Select Country</span>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-700">Select Country</span>
             <span id="selectedCurrencyLabel" class="block text-xs sm:text-sm font-bold text-slate-900">United States (USD $)</span>
           </span>
           <svg id="countryChevron" class="w-4 h-4 text-slate-500 transition-transform duration-150 ml-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -470,7 +470,7 @@
               <button
                 id="closeCountryDropdownBtn"
                 type="button"
-                class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-slate-200/70 cursor-pointer"
+                class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-slate-200/70 cursor-pointer"
               >
                 Close
               </button>
@@ -482,9 +482,9 @@
                 type="search"
                 autocomplete="off"
                 placeholder="Search country, currency, code (e.g. PKR, EUR)..."
-                class="w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
               </svg>
             </div>
@@ -518,7 +518,7 @@
           <button
             id="resetBtn"
             type="button"
-            class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
+            class="text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
           >
             Reset
           </button>
@@ -529,7 +529,7 @@
           <div class="flex items-center justify-between gap-2">
             <label for="loanAmountInput" class="text-sm font-semibold text-slate-700">Loan Amount</label>
             <div class="flex items-center gap-1.5">
-              <span id="amountPrefix" class="text-xs font-mono font-semibold text-slate-500">$</span>
+              <span id="amountPrefix" class="text-xs font-mono font-semibold text-slate-600">$</span>
               <input
                 id="loanAmountInput"
                 type="number"
@@ -537,12 +537,21 @@
                 max="100000000"
                 step="500"
                 value="25000"
-                class="w-32 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-32 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
-          <input id="loanAmountSlider" type="range" min="1000" max="500000" step="1000" value="25000" class="oryo-slider w-full" />
-          <div class="flex justify-between text-[11px] text-slate-400">
+          <input
+            id="loanAmountSlider"
+            type="range"
+            min="1000"
+            max="500000"
+            step="1000"
+            value="25000"
+            aria-label="Loan Amount Slider"
+            class="oryo-slider w-full"
+          />
+          <div class="flex justify-between text-[11px] text-slate-600">
             <span>1,000</span>
             <span>250,000</span>
             <span>500,000</span>
@@ -561,13 +570,22 @@
                 max="50"
                 step="0.1"
                 value="7.5"
-                class="w-24 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-24 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <span class="text-xs font-mono font-semibold text-slate-400">%</span>
+              <span class="text-xs font-mono font-semibold text-slate-600">%</span>
             </div>
           </div>
-          <input id="interestRateSlider" type="range" min="0.5" max="30" step="0.1" value="7.5" class="oryo-slider w-full" />
-          <div class="flex justify-between text-[11px] text-slate-400">
+          <input
+            id="interestRateSlider"
+            type="range"
+            min="0.5"
+            max="30"
+            step="0.1"
+            value="7.5"
+            aria-label="Interest Rate Slider"
+            class="oryo-slider w-full"
+          />
+          <div class="flex justify-between text-[11px] text-slate-600">
             <span>0.5%</span>
             <span>15%</span>
             <span>30%</span>
@@ -586,16 +604,25 @@
                 max="480"
                 step="1"
                 value="5"
-                class="w-20 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-20 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <div class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200">
                 <button id="termYearsBtn" type="button" class="px-2 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer">Yrs</button>
-                <button id="termMonthsBtn" type="button" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500 cursor-pointer">Mos</button>
+                <button id="termMonthsBtn" type="button" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Mos</button>
               </div>
             </div>
           </div>
-          <input id="loanTermSlider" type="range" min="1" max="30" step="1" value="5" class="oryo-slider w-full" />
-          <div class="flex justify-between text-[11px] text-slate-400">
+          <input
+            id="loanTermSlider"
+            type="range"
+            min="1"
+            max="30"
+            step="1"
+            value="5"
+            aria-label="Loan Term Slider"
+            class="oryo-slider w-full"
+          />
+          <div class="flex justify-between text-[11px] text-slate-600">
             <span id="termMinLabel">1 Yr</span>
             <span id="termMidLabel">15 Yrs</span>
             <span id="termMaxLabel">30 Yrs</span>
@@ -606,10 +633,10 @@
         <div class="space-y-2 pt-2 border-t border-slate-100">
           <div class="flex items-center justify-between gap-2">
             <label for="extraPaymentInput" class="text-xs sm:text-sm font-semibold text-slate-700">
-              Extra Monthly Payment <span class="text-xs font-normal text-slate-400">(Optional)</span>
+              Extra Monthly Payment <span class="text-xs font-normal text-slate-600">(Optional)</span>
             </label>
             <div class="flex items-center gap-1.5">
-              <span id="extraPrefix" class="text-xs font-mono font-semibold text-slate-500">$</span>
+              <span id="extraPrefix" class="text-xs font-mono font-semibold text-slate-600">$</span>
               <input
                 id="extraPaymentInput"
                 type="number"
@@ -617,7 +644,7 @@
                 max="1000000"
                 step="50"
                 value="0"
-                class="w-28 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-violet-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-28 text-right rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-mono font-bold text-violet-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -645,17 +672,17 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Payment (EMI)</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-600">Monthly Payment (EMI)</span>
               <div class="flex items-baseline gap-2.5 mt-1">
-                <span id="monthlyEmiDisplay" class="text-3xl sm:text-5xl font-extrabold font-mono tracking-tight text-blue-600">$500.95</span>
-                <span class="text-xs font-medium text-slate-400">/ month</span>
+                <span id="monthlyEmiDisplay" class="text-3xl sm:text-5xl font-extrabold font-mono tracking-tight text-blue-700">$500.95</span>
+                <span class="text-xs font-medium text-slate-600">/ month</span>
               </div>
             </div>
 
             <div class="text-left sm:text-right">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Estimated Payoff</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-600">Estimated Payoff</span>
               <p id="payoffDateDisplay" class="text-sm sm:text-base font-bold text-slate-900 mt-1">November 2031</p>
-              <span id="interestSavedBadge" class="hidden inline-block mt-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-600">
+              <span id="interestSavedBadge" class="hidden inline-block mt-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700">
                 Saves $0 interest
               </span>
             </div>
@@ -683,17 +710,17 @@
           <!-- 3 Summary Boxes -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Loan Principal</span>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Loan Principal</span>
               <span id="principalTotalDisplay" class="block text-sm sm:text-base font-bold font-mono text-slate-900 mt-1">$25,000.00</span>
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Interest</span>
-              <span id="interestTotalDisplay" class="block text-sm sm:text-base font-bold font-mono text-violet-600 mt-1">$5,056.92</span>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Total Interest</span>
+              <span id="interestTotalDisplay" class="block text-sm sm:text-base font-bold font-mono text-violet-700 mt-1">$5,056.92</span>
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Repayment</span>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Total Repayment</span>
               <span id="grandTotalDisplay" class="block text-sm sm:text-base font-bold font-mono text-slate-900 mt-1">$30,056.92</span>
             </div>
           </div>
@@ -706,7 +733,7 @@
               <h3 class="text-sm font-bold text-slate-900">Amortization Schedule</h3>
               <div class="inline-flex p-0.5 rounded-lg bg-slate-100 text-[11px] font-semibold">
                 <button id="schedYearlyBtn" type="button" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-xs cursor-pointer">Yearly</button>
-                <button id="schedMonthlyBtn" type="button" class="px-2.5 py-1 rounded-md text-slate-500 cursor-pointer">Monthly</button>
+                <button id="schedMonthlyBtn" type="button" class="px-2.5 py-1 rounded-md text-slate-600 cursor-pointer">Monthly</button>
               </div>
             </div>
 
@@ -721,7 +748,7 @@
 
           <div class="custom-scrollbar max-h-72 overflow-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead class="sticky top-0 bg-slate-50/95 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <thead class="sticky top-0 bg-slate-50/95 text-[11px] uppercase tracking-wider text-slate-600 border-b border-slate-200">
                 <tr>
                   <th id="schedPeriodHeader" class="py-2.5 px-4 font-semibold">Year</th>
                   <th class="py-2.5 px-4 font-semibold">Principal</th>
@@ -742,10 +769,10 @@
     <section aria-labelledby="howToUseHeading" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
         <div>
-          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600">Quick Guide</span>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-700">Quick Guide</span>
           <h2 id="howToUseHeading" class="text-lg font-bold text-slate-900 mt-0.5">How to Use the Loan &amp; EMI Calculator</h2>
         </div>
-        <span class="text-xs text-slate-500">Instant browser-based amortization &amp; payoff planning</span>
+        <span class="text-xs text-slate-600">Instant browser-based amortization &amp; payoff planning</span>
       </div>
 
       <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -786,7 +813,7 @@
     <!-- Authentic Borrower FAQs -->
     <section aria-labelledby="faqHeading" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
       <div class="border-b border-slate-100 pb-3.5">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600">Borrower FAQs</span>
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-700">Borrower FAQs</span>
         <h2 id="faqHeading" class="text-lg font-bold text-slate-900 mt-0.5">Frequently Asked Questions</h2>
       </div>
 
@@ -794,7 +821,7 @@
         <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors" open>
           <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
             <span>How does the reducing-balance EMI formula work?</span>
-            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="faq-chevron w-4 h-4 text-slate-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -806,7 +833,7 @@
         <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors">
           <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
             <span>How do extra monthly payments cut total interest and payoff time?</span>
-            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="faq-chevron w-4 h-4 text-slate-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -818,7 +845,7 @@
         <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors">
           <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
             <span>How does the calculator handle 0% interest loans?</span>
-            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="faq-chevron w-4 h-4 text-slate-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -830,7 +857,7 @@
         <details class="oryo-faq-item group p-4 open:bg-slate-50/70 transition-colors">
           <summary class="flex items-center justify-between gap-4 text-sm font-bold text-slate-900 select-none">
             <span>Is my loan information stored on a server or kept private in my browser?</span>
-            <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="faq-chevron w-4 h-4 text-slate-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -1181,7 +1208,7 @@
 
         if (!filtered.length) {
           el.countryCurrencyList.innerHTML = `
-            <div class="p-6 text-center text-xs text-slate-500">
+            <div class="p-6 text-center text-xs text-slate-600">
               No matching country or currency found for "<strong>${escapeHtml(filterQuery)}</strong>".
             </div>
           `;
@@ -1205,12 +1232,12 @@
                   <span class="text-lg leading-none shrink-0" aria-hidden="true">${escapeHtml(item.flag)}</span>
                   <div class="min-w-0">
                     <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.country)}</div>
-                    <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.name)}</div>
+                    <div class="text-[11px] text-slate-600 truncate">${escapeHtml(item.name)}</div>
                   </div>
                 </div>
                 <div class="text-right shrink-0 flex items-center gap-2">
                   <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-800">${escapeHtml(item.code)}</span>
-                  <span class="text-xs font-mono font-semibold text-blue-600 min-w-[34px]">${escapeHtml(item.symbol.trim())}</span>
+                  <span class="text-xs font-mono font-semibold text-blue-700 min-w-[34px]">${escapeHtml(item.symbol.trim())}</span>
                 </div>
               </button>
             `;
@@ -1255,7 +1282,6 @@
         if (state.dropdownOpen) {
           renderPopularStrip();
           renderCurrencyList(el.countrySearchInput.value);
-          // Focus search smoothly on non-touch/desktop without forcing awkward jumps on mobile
           setTimeout(() => {
             if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
               el.countrySearchInput.focus();
@@ -1290,10 +1316,10 @@
 
         el.termYearsBtn.className = unit === 'years'
           ? 'px-2 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer'
-          : 'px-2 py-1 rounded-md text-xs font-semibold text-slate-500 cursor-pointer';
+          : 'px-2 py-1 rounded-md text-xs font-semibold text-slate-600 cursor-pointer';
         el.termMonthsBtn.className = unit === 'months'
           ? 'px-2 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer'
-          : 'px-2 py-1 rounded-md text-xs font-semibold text-slate-500 cursor-pointer';
+          : 'px-2 py-1 rounded-md text-xs font-semibold text-slate-600 cursor-pointer';
 
         calculateLoan();
       }
@@ -1305,7 +1331,6 @@
         const monthlyRate = annualRate / 100 / 12;
         const extra = Math.max(0, state.extraPayment);
 
-        // Standard monthly EMI
         let baseEmi = 0;
         if (monthlyRate === 0) {
           baseEmi = principal / totalMonths;
@@ -1316,7 +1341,6 @@
 
         const baselineTotalInterest = Math.max(0, baseEmi * totalMonths - principal);
 
-        // Simulate month-by-month amortization (handles extra payments cleanly)
         let balance = principal;
         let totalInterestPaid = 0;
         let actualMonths = 0;
@@ -1378,7 +1402,6 @@
         el.principalBar.style.width = `${principalPct}%`;
         el.interestBar.style.width = `${interestPct}%`;
 
-        // Payoff date
         const payoffDate = new Date();
         payoffDate.setMonth(payoffDate.getMonth() + actualMonths);
         el.payoffDateDisplay.textContent = payoffDate.toLocaleDateString('en-US', {
@@ -1408,8 +1431,8 @@
             (r) => `
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-2.5 px-4 font-sans font-semibold text-slate-700">${r.period}</td>
-                <td class="py-2.5 px-4 text-slate-600">${formatMoney(r.principal)}</td>
-                <td class="py-2.5 px-4 text-violet-600">${formatMoney(r.interest)}</td>
+                <td class="py-2.5 px-4 text-slate-700">${formatMoney(r.principal)}</td>
+                <td class="py-2.5 px-4 text-violet-700">${formatMoney(r.interest)}</td>
                 <td class="py-2.5 px-4 text-right font-semibold text-slate-900">${formatMoney(r.balance)}</td>
               </tr>
             `
@@ -1477,7 +1500,6 @@
         }
       }
 
-      // Bind Country & Currency Dropdown Events
       el.selectCountryBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         setDropdownOpen(!state.dropdownOpen);
@@ -1505,7 +1527,6 @@
         }
       });
 
-      // Bind Calculator Events
       el.resetBtn.addEventListener('click', resetAll);
       el.copySummaryBtn.addEventListener('click', copySummary);
       el.exportCsvBtn.addEventListener('click', exportCsv);
@@ -1567,14 +1588,14 @@
       el.schedYearlyBtn.addEventListener('click', () => {
         state.scheduleView = 'yearly';
         el.schedYearlyBtn.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-xs cursor-pointer';
-        el.schedMonthlyBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 cursor-pointer';
+        el.schedMonthlyBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 cursor-pointer';
         renderScheduleTable();
       });
 
       el.schedMonthlyBtn.addEventListener('click', () => {
         state.scheduleView = 'monthly';
         el.schedMonthlyBtn.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-xs cursor-pointer';
-        el.schedYearlyBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 cursor-pointer';
+        el.schedYearlyBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 cursor-pointer';
         renderScheduleTable();
       });
 

@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -23,7 +22,204 @@
       }
     };
   </script>
-  
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --container-max: 1200px;
+      --header-height: 68px;
+    }
+
+    .site-header .container,
+    .site-footer .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 170px;
+      height: 44px;
+      min-width: 170px;
+      min-height: 44px;
+      max-width: 170px;
+      max-height: 44px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-icon {
+      display: block;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      max-width: 28px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .footer-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .footer-nav a {
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo {
+        width: 154px;
+        height: 40px;
+        min-width: 154px;
+        min-height: 40px;
+        max-width: 154px;
+        max-height: 40px;
+      }
+
+      .header-badge {
+        display: none;
+      }
+
+      .footer-nav {
+        gap: 10px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -31,63 +227,29 @@
     gtag('js', new Date());
   </script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Sticky OryoHub Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand + Home Link -->
-      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-          <img
-            src="../../assets/images/icon.svg"
-            alt="OryoHub Logo"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="oryoGradName" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="50%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradName)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
-            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
-          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Name Generator</span>
-        </div>
+  <!-- Clean Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
       </a>
 
-      <!-- Right Navigation & Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a
-          href="https://oryohub.com"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span>All Tools</span>
-        </a>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          aria-label="Toggle dark or light theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-        >
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
@@ -96,14 +258,14 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
     <!-- Title Header -->
     <div>
-      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-200/70 mb-2">
         <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
         Creative &amp; Naming Utility
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
         Name Generator
       </h1>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+      <p class="text-sm text-slate-500 mt-1">
         Generate fresh full names, startup &amp; brand names, developer handles, and project codenames in seconds.
       </p>
     </div>
@@ -112,13 +274,13 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- Left Column: Generator Settings (5 cols) -->
-      <section aria-label="Name generator settings" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Generator Options</h2>
+      <section aria-label="Name generator settings" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900">Generator Options</h2>
           <button
             id="resetBtn"
             type="button"
-            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+            class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
           >
             Reset
           </button>
@@ -131,7 +293,7 @@
           </label>
           <select
             id="categorySelect"
-            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
           >
             <option value="person">Full / Character Names</option>
             <option value="brand">Brand &amp; Startup Names</option>
@@ -147,7 +309,7 @@
           </label>
           <select
             id="styleSelect"
-            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
           >
             <option value="modern">Modern &amp; Crisp</option>
             <option value="tech">Tech &amp; Futuristic</option>
@@ -166,7 +328,7 @@
             type="text"
             maxlength="24"
             placeholder="e.g. oryo, pulse, nova, cloud..."
-            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
@@ -176,9 +338,9 @@
             Results Per Batch
           </label>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-count="6" class="count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">6 Names</button>
+            <button type="button" data-count="6" class="count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer">6 Names</button>
             <button type="button" data-count="12" class="count-btn py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-xs cursor-pointer">12 Names</button>
-            <button type="button" data-count="20" class="count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">20 Names</button>
+            <button type="button" data-count="20" class="count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer">20 Names</button>
           </div>
         </div>
 
@@ -200,13 +362,13 @@
       <!-- Right Column: Generated Results & Saved Favorites (7 cols) -->
       <section aria-label="Generated names" class="lg:col-span-7 space-y-6">
         <!-- Results Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3.5">
-            <h2 id="resultsHeading" class="text-base font-bold text-slate-900 dark:text-white">Generated Names</h2>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+            <h2 id="resultsHeading" class="text-base font-bold text-slate-900">Generated Names</h2>
             <button
               id="copyAllBtn"
               type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
             >
               <span id="copyAllText">Copy All</span>
             </button>
@@ -218,16 +380,16 @@
         </div>
 
         <!-- Saved Favorites Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-3.5">
-          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Saved Favorites</h3>
-              <span id="savedCountBadge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+              <h3 class="text-sm font-bold text-slate-900">Saved Favorites</h3>
+              <span id="savedCountBadge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">0</span>
             </div>
             <button
               id="clearSavedBtn"
               type="button"
-              class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+              class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
             >
               Clear Saved
             </button>
@@ -241,21 +403,42 @@
     </div>
   </main>
 
-  <!-- OryoHub Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-2">
-        <span>Part of</span>
-        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
-        <span>• Free Browser Utilities</span>
+  <!-- Shared Single-Row Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
       </div>
-      <span>100% client-side name generation.</span>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
     (function () {
       'use strict';
+
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
 
       const WORD_BANK = {
         firstNames: {
@@ -267,7 +450,7 @@
         lastNames: {
           modern: ['Bennett', 'Hayes', 'Brooks', 'Reed', 'Cole', 'Parker', 'Grant', 'Lane', 'Shaw', 'Foster', 'Wells', 'Ward'],
           tech: ['Vance', 'Kovacs', 'Mercer', 'Sterling', 'Cross', 'Kerr', 'Lin', 'Sato', 'Rostova', 'Turing', 'Stark', 'Flux'],
-          classic: ['Hamilton', 'Bennett', 'Montgomery', 'Whitaker', ' Sinclair', 'Balfour', 'Fitzgerald', 'Aldridge', 'Cunningham', 'Mercer', 'Thornton', 'Crawford'],
+          classic: ['Hamilton', 'Bennett', 'Montgomery', 'Whitaker', 'Sinclair', 'Balfour', 'Fitzgerald', 'Aldridge', 'Cunningham', 'Mercer', 'Thornton', 'Crawford'],
           bold: ['Stone', 'Vane', 'Blackwood', 'Kaine', 'Draven', 'Steel', 'Frost', 'Knight', 'Wolf', 'Valor', 'Ryder', 'Shade']
         },
         roots: {
@@ -300,8 +483,6 @@
       };
 
       const el = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
         resetBtn: document.getElementById('resetBtn'),
         categorySelect: document.getElementById('categorySelect'),
         styleSelect: document.getElementById('styleSelect'),
@@ -318,22 +499,6 @@
         clearSavedBtn: document.getElementById('clearSavedBtn'),
         savedList: document.getElementById('savedList')
       };
-
-      function initTheme() {
-        try {
-          const saved = localStorage.getItem('oryohub_theme');
-          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            el.html.classList.add('dark');
-          }
-        } catch (_) {}
-      }
-
-      function toggleTheme() {
-        const isDark = el.html.classList.toggle('dark');
-        try {
-          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
-        } catch (_) {}
-      }
 
       function pick(arr) {
         return arr[Math.floor(Math.random() * arr.length)].trim();
@@ -384,7 +549,6 @@
           return `${suf}${sep}${base}`;
         }
 
-        // codename
         const codeWord = capKw || pick(WORD_BANK.codenames[st]);
         const tag = pick(['Core', 'One', 'Go', 'Flow', 'Lab', 'Prime', 'Edge', 'Studio']);
         return Math.random() < 0.55 ? `${codeWord} ${tag}` : `Project ${codeWord}`;
@@ -414,11 +578,11 @@
           .map((name) => {
             const isSaved = state.savedNames.includes(name);
             const starCls = isSaved
-              ? 'text-amber-500 border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40'
-              : 'text-slate-400 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:text-amber-500';
+              ? 'text-amber-500 border-amber-300 bg-amber-50'
+              : 'text-slate-400 border-slate-200 bg-white hover:text-amber-500';
             return `
-              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                <span class="font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate select-all">${escapeHtml(name)}</span>
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="font-mono text-xs sm:text-sm font-semibold text-slate-800 truncate select-all">${escapeHtml(name)}</span>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
@@ -431,7 +595,7 @@
                   <button
                     type="button"
                     data-copy="${encodeURIComponent(name)}"
-                    class="item-copy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                    class="item-copy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:border-blue-500 text-slate-700 transition-colors cursor-pointer"
                   >
                     Copy
                   </button>
@@ -482,7 +646,7 @@
         el.savedList.innerHTML = state.savedNames
           .map(
             (name) => `
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200/80 dark:border-blue-800/60 font-mono text-xs font-semibold text-blue-700 dark:text-sky-300">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200/80 font-mono text-xs font-semibold text-blue-700">
                 <span>${escapeHtml(name)}</span>
                 <button
                   type="button"
@@ -528,8 +692,6 @@
         document.body.removeChild(ta);
       }
 
-      // Bind Events
-      el.themeToggleBtn.addEventListener('click', toggleTheme);
       el.generateBtn.addEventListener('click', generateBatch);
 
       el.categorySelect.addEventListener('change', (e) => {
@@ -554,7 +716,7 @@
             const active = Number(b.dataset.count) === state.count;
             b.className = active
               ? 'count-btn py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-xs cursor-pointer'
-              : 'count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+              : 'count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer';
           });
           generateBatch();
         });
@@ -588,12 +750,11 @@
           const active = Number(b.dataset.count) === 12;
           b.className = active
             ? 'count-btn py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-xs cursor-pointer'
-            : 'count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+            : 'count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer';
         });
         generateBatch();
       });
 
-      initTheme();
       renderSaved();
       generateBatch();
     })();

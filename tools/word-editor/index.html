@@ -12,30 +12,6 @@
 
   <!-- Tab Logo -->
   <link rel="icon" href="../../assets/images/icon.png" type="image/png" />
-  
-  <!-- Tailwind CSS Play CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            apexDark: '#00456c',
-            apexBlue: '#2563EB',
-            apexBlueHover: '#1d4ed8',
-            toolbarBg: '#f1f5f9',
-            toolbarHeader: '#132245',
-            pageBg: '#f8fafc',
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Client-Side CDN Libraries for DOCX & PDF -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.min.js"></script>
 
   <style>
     :root {
@@ -45,14 +21,47 @@
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #475569;
-      --accent: #1d4ed8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
       --trust-bg: #ecfdf5;
       --trust-border: #a7f3d0;
       --trust-text: #065f46;
       --trust-dot: #059669;
       --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
       --container-max: 1200px;
       --header-height: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     ::-webkit-scrollbar {
@@ -162,11 +171,555 @@
       flex-shrink: 0;
     }
 
+    /* Hero */
+    .hero-section {
+      padding: 48px 16px;
+      text-align: center;
+      max-width: 896px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: clamp(1.875rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      color: var(--text-muted);
+      margin: 0 auto 32px;
+      max-width: 672px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+
+    .trust-pill--free {
+      background-color: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .trust-pill--signup {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .trust-pill--private {
+      background-color: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    /* Zero-CLS AdSense Slot Wrapper (Active only when uncommented) */
+    .adsense-slot-wrapper {
+      width: 100%;
+      max-width: 896px;
+      margin: 0 auto 24px auto;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0 16px;
+    }
+
+    .adsense-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 4px;
+      user-select: none;
+    }
+
+    /* Editor Workspace */
+    .workspace-section {
+      max-width: 896px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 16px 48px;
+    }
+
+    .editor-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-topbar {
+      background-color: #132245;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #1f3566;
+    }
+
+    .filename-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filename-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+    }
+
+    .filename-box {
+      display: flex;
+      align-items: center;
+      background-color: #0c162e;
+      border: 1px solid #243b70;
+      border-radius: 8px;
+      padding: 0 10px;
+      height: 32px;
+    }
+
+    .filename-input {
+      background: transparent;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #ffffff;
+      width: 150px;
+      outline: none;
+    }
+
+    .filename-ext {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      user-select: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topbar-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .topbar-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .toolbar {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      color: #0f172a;
+    }
+
+    .toolbar-divider {
+      height: 20px;
+      width: 1px;
+      background-color: #cbd5e1;
+      margin: 0 4px;
+    }
+
+    .toolbar-btn {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .toolbar-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .toolbar-btn--select {
+      padding: 6px 10px;
+      background-color: var(--accent);
+      color: #ffffff;
+      gap: 4px;
+    }
+
+    .toolbar-btn--select:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .toolbar-btn--icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .toolbar-btn--wide {
+      padding: 0 8px;
+      height: 28px;
+      gap: 4px;
+    }
+
+    .toolbar-select {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #0f172a;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .color-picker-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .color-picker-wrap:hover {
+      background-color: #e2e8f0;
+    }
+
+    .color-picker-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-stage {
+      padding: 32px 16px;
+      background-color: rgba(241, 245, 249, 0.7);
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .a4-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1000px;
+      padding: 40px;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      outline: none;
+      word-break: break-word;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #0f172a;
+    }
+
+    .a4-sheet:empty::before {
+      content: "Start typing your document content here...";
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .a4-sheet h1 { font-size: 26px; font-weight: 700; margin: 0 0 12px; }
+    .a4-sheet h2 { font-size: 21px; font-weight: 700; margin: 18px 0 10px; }
+    .a4-sheet h3 { font-size: 17px; font-weight: 600; margin: 14px 0 8px; }
+    .a4-sheet p { margin: 0 0 12px; }
+    .a4-sheet ul, .a4-sheet ol { margin-left: 24px; margin-bottom: 12px; }
+    .a4-sheet img { max-width: 100%; height: auto; border-radius: 4px; margin: 10px 0; }
+    .a4-sheet table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    .a4-sheet th, .a4-sheet td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+    .a4-sheet th { background-color: #f1f5f9; font-weight: 600; }
+
+    .editor-statusbar {
+      background-color: #ffffff;
+      border-top: 1px solid var(--border-light);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #047857;
+      font-weight: 700;
+    }
+
+    /* Features & FAQ */
+    .content-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 40px 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 672px;
+      margin: 0 auto 36px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 1.875rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .canvas-stage {
+        padding: 48px 24px;
+      }
+      .a4-sheet {
+        padding: 48px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .feature-card {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .faq-section {
+      max-width: 896px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 48px 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .faq-item {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Overlay & Toast */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.6);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .loading-overlay.is-active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
     .site-footer {
       background-color: var(--bg-surface);
       border-top: 1px solid var(--border-color);
       padding: 22px 0;
-      margin-top: 40px;
+      margin-top: auto;
     }
 
     .footer-inner {
@@ -229,28 +782,6 @@
       color: var(--text-muted);
     }
 
-    /* Zero-CLS AdSense Slot Wrapper (Active only when uncommented) */
-    .adsense-slot-wrapper {
-      width: 100%;
-      max-width: 896px;
-      margin: 0 auto 24px auto;
-      min-height: 90px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .adsense-label {
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #94a3b8;
-      margin-bottom: 4px;
-      user-select: none;
-    }
-
     @media (max-width: 640px) {
       .brand-logo {
         width: 154px;
@@ -270,49 +801,14 @@
         font-size: 0.78rem;
       }
     }
-
-    .a4-sheet {
-      width: 100%;
-      min-height: 1000px;
-      background: #ffffff;
-      outline: none;
-      word-break: break-word;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-      color: #0f172a;
-    }
-
-    .a4-sheet:empty::before {
-      content: "Start typing your document content here...";
-      color: #94a3b8;
-      pointer-events: none;
-    }
-
-    .a4-sheet h1 { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
-    .a4-sheet h2 { font-size: 21px; font-weight: 700; margin-top: 18px; margin-bottom: 10px; }
-    .a4-sheet h3 { font-size: 17px; font-weight: 600; margin-top: 14px; margin-bottom: 8px; }
-    .a4-sheet p { margin-bottom: 12px; }
-    .a4-sheet ul, .a4-sheet ol { margin-left: 24px; margin-bottom: 12px; }
-    .a4-sheet img { max-width: 100%; height: auto; border-radius: 4px; margin: 10px 0; }
-    .a4-sheet table { width: 100%; border-collapse: collapse; margin: 14px 0; }
-    .a4-sheet th, .a4-sheet td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
-    .a4-sheet th { background-color: #f1f5f9; font-weight: 600; }
   </style>
-
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
 
   <!-- ==================== GOOGLE ADSENSE HEAD SCRIPT ====================
   Uncomment this block after Google AdSense approval and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID:
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   =================================================================== -->
 </head>
-<body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans">
+<body>
 
   <!-- Clean Sticky Header -->
   <header class="site-header" id="top">
@@ -339,271 +835,279 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="py-12 sm:py-16 px-4 text-center max-w-4xl mx-auto">
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-      Edit Word Documents Online, Free &amp; Private
-    </h1>
-    <p class="text-base sm:text-lg text-slate-600 mb-8 max-w-2xl mx-auto">
-      Write, Format, Add Color &amp; Download as Word or PDF Instantly - No Sign-up
-    </p>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1 class="hero-title">
+        Edit Word Documents Online, Free &amp; Private
+      </h1>
+      <p class="hero-subtitle">
+        Write, Format, Add Color &amp; Download as Word or PDF Instantly - No Sign-up
+      </p>
 
-    <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
-      <button type="button" id="heroChooseFileBtn" class="bg-[#2563EB] hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2 text-sm sm:text-base">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        Choose Word File
-      </button>
+      <div class="hero-cta-row">
+        <button type="button" id="heroChooseFileBtn" class="btn-primary">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Choose Word File
+        </button>
 
-      <a href="#editorWorkspace" id="heroTryBlankBtn" class="bg-[#2563EB] hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all text-sm sm:text-base">
-        Try Blank Document
-      </a>
-    </div>
+        <a href="#editorWorkspace" id="heroTryBlankBtn" class="btn-primary">
+          Try Blank Document
+        </a>
+      </div>
 
-    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-slate-600">
-      <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
-        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-        100% Free
-      </span>
-      <span class="inline-flex items-center gap-1.5 bg-blue-50 text-[#2563EB] px-3 py-1 rounded-full border border-blue-200">
-        <svg class="w-4 h-4 text-[#2563EB]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-        No Sign-up
-      </span>
-      <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-800 px-3 py-1 rounded-full border border-amber-200">
-        <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
-        Private - Files Never Upload
-      </span>
-    </div>
-  </section>
+      <div class="trust-pills">
+        <span class="trust-pill trust-pill--free">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          100% Free
+        </span>
+        <span class="trust-pill trust-pill--signup">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          No Sign-up
+        </span>
+        <span class="trust-pill trust-pill--private">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+          Private - Files Never Upload
+        </span>
+      </div>
+    </section>
 
-  <!-- ==================== GOOGLE ADSENSE BOX 1 (TOP BANNER) ====================
-  Uncomment this block after Google AdSense approval and update data-ad-client & data-ad-slot:
-  <aside class="px-4 sm:px-6" aria-label="Advertisement">
-    <div class="adsense-slot-wrapper">
-      <span class="adsense-label">Advertisement</span>
-      <ins class="adsbygoogle"
-           style="display:block; width:100%;"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="1111111111"
-           data-ad-format="horizontal"
-           data-full-width-responsive="true"></ins>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-  </aside>
-  ========================================================================= -->
+    <!-- ==================== GOOGLE ADSENSE BOX 1 (TOP BANNER) ====================
+    Uncomment this block after Google AdSense approval and update data-ad-client & data-ad-slot:
+    <aside aria-label="Advertisement">
+      <div class="adsense-slot-wrapper">
+        <span class="adsense-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block; width:100%;"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="1111111111"
+             data-ad-format="horizontal"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </aside>
+    ========================================================================= -->
 
-  <!-- Hidden File Input for Uploads -->
-  <input type="file" id="mainFileInput" accept=".docx,.doc,.txt,.html,.htm" class="hidden" />
+    <!-- Hidden File Input for Uploads -->
+    <label for="mainFileInput" class="sr-only">Upload Word, text, or HTML file</label>
+    <input type="file" id="mainFileInput" accept=".docx,.doc,.txt,.html,.htm" style="display:none;" />
 
-  <!-- Unified Single Editor Workspace Section -->
-  <section id="editorWorkspace" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pb-12">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col">
+    <!-- Unified Single Editor Workspace Section -->
+    <section id="editorWorkspace" class="workspace-section" aria-label="Document Editor Workspace">
+      <div class="editor-card">
 
-      <!-- Top Action & Filename Bar (Header of Toolbar in #132245) -->
-      <div class="bg-[#132245] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-[#1f3566]">
-        <div class="flex items-center gap-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Filename:</span>
-          <div class="flex items-center bg-[#0c162e] border border-[#243b70] rounded-lg px-2.5 h-8">
-            <input type="text" id="docFilename" value="my-document" class="bg-transparent border-none text-xs font-medium text-white w-36 sm:w-48 outline-none" placeholder="Filename" />
-            <span class="text-xs text-slate-300 select-none">.docx</span>
+        <!-- Top Action & Filename Bar -->
+        <div class="editor-topbar">
+          <div class="filename-group">
+            <label for="docFilename" class="filename-label">Filename:</label>
+            <div class="filename-box">
+              <input type="text" id="docFilename" value="my-document" class="filename-input" placeholder="Filename" />
+              <span class="filename-ext">.docx</span>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" id="btnExportDocx" class="topbar-btn">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download .DOCX
+            </button>
+
+            <button type="button" id="btnExportPdf" class="topbar-btn">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Download .PDF
+            </button>
+
+            <button type="button" id="btnClearStorage" class="topbar-btn">
+              Reset
+            </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" id="btnExportDocx" class="bg-[#2563EB] hover:bg-blue-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs shadow-sm transition-all flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download .DOCX
+        <!-- Integrated Formatting Toolbar -->
+        <div class="toolbar" role="toolbar" aria-label="Formatting Toolbar">
+          <button type="button" class="toolbar-btn toolbar-btn--select" id="btnSelectMode">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+            Select
           </button>
 
-          <button type="button" id="btnExportPdf" class="bg-[#2563EB] hover:bg-blue-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs shadow-sm transition-all flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            Download .PDF
+          <div class="toolbar-divider" aria-hidden="true"></div>
+
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="undo" aria-label="Undo" title="Undo">&#8630;</button>
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="redo" aria-label="Redo" title="Redo">&#8631;</button>
+
+          <div class="toolbar-divider" aria-hidden="true"></div>
+
+          <label for="selectHeading" class="sr-only">Text Style</label>
+          <select id="selectHeading" class="toolbar-select">
+            <option value="P">Normal</option>
+            <option value="H1">Heading 1</option>
+            <option value="H2">Heading 2</option>
+            <option value="H3">Heading 3</option>
+          </select>
+
+          <label for="selectFontFamily" class="sr-only">Font Family</label>
+          <select id="selectFontFamily" class="toolbar-select">
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Calibri, sans-serif">Calibri</option>
+            <option value="'Courier New', monospace">Courier New</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+          </select>
+
+          <label for="selectFontSize" class="sr-only">Font Size</label>
+          <select id="selectFontSize" class="toolbar-select">
+            <option value="12px">12px</option>
+            <option value="14px">14px</option>
+            <option value="15px" selected>15px</option>
+            <option value="16px">16px</option>
+            <option value="18px">18px</option>
+            <option value="22px">22px</option>
+            <option value="28px">28px</option>
+          </select>
+
+          <div class="toolbar-divider" aria-hidden="true"></div>
+
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="bold" aria-label="Bold" title="Bold"><b>B</b></button>
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="italic" aria-label="Italic" title="Italic"><i>I</i></button>
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="underline" aria-label="Underline" title="Underline"><u>U</u></button>
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="strikeThrough" aria-label="Strikethrough" title="Strikethrough"><s>S</s></button>
+
+          <div class="color-picker-wrap" title="Text Color">
+            <span style="font-weight:700; font-size:0.75rem;" aria-hidden="true">A</span>
+            <label for="inputForeColor" class="sr-only">Text Color</label>
+            <input type="color" id="inputForeColor" value="#0f172a" class="color-picker-input" />
+          </div>
+
+          <div class="toolbar-divider" aria-hidden="true"></div>
+
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="justifyLeft" aria-label="Align Left" title="Align Left">&#8676;</button>
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="justifyCenter" aria-label="Align Center" title="Align Center">&#8855;</button>
+          <button type="button" class="toolbar-btn toolbar-btn--icon" data-cmd="justifyRight" aria-label="Align Right" title="Align Right">&#8677;</button>
+
+          <button type="button" class="toolbar-btn toolbar-btn--wide" data-cmd="insertUnorderedList" title="Bulleted List">&bull; List</button>
+          <button type="button" class="toolbar-btn toolbar-btn--wide" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+
+          <div class="toolbar-divider" aria-hidden="true"></div>
+
+          <button type="button" id="btnInsertImage" class="toolbar-btn toolbar-btn--wide" title="Insert Image">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Image
           </button>
+          <label for="imageFileInput" class="sr-only">Insert image file</label>
+          <input type="file" id="imageFileInput" accept="image/*" style="display:none;" />
 
-          <button type="button" id="btnClearStorage" class="bg-[#2563EB] hover:bg-blue-700 text-white font-medium py-1.5 px-2.5 rounded-lg text-xs transition-all">
-            Reset
+          <button type="button" id="btnInsertTable" class="toolbar-btn toolbar-btn--wide" title="Insert Table">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            Table
           </button>
         </div>
-      </div>
 
-      <!-- Integrated Formatting Toolbar (#f1f5f9 Background & Black Text) -->
-      <div class="bg-[#f1f5f9] border-b border-slate-200 p-2.5 flex flex-wrap items-center gap-1.5 text-black">
-        <button type="button" class="toolbar-btn px-2.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1 shadow-2xs" id="btnSelectMode">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
-          Select
-        </button>
-
-        <div class="h-5 w-px bg-slate-300 mx-1"></div>
-
-        <button type="button" class="toolbar-btn p-1.5 hover:bg-slate-200 rounded-lg text-black text-xs font-semibold" data-cmd="undo" title="Undo">&#8630;</button>
-        <button type="button" class="toolbar-btn p-1.5 hover:bg-slate-200 rounded-lg text-black text-xs font-semibold" data-cmd="redo" title="Redo">&#8631;</button>
-
-        <div class="h-5 w-px bg-slate-300 mx-1"></div>
-
-        <select id="selectHeading" class="h-7 px-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-black outline-none cursor-pointer">
-          <option value="P">Normal</option>
-          <option value="H1">Heading 1</option>
-          <option value="H2">Heading 2</option>
-          <option value="H3">Heading 3</option>
-        </select>
-
-        <select id="selectFontFamily" class="h-7 px-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-black outline-none cursor-pointer">
-          <option value="Arial, sans-serif">Arial</option>
-          <option value="'Times New Roman', serif">Times New Roman</option>
-          <option value="Georgia, serif">Georgia</option>
-          <option value="Calibri, sans-serif">Calibri</option>
-          <option value="'Courier New', monospace">Courier New</option>
-          <option value="Verdana, sans-serif">Verdana</option>
-        </select>
-
-        <select id="selectFontSize" class="h-7 px-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-black outline-none cursor-pointer">
-          <option value="12px">12px</option>
-          <option value="14px">14px</option>
-          <option value="15px" selected>15px</option>
-          <option value="16px">16px</option>
-          <option value="18px">18px</option>
-          <option value="22px">22px</option>
-          <option value="28px">28px</option>
-        </select>
-
-        <div class="h-5 w-px bg-slate-300 mx-1"></div>
-
-        <button type="button" class="toolbar-btn w-7 h-7 hover:bg-slate-200 rounded-lg font-bold text-black text-xs flex items-center justify-center" data-cmd="bold" title="Bold">B</button>
-        <button type="button" class="toolbar-btn w-7 h-7 hover:bg-slate-200 rounded-lg italic font-serif text-black text-xs flex items-center justify-center" data-cmd="italic" title="Italic">I</button>
-        <button type="button" class="toolbar-btn w-7 h-7 hover:bg-slate-200 rounded-lg underline text-black text-xs flex items-center justify-center" data-cmd="underline" title="Underline">U</button>
-        <button type="button" class="toolbar-btn w-7 h-7 hover:bg-slate-200 rounded-lg line-through text-black text-xs flex items-center justify-center" data-cmd="strikeThrough" title="Strikethrough">S</button>
-
-        <div class="relative flex items-center justify-center w-7 h-7 hover:bg-slate-200 rounded-lg cursor-pointer" title="Text Color">
-          <span class="font-bold text-xs text-black">A</span>
-          <input type="color" id="inputForeColor" value="#0f172a" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+        <!-- Single A4 Paper Canvas View -->
+        <div class="canvas-stage">
+          <div id="editor" class="a4-sheet" contenteditable="true" spellcheck="true" aria-label="Document Content Editor"></div>
         </div>
 
-        <div class="h-5 w-px bg-slate-300 mx-1"></div>
-
-        <button type="button" class="toolbar-btn w-7 h-7 hover:bg-slate-200 rounded-lg text-black flex items-center justify-center text-xs" data-cmd="justifyLeft" title="Align Left">&#8676;</button>
-        <button type="button" class="toolbar-btn w-7 h-7 hover:bg-slate-200 rounded-lg text-black flex items-center justify-center text-xs" data-cmd="justifyCenter" title="Align Center">&#8855;</button>
-        <button type="button" class="toolbar-btn w-7 h-7 hover:bg-slate-200 rounded-lg text-black flex items-center justify-center text-xs" data-cmd="justifyRight" title="Align Right">&#8677;</button>
-
-        <button type="button" class="toolbar-btn px-2 h-7 hover:bg-slate-200 rounded-lg text-black font-semibold text-xs flex items-center justify-center" data-cmd="insertUnorderedList" title="Bulleted List">&bull; List</button>
-        <button type="button" class="toolbar-btn px-2 h-7 hover:bg-slate-200 rounded-lg text-black font-semibold text-xs flex items-center justify-center" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
-
-        <div class="h-5 w-px bg-slate-300 mx-1"></div>
-
-        <button type="button" id="btnInsertImage" class="toolbar-btn px-2 h-7 hover:bg-slate-200 rounded-lg text-xs font-semibold text-black flex items-center gap-1" title="Insert Image">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Image
-        </button>
-        <input type="file" id="imageFileInput" accept="image/*" class="hidden" />
-
-        <button type="button" id="btnInsertTable" class="toolbar-btn px-2 h-7 hover:bg-slate-200 rounded-lg text-xs font-semibold text-black flex items-center gap-1" title="Insert Table">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-          Table
-        </button>
-      </div>
-
-      <!-- Single A4 Paper Canvas View -->
-      <div class="p-8 sm:p-12 bg-slate-100/60 flex justify-center overflow-x-auto">
-        <div id="editor" class="a4-sheet p-12 shadow-sm rounded-md" contenteditable="true" spellcheck="true"></div>
-      </div>
-
-      <!-- Footer Status Bar Inside Card -->
-      <div class="bg-white border-t border-slate-200 px-6 py-3 flex items-center justify-between text-xs text-slate-500 font-medium">
-        <div class="flex items-center gap-4">
-          <span id="wordCount">0 words</span>
-          <span id="charCount">0 characters</span>
+        <!-- Footer Status Bar Inside Card -->
+        <div class="editor-statusbar">
+          <div class="stats-group">
+            <span id="wordCount">0 words</span>
+            <span id="charCount">0 characters</span>
+          </div>
+          <div id="saveStatus" class="save-status">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span>Auto-saved locally</span>
+          </div>
         </div>
-        <div id="saveStatus" class="flex items-center gap-1.5 text-emerald-600 font-semibold">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-          Auto-saved locally
+
+      </div>
+    </section>
+
+    <!-- ==================== GOOGLE ADSENSE BOX 2 (BELOW EDITOR) ====================
+    Uncomment this block after Google AdSense approval and update data-ad-client & data-ad-slot:
+    <aside aria-label="Advertisement">
+      <div class="adsense-slot-wrapper" style="margin-bottom: 0;">
+        <span class="adsense-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block; width:100%;"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="2222222222"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </aside>
+    ============================================================================ -->
+
+    <!-- Features Section -->
+    <section id="features" class="content-section" aria-labelledby="featuresHeading">
+      <div class="section-header">
+        <h2 id="featuresHeading" class="section-title">Everything You Need to Edit Word Documents</h2>
+        <p class="section-subtitle">Built for speed, precision, and privacy across desktop, tablet, and mobile devices.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#eff6ff; color:#1d4ed8;">T</div>
+          <h3>Rich Text &amp; Formatting</h3>
+          <p>Write and style documents effortlessly with custom fonts, headings, colors, lists, and alignment controls.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#eef2ff; color:#4f46e5;">IMG</div>
+          <h3>Insert Images &amp; Tables</h3>
+          <p>Embed photos, signatures, or logos directly into your document and organize data cleanly with structured tables.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#ecfdf5; color:#047857;">DOC</div>
+          <h3>Instant DOCX &amp; PDF Export</h3>
+          <p>Open existing .docx files, edit them in real time, and download your finished work as either Word (.docx) or A4 PDF.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#fffbeb; color:#92400e;">100%</div>
+          <h3>100% Client-Side Privacy</h3>
+          <p>Your documents never leave your device. All parsing, formatting, and file generation happen locally in your browser.</p>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ==================== GOOGLE ADSENSE BOX 2 (BELOW EDITOR) ====================
-  Uncomment this block after Google AdSense approval and update data-ad-client & data-ad-slot:
-  <aside class="px-4 sm:px-6 pb-8" aria-label="Advertisement">
-    <div class="adsense-slot-wrapper" style="margin-bottom: 0;">
-      <span class="adsense-label">Advertisement</span>
-      <ins class="adsbygoogle"
-           style="display:block; width:100%;"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="2222222222"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-  </aside>
-  ============================================================================ -->
-
-  <!-- Features Section -->
-  <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Everything You Need to Edit Word Documents</h2>
-      <p class="mt-2 text-sm sm:text-base text-slate-600">Built for speed, precision, and privacy across desktop, tablet, and mobile devices.</p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center font-bold mb-3">T</div>
-        <h3 class="font-bold text-slate-900">Rich Text &amp; Formatting</h3>
-        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Write and style documents effortlessly with custom fonts, headings, colors, lists, and alignment controls.</p>
+    <!-- FAQ Section -->
+    <section class="faq-section" aria-labelledby="faqHeading">
+      <h2 id="faqHeading" class="section-title" style="text-align:center;">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Is this online Word editor really free?</h3>
+          <p>Yes! OryoHub Word Editor is 100% free with no hidden fees, subscriptions, or sign-up requirements.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are my files secure and private?</h3>
+          <p>Absolutely. Everything runs entirely inside your browser using client-side JavaScript. Your documents are never uploaded to any external servers.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I convert Word documents (.docx) to PDF?</h3>
+          <p>Yes, you can open existing Word files, edit them seamlessly, and download them instantly as either a new .docx file or a formatted .pdf document.</p>
+        </div>
       </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold mb-3">🖼️</div>
-        <h3 class="font-bold text-slate-900">Insert Images &amp; Tables</h3>
-        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Embed photos, signatures, or logos directly into your document and organize data cleanly with structured tables.</p>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-3">📄</div>
-        <h3 class="font-bold text-slate-900">Instant DOCX &amp; PDF Export</h3>
-        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Open existing .docx files, edit them in real time, and download your finished work as either Word (.docx) or A4 PDF.</p>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-3">🔒</div>
-        <h3 class="font-bold text-slate-900">100% Client-Side Privacy</h3>
-        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Your documents never leave your device. All parsing, formatting, and file generation happen locally in your browser.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-12 border-t border-slate-200">
-    <h2 class="text-2xl font-bold text-slate-900 text-center mb-8">Frequently Asked Questions</h2>
-    <div class="space-y-4">
-      <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-        <h3 class="font-bold text-slate-800 text-base mb-2">Is this online Word editor really free?</h3>
-        <p class="text-sm text-slate-600">Yes! OryoHub Word Editor is 100% free with no hidden fees, subscriptions, or sign-up requirements.</p>
-      </div>
-      <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-        <h3 class="font-bold text-slate-800 text-base mb-2">Are my files secure and private?</h3>
-        <p class="text-sm text-slate-600">Absolutely. Everything runs entirely inside your browser using client-side JavaScript. Your documents are never uploaded to any external servers.</p>
-      </div>
-      <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-        <h3 class="font-bold text-slate-800 text-base mb-2">Can I convert Word documents (.docx) to PDF?</h3>
-        <p class="text-sm text-slate-600">Yes, you can open existing Word files, edit them seamlessly, and download them instantly as either a new .docx file or a formatted .pdf document.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Loading Overlay -->
-  <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex-col items-center justify-center gap-3">
-    <div class="w-10 h-10 border-4 border-white/20 border-t-[#2563EB] rounded-full animate-spin"></div>
-    <div id="loadingText" class="text-white font-semibold text-sm">Processing document...</div>
+  <div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <div id="loadingText" style="color:#ffffff; font-weight:600; font-size:0.875rem;">Processing document...</div>
   </div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- Shared Single-Row Footer -->
-  <footer class="site-footer mt-auto">
+  <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
         <img
@@ -651,27 +1155,51 @@
         yearEl.textContent = String(new Date().getFullYear());
       }
 
+      const loadedScripts = new Map();
+      function loadScriptOnce(src) {
+        if (loadedScripts.has(src)) {
+          return loadedScripts.get(src);
+        }
+        const promise = new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing) {
+            resolve();
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = src;
+          script.async = true;
+          script.crossOrigin = "anonymous";
+          script.referrerPolicy = "no-referrer";
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error(`Failed to load ${src}`));
+          document.head.appendChild(script);
+        });
+        loadedScripts.set(src, promise);
+        return promise;
+      }
+
       function showToast(message) {
         const toast = document.createElement("div");
-        toast.className = "bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-2 opacity-0 transition-all duration-200 pointer-events-auto";
+        toast.className = "toast-msg";
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
         toast.textContent = message;
         toastContainer.appendChild(toast);
-        requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
+        requestAnimationFrame(() => {
+          toast.style.opacity = "1";
+          toast.style.transform = "translateY(0)";
+        });
         setTimeout(() => {
-          toast.classList.add("translate-y-2", "opacity-0");
-          setTimeout(() => toast.remove(), 250);
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px)";
+          setTimeout(() => toast.remove(), 220);
         }, 2600);
       }
 
       function setLoading(isLoading, text = "Processing...") {
         loadingText.textContent = text;
-        if (isLoading) {
-          loadingOverlay.classList.remove("hidden");
-          loadingOverlay.classList.add("flex");
-        } else {
-          loadingOverlay.classList.add("hidden");
-          loadingOverlay.classList.remove("flex");
-        }
+        loadingOverlay.classList.toggle("is-active", Boolean(isLoading));
       }
 
       document.querySelectorAll(".toolbar-btn[data-cmd]").forEach((btn) => {
@@ -683,6 +1211,11 @@
           updateStats();
           triggerAutoSave();
         });
+      });
+
+      document.getElementById("btnSelectMode").addEventListener("click", () => {
+        editor.focus();
+        showToast("Selection mode active — click or drag text to format");
       });
 
       document.getElementById("selectHeading").addEventListener("change", (e) => {
@@ -706,7 +1239,7 @@
         const sel = window.getSelection();
         if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
           document.execCommand("fontSize", false, "7");
-          editor.querySelectorAll('font[size="7"]').forEach(el => {
+          editor.querySelectorAll('font[size="7"]').forEach((el) => {
             const span = document.createElement("span");
             span.style.fontSize = size;
             span.innerHTML = el.innerHTML;
@@ -737,6 +1270,7 @@
           editor.focus();
           const img = document.createElement("img");
           img.src = event.target.result;
+          img.alt = file.name || "Inserted document image";
           img.style.maxWidth = "100%";
 
           const sel = window.getSelection();
@@ -798,18 +1332,18 @@
 
       let saveTimer = null;
       function triggerAutoSave() {
-        saveStatusEl.innerHTML = `<span class="text-slate-400">Saving...</span>`;
+        saveStatusEl.innerHTML = `<span style="color:#475569;">Saving...</span>`;
         clearTimeout(saveTimer);
         saveTimer = setTimeout(() => {
           try {
             localStorage.setItem(STORAGE_CONTENT_KEY, editor.innerHTML);
             localStorage.setItem(STORAGE_NAME_KEY, docFilenameInput.value);
             saveStatusEl.innerHTML = `
-              <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span class="text-emerald-600">Auto-saved locally</span>
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              <span>Auto-saved locally</span>
             `;
           } catch (err) {
-            saveStatusEl.innerHTML = `<span class="text-amber-600">Storage full</span>`;
+            saveStatusEl.innerHTML = `<span style="color:#92400e;">Storage full</span>`;
           }
         }, 500);
       }
@@ -856,13 +1390,14 @@
 
         try {
           if (ext === "docx") {
+            await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js");
             const buffer = await file.arrayBuffer();
             const result = await mammoth.convertToHtml({ arrayBuffer: buffer });
             editor.innerHTML = result.value || "<p></p>";
             showToast("DOCX file loaded successfully!");
           } else if (ext === "txt") {
             const text = await file.text();
-            editor.innerHTML = text.split(/\r?\n/).map(line => `<p>${line ? escapeHtml(line) : '<br>'}</p>`).join("");
+            editor.innerHTML = text.split(/\r?\n/).map((line) => `<p>${line ? escapeHtml(line) : "<br>"}</p>`).join("");
             showToast("Text file loaded!");
           } else if (ext === "html" || ext === "htm") {
             editor.innerHTML = await file.text();
@@ -896,29 +1431,28 @@
         return `${safe}.${ext}`;
       }
 
-      document.getElementById("btnExportDocx").addEventListener("click", () => {
+      document.getElementById("btnExportDocx").addEventListener("click", async () => {
         const filename = getSanitizedFilename("docx");
         setLoading(true, "Generating Word (.docx)...");
 
-        setTimeout(() => {
-          try {
-            const contentHtml = editor.innerHTML || "<p></p>";
-            const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:Arial;font-size:11pt;}</style></head><body>${contentHtml}</body></html>`;
+        try {
+          await loadScriptOnce("https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.min.js");
+          const contentHtml = editor.innerHTML || "<p></p>";
+          const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:Arial;font-size:11pt;}</style></head><body>${contentHtml}</body></html>`;
 
-            if (typeof htmlDocx !== "undefined" && htmlDocx.asBlob) {
-              const blob = htmlDocx.asBlob(fullHtml);
-              downloadBlob(blob, filename);
-              showToast(`Downloaded ${filename}`);
-            } else {
-              throw new Error("html-docx library unavailable");
-            }
-          } catch (err) {
-            console.error(err);
-            showToast("DOCX Export failed");
-          } finally {
-            setLoading(false);
+          if (typeof htmlDocx !== "undefined" && htmlDocx.asBlob) {
+            const blob = htmlDocx.asBlob(fullHtml);
+            downloadBlob(blob, filename);
+            showToast(`Downloaded ${filename}`);
+          } else {
+            throw new Error("html-docx library unavailable");
           }
-        }, 100);
+        } catch (err) {
+          console.error(err);
+          showToast("DOCX Export failed");
+        } finally {
+          setLoading(false);
+        }
       });
 
       document.getElementById("btnExportPdf").addEventListener("click", async () => {
@@ -926,6 +1460,7 @@
         setLoading(true, "Rendering PDF...");
 
         try {
+          await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js");
           const opt = {
             margin: [10, 10, 10, 10],
             filename: filename,
@@ -966,7 +1501,6 @@
           showToast("Editor reset");
         }
       });
-
     })();
   </script>
 </body>

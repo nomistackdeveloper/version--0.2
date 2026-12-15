@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -218,7 +218,7 @@
       gap: 8px;
       font-size: 0.95rem;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .btn-primary:hover {
@@ -827,7 +827,7 @@
 
       <div class="header-actions">
         <a href="../../index.html" class="pill-btn">All Tools</a>
-        <div class="header-badge" aria-label="100% Client-Side Privacy">
+        <div class="header-badge">
           <span class="badge-dot" aria-hidden="true"></span>
           <span>100% Client-Side &bull; Zero Server Storage</span>
         </div>
@@ -837,8 +837,8 @@
 
   <main>
     <!-- Hero Section -->
-    <section class="hero-section">
-      <h1 class="hero-title">
+    <section class="hero-section" aria-labelledby="heroHeading">
+      <h1 id="heroHeading" class="hero-title">
         Edit Word Documents Online, Free &amp; Private
       </h1>
       <p class="hero-subtitle">
@@ -890,12 +890,13 @@
     </aside>
     ========================================================================= -->
 
-    <!-- Hidden File Input for Uploads -->
+    <!-- Hidden File Input for Uploads (uses .sr-only instead of display:none so label remains valid) -->
     <label for="mainFileInput" class="sr-only">Upload Word, text, or HTML file</label>
-    <input type="file" id="mainFileInput" accept=".docx,.doc,.txt,.html,.htm" style="display:none;" />
+    <input type="file" id="mainFileInput" accept=".docx,.doc,.txt,.html,.htm" class="sr-only" tabindex="-1" />
 
     <!-- Unified Single Editor Workspace Section -->
-    <section id="editorWorkspace" class="workspace-section" aria-label="Document Editor Workspace">
+    <section id="editorWorkspace" class="workspace-section" aria-labelledby="workspaceHeading">
+      <h2 id="workspaceHeading" class="sr-only">Document Editor Workspace</h2>
       <div class="editor-card">
 
         <!-- Top Action & Filename Bar -->
@@ -997,7 +998,7 @@
             Image
           </button>
           <label for="imageFileInput" class="sr-only">Insert image file</label>
-          <input type="file" id="imageFileInput" accept="image/*" style="display:none;" />
+          <input type="file" id="imageFileInput" accept="image/*" class="sr-only" tabindex="-1" />
 
           <button type="button" id="btnInsertTable" class="toolbar-btn toolbar-btn--wide" title="Insert Table">
             <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
@@ -1007,7 +1008,7 @@
 
         <!-- Single A4 Paper Canvas View -->
         <div class="canvas-stage">
-          <div id="editor" class="a4-sheet" contenteditable="true" spellcheck="true" aria-label="Document Content Editor"></div>
+          <div id="editor" class="a4-sheet" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document Content Editor"></div>
         </div>
 
         <!-- Footer Status Bar Inside Card -->
@@ -1099,7 +1100,7 @@
 
   <!-- Loading Overlay -->
   <div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
-    <div class="spinner"></div>
+    <div class="spinner" aria-hidden="true"></div>
     <div id="loadingText" style="color:#ffffff; font-weight:600; font-size:0.875rem;">Processing document...</div>
   </div>
 

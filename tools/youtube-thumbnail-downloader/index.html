@@ -3,167 +3,761 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTube Thumbnail Downloader — OryoHub</title>
-  <meta name="description" content="Preview and download YouTube video thumbnails in HD, SD, HQ, and MQ resolutions from any YouTube URL or video ID on OryoHub." />
-  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-  
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+  <title>YouTube Thumbnail Downloader — Free HD, SD, HQ &amp; MQ Preview | OryoHub</title>
+  <meta name="description" content="Preview and download YouTube video, Shorts, and live thumbnails in HD (1280x720), SD (640x480), HQ (480x360), MQ (320x180), and default sizes locally in your browser on OryoHub." />
+  <meta name="keywords" content="youtube thumbnail downloader, download youtube thumbnail, hd thumbnail grabber, youtube video id thumbnail, shorts thumbnail, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/youtube-thumbnail-downloader/" />
 
-  <!-- Sticky OryoHub Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand + Home Link -->
-      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-          <img
-            src="../../assets/images/icon.svg"
-            alt="OryoHub Logo"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="oryoGradYt" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="50%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradYt)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
-            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
-          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ YouTube Thumbnail Downloader</span>
-        </div>
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:url" content="https://oryohub.com/tools/youtube-thumbnail-downloader/" />
+  <meta property="og:title" content="YouTube Thumbnail Downloader — Free HD, SD &amp; HQ Thumbnails | OryoHub" />
+  <meta property="og:description" content="Paste any YouTube URL or 11-character video ID to preview thumbnails and open, download, or copy direct image URLs in your browser." />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="YouTube Thumbnail Downloader — OryoHub" />
+  <meta name="twitter:description" content="Preview and download YouTube thumbnails in HD, SD, HQ, and MQ resolutions on OryoHub." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Brand Icons -->
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/icon.png" />
+
+  <!-- Google AdSense Global Script (Uncomment after AdSense approval)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+  -->
+
+  <!-- JSON-LD Structured Data for SEO, AEO & GEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "YouTube Thumbnail Downloader — OryoHub",
+          "url": "https://oryohub.com/tools/youtube-thumbnail-downloader/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs locally in browser.",
+          "description": "Free client-side utility to extract YouTube video IDs from watch, share, Shorts, or live URLs and preview or download available thumbnail resolutions.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "OryoHub",
+            "url": "https://oryohub.com"
+          }
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Use the YouTube Thumbnail Downloader on OryoHub",
+          "description": "Preview and download YouTube video thumbnails in four quick steps.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Paste a YouTube Link or Video ID",
+              "text": "Enter a standard YouTube watch URL, youtu.be link, Shorts URL, live URL, or an 11-character video ID into the input box."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Fetch or View Live Previews",
+              "text": "Thumbnails update automatically as you type or submit the form, displaying available sizes from Maximum HD to default."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Open or Download Your Preferred Size",
+              "text": "Select Open / Download on the resolution card you want, such as 1280x720 HD or 640x480 SD."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Copy the Direct Image URL",
+              "text": "Click Copy URL on any card to copy the direct thumbnail link to your clipboard."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why does Maximum HD (1280x720) sometimes not appear for a video?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not every YouTube video or live stream generates a 1280x720 (maxresdefault.jpg) image. When a specific resolution is unavailable for a video, that card shows an unavailable notice while other available sizes remain accessible."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What YouTube link formats are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The tool supports standard youtube.com/watch?v= links, shortened youtu.be links, YouTube Shorts URLs, embed/live URLs, and standalone 11-character video IDs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does OryoHub host or store the downloaded images on its own servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Your browser extracts the video ID locally and loads image URLs directly from YouTube's public image CDN without storing your searches on OryoHub servers."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --radius-md: 12px;
+      --container-max: 1200px;
+      --header-height: 68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link { display: inline-flex; align-items: center; flex-shrink: 0; }
+
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pill-btn:hover { background-color: #e2e8f0; }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace */
+    .main-wrap {
+      flex: 1;
+      max-width: 1024px;
+      width: 100%;
+      margin-inline: auto;
+      padding: 24px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 8px;
+    }
+
+    h1 { margin: 0; font-size: 1.875rem; font-weight: 800; color: #0f172a; }
+    h2 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    p { margin: 0; }
+
+    .subtitle { font-size: 0.875rem; color: #475569; margin-top: 4px; }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    .url-form {
+      display: flex;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .url-form { flex-direction: column; }
+    }
+
+    .url-input {
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    .url-input::placeholder { color: #64748b; }
+
+    .url-input:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 1px;
+      background: #ffffff;
+    }
+
+    .submit-btn {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(90deg, #0284c7, #2563eb, #6d28d9);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .submit-btn:hover { opacity: 0.95; }
+
+    .form-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .status-text { color: #475569; }
+
+    .clear-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #be123c;
+      cursor: pointer;
+    }
+
+    .clear-link:hover { text-decoration: underline; }
+
+    /* Thumbnails Grid */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .thumb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .thumb-grid { grid-template-columns: 1fr; }
+    }
+
+    .empty-notice {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .thumb-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .thumb-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      background: #f8fafc;
+    }
+
+    .thumb-media.is-missing .thumb-img { display: none; }
+    .thumb-media.is-missing .thumb-fallback { display: flex; }
+
+    .thumb-body {
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .thumb-file {
+      font-size: 0.72rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .res-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .thumb-actions {
+      padding: 0 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dl-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #0284c7, #2563eb, #6d28d9);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .dl-btn:hover { opacity: 0.95; }
+
+    .copy-url-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-url-btn:hover { background: #f1f5f9; }
+
+    /* Reserved AdSense Boxes (Commented out in HTML until approved) */
+    .ad-slot {
+      width: 100%;
+      min-height: 90px;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 12px;
+      text-align: center;
+    }
+
+    /* How To Use Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    .step-box { border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 9999px;
+      background: #1d4ed8; color: #ffffff; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .step-desc { font-size: 0.78rem; color: #475569; margin-top: 6px; line-height: 1.5; }
+
+    /* FAQ */
+    .faq-item { border-top: 1px solid #e2e8f0; padding: 14px 0; }
+    .faq-item:first-child { border-top: 0; }
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .faq-summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 24px; height: 24px; border-radius: 8px; background: #f1f5f9; color: #334155;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+    }
+    details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-ans { margin-top: 10px; font-size: 0.84rem; color: #475569; line-height: 1.6; }
+
+    /* Footer */
+    .site-footer { background-color: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 22px 0; margin-top: 8px; }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); }
+    .footer-icon { width: 28px; height: 28px; object-fit: contain; }
+    .footer-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 14px; font-size: 0.9rem; color: var(--text-secondary); overflow-x: auto; max-width: 100%; }
+    .footer-nav a { white-space: nowrap; color: inherit; text-decoration: none; }
+    .footer-nav a:hover { color: var(--text-primary); text-decoration: underline; }
+    .footer-copy { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .brand-logo { width: 154px; height: 40px; }
+      .header-badge { display: none; }
+      .footer-nav { gap: 10px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
       </a>
 
-      <!-- Right Navigation & Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a
-          href="https://oryohub.com"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span class="hidden sm:inline">All Tools</span>
-        </a>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          aria-label="Toggle dark or light theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-        >
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-    <!-- Title Header -->
+  <main class="main-wrap">
     <div>
-      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+      <div class="pill-tag">
+        <span style="width:6px;height:6px;border-radius:9999px;background:#0284c7;"></span>
         Media &amp; Creator Utility
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-        YouTube Thumbnail Downloader
-      </h1>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-        Paste any YouTube video, Shorts, or live link—or an 11-character video ID—to preview and download thumbnails in all available sizes.
+      <h1>YouTube Thumbnail Downloader</h1>
+      <p class="subtitle">
+        Paste any YouTube video, Shorts, or live link—or an 11-character video ID—to preview and download thumbnails in available sizes.
       </p>
     </div>
 
-    <!-- URL Input Bar -->
-    <section aria-label="YouTube URL input" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-3">
-      <form id="ytForm" class="flex flex-col sm:flex-row gap-3">
+    <section aria-label="YouTube URL input" class="card">
+      <form id="ytForm" class="url-form">
+        <label for="ytUrlInput" class="sr-only">YouTube URL or 11-character Video ID</label>
         <input
           id="ytUrlInput"
           type="text"
+          class="url-input font-mono"
           value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
           placeholder="Paste YouTube URL or 11-character Video ID (e.g. dQw4w9WgXcQ)..."
-          aria-label="YouTube URL or Video ID"
-          class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-
-        <button
-          type="submit"
-          class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span>Fetch Thumbnails</span>
-        </button>
+        <button type="submit" class="submit-btn">Fetch Thumbnails</button>
       </form>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span id="videoIdStatus" class="font-mono text-slate-500 dark:text-slate-400">Video ID: dQw4w9WgXcQ</span>
-        <button
-          id="clearYtBtn"
-          type="button"
-          class="font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
-        >
-          Clear
-        </button>
+      <div class="form-meta">
+        <span id="videoIdStatus" class="status-text font-mono">Video ID: dQw4w9WgXcQ</span>
+        <button id="clearYtBtn" type="button" class="clear-link">Clear</button>
       </div>
     </section>
 
-    <!-- Thumbnails Grid -->
-    <section id="thumbnailsSection" aria-label="Available thumbnails" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Populated dynamically -->
+    <!-- AD BOX 1: Below Input / Above Thumbnails (Uncomment after Google AdSense approval)
+    <div class="ad-slot" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1111111111"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    -->
+
+    <section id="thumbnailsSection" aria-label="Available thumbnails" aria-live="polite" class="thumb-grid"></section>
+
+    <!-- AD BOX 2: Between Thumbnails and How-to-Use (Uncomment after Google AdSense approval)
+    <div class="ad-slot" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    -->
+
+    <section aria-labelledby="howToUseHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#1d4ed8;">Quick Guide</span>
+          <h2 id="howToUseHeading" style="margin-top:4px;">How to Use the YouTube Thumbnail Downloader</h2>
+          <p class="subtitle">Preview and download YouTube video thumbnails across available resolutions in four simple steps.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-box">
+          <span class="step-num font-mono">1</span>
+          <h3>Paste Link or ID</h3>
+          <p class="step-desc">Enter a YouTube watch, <strong>youtu.be</strong>, Shorts, or live link—or an 11-character video ID—into the input box.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">2</span>
+          <h3>Preview Sizes</h3>
+          <p class="step-desc">View thumbnail cards for <strong>Maximum HD</strong>, <strong>Standard Def</strong>, <strong>High Quality</strong>, <strong>Medium Quality</strong>, and default sizes.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">3</span>
+          <h3>Open or Download</h3>
+          <p class="step-desc">Click <strong>Open / Download</strong> on the resolution card you want to save or view the image directly.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">4</span>
+          <h3>Copy Direct URL</h3>
+          <p class="step-desc">Tap <strong>Copy URL</strong> on any thumbnail card to copy its direct image link to your clipboard.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faqHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#1d4ed8;">Help &amp; Creator Reference</span>
+          <h2 id="faqHeading" style="margin-top:4px;">Frequently Asked Questions</h2>
+          <p class="subtitle">Tap any question below to expand answers about thumbnail resolutions, link formats, and privacy.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>1. Why does Maximum HD (1280x720) sometimes not appear for a video?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            Not every YouTube video or live stream generates a <strong>1280&times;720</strong> (<strong>maxresdefault.jpg</strong>) image. When a size is not available for a video, that preview shows an unavailable notice while other sizes remain available.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>2. What YouTube link formats are supported?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            The tool supports standard <strong>youtube.com/watch?v=</strong> links, <strong>youtu.be</strong> links, <strong>YouTube Shorts</strong> URLs, embed/live URLs, and standalone 11-character video IDs.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>3. Does OryoHub store my searches or host downloaded images on its own servers?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            No. Your browser extracts the video ID locally and loads thumbnails directly from YouTube's image CDN without storing your queries on OryoHub servers.
+          </p>
+        </details>
+      </div>
     </section>
   </main>
 
-  <!-- OryoHub Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-2">
-        <span>Part of</span>
-        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
-        <span>• Free Browser Utilities</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
       </div>
-      <span>Direct image links served from YouTube's image CDN.</span>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
     (function () {
       'use strict';
+
+      const currentYearEl = document.getElementById('currentYear');
+      if (currentYearEl) {
+        currentYearEl.textContent = String(new Date().getFullYear());
+      }
 
       const RESOLUTIONS = [
         { key: 'maxresdefault', label: 'Maximum HD (1280×720)', badge: 'HD' },
@@ -174,8 +768,6 @@
       ];
 
       const el = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
         ytForm: document.getElementById('ytForm'),
         ytUrlInput: document.getElementById('ytUrlInput'),
         clearYtBtn: document.getElementById('clearYtBtn'),
@@ -183,27 +775,10 @@
         thumbnailsSection: document.getElementById('thumbnailsSection')
       };
 
-      function initTheme() {
-        try {
-          const saved = localStorage.getItem('oryohub_theme');
-          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            el.html.classList.add('dark');
-          }
-        } catch (_) {}
-      }
-
-      function toggleTheme() {
-        const isDark = el.html.classList.toggle('dark');
-        try {
-          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
-        } catch (_) {}
-      }
-
       function extractVideoId(input) {
         const raw = (input || '').trim();
         if (!raw) return null;
 
-        // Direct 11-character YouTube ID
         if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) {
           return raw;
         }
@@ -218,7 +793,6 @@
           if (m && m[1]) return m[1];
         }
 
-        // Fallback query parameter `v`
         try {
           const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
           const urlObj = new URL(withProto);
@@ -231,10 +805,9 @@
         return null;
       }
 
-      function copyUrlText(url, onCopied) {
-        if (!url) return;
+      function fallbackCopy(text, onCopied) {
         const ta = document.createElement('textarea');
-        ta.value = url;
+        ta.value = text;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.left = '-9999px';
@@ -247,16 +820,22 @@
         document.body.removeChild(ta);
       }
 
+      function copyUrlText(url, onCopied) {
+        if (!url) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(onCopied).catch(() => fallbackCopy(url, onCopied));
+        } else {
+          fallbackCopy(url, onCopied);
+        }
+      }
+
       function renderThumbnails() {
         const vid = extractVideoId(el.ytUrlInput.value);
 
         if (!vid) {
           el.videoIdStatus.textContent = 'Enter a valid YouTube URL or 11-character video ID.';
-          el.thumbnailsSection.innerHTML = `
-            <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-              Paste a YouTube link above (such as <span class="font-mono text-slate-700 dark:text-slate-200">https://youtu.be/dQw4w9WgXcQ</span>) to preview thumbnails.
-            </div>
-          `;
+          el.thumbnailsSection.innerHTML =
+            '<div class="card empty-notice">Paste a YouTube link above (such as <span class="font-mono">https://youtu.be/dQw4w9WgXcQ</span>) to preview thumbnails.</div>';
           return;
         }
 
@@ -265,39 +844,41 @@
         el.thumbnailsSection.innerHTML = RESOLUTIONS.map((res) => {
           const imgUrl = `https://img.youtube.com/vi/${vid}/${res.key}.jpg`;
           return `
-            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between">
+            <article class="thumb-card">
               <div>
-                <div class="aspect-video bg-slate-100 dark:bg-slate-950 overflow-hidden border-b border-slate-100 dark:border-slate-800">
+                <div class="thumb-media">
                   <img
                     src="${imgUrl}"
-                    alt="${res.label} thumbnail for ${vid}"
+                    alt="${res.label} thumbnail for video ${vid}"
                     loading="lazy"
-                    class="w-full h-full object-cover"
+                    decoding="async"
+                    class="thumb-img"
                   />
+                  <div class="thumb-fallback">Resolution not available for this video</div>
                 </div>
-                <div class="p-4 flex items-center justify-between gap-2">
+                <div class="thumb-body">
                   <div>
-                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">${res.label}</h2>
-                    <p class="text-[11px] font-mono text-slate-400 mt-0.5">${res.key}.jpg</p>
+                    <h3>${res.label}</h3>
+                    <p class="thumb-file font-mono">${res.key}.jpg</p>
                   </div>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400">${res.badge}</span>
+                  <span class="res-badge font-mono">${res.badge}</span>
                 </div>
               </div>
 
-              <div class="px-4 pb-4 flex items-center gap-2">
+              <div class="thumb-actions">
                 <a
                   href="${imgUrl}"
                   download="${vid}-${res.key}.jpg"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white text-xs font-bold text-center transition-all"
+                  class="dl-btn"
                 >
                   Open / Download
                 </a>
                 <button
                   type="button"
                   data-copy-url="${imgUrl}"
-                  class="copy-img-url-btn py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  class="copy-url-btn"
                 >
                   Copy URL
                 </button>
@@ -306,7 +887,14 @@
           `;
         }).join('');
 
-        el.thumbnailsSection.querySelectorAll('.copy-img-url-btn').forEach((btn) => {
+        el.thumbnailsSection.querySelectorAll('.thumb-img').forEach((img) => {
+          img.addEventListener('error', () => {
+            const mediaBox = img.closest('.thumb-media');
+            if (mediaBox) mediaBox.classList.add('is-missing');
+          });
+        });
+
+        el.thumbnailsSection.querySelectorAll('.copy-url-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             copyUrlText(btn.dataset.copyUrl, () => {
               const prev = btn.textContent;
@@ -318,9 +906,6 @@
           });
         });
       }
-
-      // Bind Events
-      el.themeToggleBtn.addEventListener('click', toggleTheme);
 
       el.ytForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -334,9 +919,20 @@
         renderThumbnails();
       });
 
-      initTheme();
       renderThumbnails();
     })();
+  </script>
+
+  <!-- Deferred GTM so it does not block initial rendering -->
+  <script>
+    window.addEventListener('load', function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+      document.head.appendChild(s);
+    });
   </script>
 </body>
 </html>

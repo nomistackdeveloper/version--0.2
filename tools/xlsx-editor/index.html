@@ -45,7 +45,7 @@
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
-          "description": "Free client-side XLSX and spreadsheet editor supporting multi-sheet tabs, adding/removing rows and columns, row filtering, and XLSX export.",
+          "description": "Free client-side XLSX and spreadsheet editor supporting multi-sheet tabs, adding/removing rows and columns, row filtering, full-screen editing, and XLSX export.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -77,8 +77,8 @@
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Filter Rows as Needed",
-              "text": "Type into the Filter rows box to narrow down visible rows while editing."
+              "name": "Filter Rows or Expand to Full Screen",
+              "text": "Type into the Filter rows box to narrow down visible rows, or click Full Screen to expand the sheet across your entire screen."
             },
             {
               "@type": "HowToStep",
@@ -121,7 +121,8 @@
     }
   </script>
 
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Deferred so SheetJS never blocks initial page rendering -->
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <style>
     :root {
@@ -156,6 +157,10 @@
       flex-direction: column;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.sheet-maximized {
+      overflow: hidden;
     }
 
     .font-mono {
@@ -330,6 +335,24 @@
       flex-direction: column;
     }
 
+    /* Full Screen / Maximize State */
+    .editor-shell.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .editor-shell.is-fullscreen .grid-container {
+      flex: 1;
+      height: auto;
+      max-height: none;
+    }
+
     .toolbar {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-color);
@@ -391,6 +414,12 @@
 
     .tool-btn.danger:hover {
       background: #fef2f2;
+    }
+
+    .tool-btn.active-toggle {
+      background: #f0fdfa;
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     input[type="file"] {
@@ -726,7 +755,7 @@
     </div>
     -->
 
-    <section aria-label="Spreadsheet editor" class="editor-shell">
+    <section id="editorShell" aria-label="Spreadsheet editor" class="editor-shell">
       <div class="toolbar">
         <div class="toolbar-group">
           <label class="file-label">
@@ -746,6 +775,19 @@
           <input type="text" id="searchInput" class="ctrl" placeholder="Filter rows..." oninput="renderGrid()" />
           <label for="fileNameInput" class="sr-only">Export file name</label>
           <input type="text" id="fileNameInput" class="ctrl font-mono" value="edited-workbook.xlsx" />
+          <button
+            type="button"
+            id="fullscreenBtn"
+            class="tool-btn"
+            aria-pressed="false"
+            title="Expand sheet to full screen"
+            onclick="toggleFullscreenSheet()"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            </svg>
+            <span id="fullscreenBtnText">Full Screen</span>
+          </button>
           <button type="button" class="tool-btn primary" onclick="exportXLSX()">Download XLSX</button>
         </div>
       </div>
@@ -798,8 +840,8 @@
         </article>
         <article class="step-box">
           <span class="step-num font-mono">3</span>
-          <h3>Filter Matching Rows</h3>
-          <p class="step-desc">Enter a keyword in <strong>Filter rows...</strong> to quickly locate and update matching rows.</p>
+          <h3>Filter &amp; Full Screen</h3>
+          <p class="step-desc">Use <strong>Filter rows...</strong> to locate matching rows, or click <strong>Full Screen</strong> to expand the sheet across your entire screen.</p>
         </article>
         <article class="step-box">
           <span class="step-num font-mono">4</span>
@@ -903,8 +945,10 @@
 
   <script>
     let workbook = null;
-    let currentSheetName = "";
-    let gridData = []; // 2D array of display strings/values
+    let sheetNames = ["Sheet1"];
+    let currentSheetName = "Sheet1";
+    let gridData = Array.from({ length: 15 }, () => Array(8).fill(""));
+    let isSheetFullscreen = false;
 
     (function initYear() {
       const yearEl = document.getElementById("currentYear");
@@ -913,11 +957,37 @@
       }
     })();
 
-    window.onload = () => createNewWorkbook();
+    // Render initial blank grid immediately without blocking on SheetJS
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTabs();
+      renderGrid();
+      updateStatus("Created blank workbook (15 rows × 8 cols).");
+    });
+
+    // Once deferred SheetJS finishes loading, initialize the real workbook object
+    window.addEventListener("load", () => {
+      if (typeof XLSX !== "undefined" && !workbook) {
+        createNewWorkbook(true);
+      }
+    });
+
+    function toggleFullscreenSheet(forceState) {
+      const shell = document.getElementById("editorShell");
+      const btn = document.getElementById("fullscreenBtn");
+      const btnText = document.getElementById("fullscreenBtnText");
+      if (!shell || !btn || !btnText) return;
+
+      isSheetFullscreen = typeof forceState === "boolean" ? forceState : !isSheetFullscreen;
+      shell.classList.toggle("is-fullscreen", isSheetFullscreen);
+      document.body.classList.toggle("sheet-maximized", isSheetFullscreen);
+      btn.classList.toggle("active-toggle", isSheetFullscreen);
+      btn.setAttribute("aria-pressed", String(isSheetFullscreen));
+      btnText.textContent = isSheetFullscreen ? "Exit Full Screen" : "Full Screen";
+      btn.title = isSheetFullscreen ? "Return sheet to normal size (Esc)" : "Expand sheet to full screen";
+    }
 
     function hasWorkbookContent() {
-      if (!workbook) return false;
-      if (workbook.SheetNames && workbook.SheetNames.length > 1) return true;
+      if (sheetNames.length > 1) return true;
       return gridData.some((row) => row.some((val) => String(val ?? "").trim() !== ""));
     }
 
@@ -954,22 +1024,56 @@
         const modal = document.getElementById("resetWarningModal");
         if (modal && !modal.classList.contains("hidden")) {
           closeResetWarningModal();
+          return;
+        }
+        if (isSheetFullscreen) {
+          toggleFullscreenSheet(false);
         }
       }
     });
 
-    function createNewWorkbook() {
-      workbook = XLSX.utils.book_new();
-      const initialData = Array.from({ length: 15 }, () => Array(8).fill(""));
-      const ws = XLSX.utils.aoa_to_sheet(initialData);
-      XLSX.utils.book_append_sheet(workbook, ws, "Sheet1");
+    function ensureWorkbook() {
+      if (typeof XLSX === "undefined") {
+        updateStatus("Spreadsheet engine is still loading, please try again in a moment.");
+        return false;
+      }
+      if (!workbook) {
+        workbook = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(gridData.map((row) => row.map(parseCellValue)));
+        XLSX.utils.book_append_sheet(workbook, ws, currentSheetName || "Sheet1");
+        sheetNames = workbook.SheetNames.slice();
+      }
+      return true;
+    }
+
+    function createNewWorkbook(preserveEdits) {
+      if (preserveEdits && typeof XLSX !== "undefined") {
+        workbook = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(gridData.map((row) => row.map(parseCellValue)));
+        XLSX.utils.book_append_sheet(workbook, ws, "Sheet1");
+        sheetNames = ["Sheet1"];
+        currentSheetName = "Sheet1";
+        return;
+      }
+
+      gridData = Array.from({ length: 15 }, () => Array(8).fill(""));
+      sheetNames = ["Sheet1"];
+      currentSheetName = "Sheet1";
       document.getElementById("fileNameInput").value = "new-workbook.xlsx";
-      loadSheet("Sheet1");
+
+      if (typeof XLSX !== "undefined") {
+        workbook = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(gridData);
+        XLSX.utils.book_append_sheet(workbook, ws, "Sheet1");
+      }
+
+      renderTabs();
+      renderGrid();
       updateStatus("Created blank workbook (15 rows × 8 cols).");
     }
 
     function addSheetTab() {
-      if (!workbook) return;
+      if (!ensureWorkbook()) return;
       saveCurrentSheetToWorkbook();
       let idx = workbook.SheetNames.length + 1;
       let name = `Sheet${idx}`;
@@ -979,6 +1083,7 @@
       }
       const ws = XLSX.utils.aoa_to_sheet(Array.from({ length: 10 }, () => Array(6).fill("")));
       XLSX.utils.book_append_sheet(workbook, ws, name);
+      sheetNames = workbook.SheetNames.slice();
       loadSheet(name);
       updateStatus(`Added tab "${name}".`);
     }
@@ -986,6 +1091,7 @@
     document.getElementById("fileInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (!ensureWorkbook()) return;
 
       document.getElementById("fileNameInput").value =
         file.name.replace(/\.[^/.]+$/, "") + "_edited.xlsx";
@@ -1006,6 +1112,7 @@
             return;
           }
 
+          sheetNames = workbook.SheetNames.slice();
           loadSheet(workbook.SheetNames[0]);
           updateStatus(`Loaded "${file.name}" (${workbook.SheetNames.length} sheet(s)).`);
         } catch (err) {
@@ -1015,7 +1122,6 @@
       reader.readAsArrayBuffer(file);
     });
 
-    // Extracts ALL cells across both !ref and every cell key so no rows/columns are missed
     function extractFullGrid(ws) {
       let maxR = 0;
       let maxC = 0;
@@ -1064,12 +1170,17 @@
     function renderTabs() {
       const tabsContainer = document.getElementById("sheetTabs");
       tabsContainer.innerHTML = "";
-      workbook.SheetNames.forEach((name) => {
+      const names = workbook && workbook.SheetNames ? workbook.SheetNames : sheetNames;
+      names.forEach((name) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "tab" + (name === currentSheetName ? " active" : "");
+        btn.setAttribute("role", "tab");
+        const isActive = name === currentSheetName;
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.className = "tab" + (isActive ? " active" : "");
         btn.textContent = name;
         btn.onclick = () => {
+          if (!ensureWorkbook()) return;
           saveCurrentSheetToWorkbook();
           loadSheet(name);
         };
@@ -1180,7 +1291,6 @@
       if (typeof raw !== "string") return raw;
       const trimmed = raw.trim();
       if (trimmed === "") return "";
-      // Keep leading-zero strings (like IDs or phone numbers) as text
       if (/^0\d+$/.test(trimmed)) return trimmed;
       if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed);
       return raw;
@@ -1193,6 +1303,7 @@
     }
 
     function exportXLSX() {
+      if (!ensureWorkbook()) return;
       saveCurrentSheetToWorkbook();
       let fileName = document.getElementById("fileNameInput").value.trim() || "workbook.xlsx";
       if (!fileName.toLowerCase().endsWith(".xlsx")) fileName += ".xlsx";

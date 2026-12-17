@@ -3,28 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Full XLSX Editor (Single File)</title>
+  <title>Full XLSX &amp; Spreadsheet Editor — Free Client-Side Tool | OryoHub</title>
+  <meta name="description" content="Open, edit, filter, add sheets, rows, and columns, and export XLSX spreadsheets locally in your browser on OryoHub with zero server uploads." />
+  <meta name="keywords" content="xlsx editor, online spreadsheet editor, edit xlsx csv online, sheetjs editor, client-side excel editor, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/xlsx-editor/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:url" content="https://oryohub.com/tools/xlsx-editor/" />
+  <meta property="og:title" content="Full XLSX &amp; Spreadsheet Editor — OryoHub" />
+  <meta property="og:description" content="Edit XLSX, CSV, ODS, and XLS files locally in your browser with multi-sheet tabs, row filtering, and instant XLSX export." />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Full XLSX &amp; Spreadsheet Editor — OryoHub" />
+  <meta name="twitter:description" content="Edit spreadsheets locally in your browser with zero server uploads." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Brand Icons -->
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/icon.png" />
+
+  <!-- Google AdSense Global Script (Uncomment after AdSense approval)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+  -->
+
+  <!-- JSON-LD Structured Data for SEO, AEO & GEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Full XLSX & Spreadsheet Editor — OryoHub",
+          "url": "https://oryohub.com/tools/xlsx-editor/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
+          "description": "Free client-side XLSX and spreadsheet editor supporting multi-sheet tabs, adding/removing rows and columns, row filtering, and XLSX export.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "OryoHub",
+            "url": "https://oryohub.com"
+          }
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Use the Full XLSX Editor on OryoHub",
+          "description": "Create or open a spreadsheet, edit cells and sheets, and download an XLSX file in four steps.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Open a File or Start a New Sheet",
+              "text": "Click Open XLSX / CSV to load an existing spreadsheet, or start right away in the blank workbook or click New Sheet."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Edit Cells, Sheets, Rows, and Columns",
+              "text": "Click any cell to edit values directly, switch or add sheet tabs with + Tab, and adjust size with + Row, + Col, - Row, or - Col."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Filter Rows as Needed",
+              "text": "Type into the Filter rows box to narrow down visible rows while editing."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Set File Name and Download XLSX",
+              "text": "Enter your desired output file name and click Download XLSX to save your updated workbook locally."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my spreadsheet files uploaded to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Opening, editing, filtering, and exporting XLSX or CSV files happen 100% locally in your browser with zero server uploads."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which spreadsheet file formats can I open?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can open .xlsx, .xls, .csv, and .ods files and export your changes as a downloadable .xlsx workbook."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are leading zeros preserved when exporting numbers like IDs or phone numbers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Values starting with a leading zero followed by digits are kept as text strings so leading zeros are not dropped during export."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #cbd5e1;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --text: #0f172a;
-      --muted: #64748b;
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
       --header-bg: #f1f5f9;
       --focus-bg: #f0fdfa;
+      --container-max: 1200px;
+      --header-height: 68px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link { display: inline-flex; align-items: center; flex-shrink: 0; }
+
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pill-btn:hover { background-color: #e2e8f0; }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main-wrap {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin-inline: auto;
+      padding: 24px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #f0fdfa;
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      margin-bottom: 8px;
+    }
+
+    h1 { margin: 0; font-size: 1.875rem; font-weight: 800; color: var(--text-primary); }
+    h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
+    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+    p { margin: 0; }
+
+    .subtitle { font-size: 0.875rem; color: var(--text-muted); margin-top: 4px; }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+    }
+
+    /* Spreadsheet Workbench */
+    .editor-shell {
+      background: var(--bg-surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
 
     .toolbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -32,31 +327,71 @@
       justify-content: space-between;
     }
 
-    .toolbar-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .brand { font-weight: 700; font-size: 1.05rem; color: var(--primary); margin-right: 8px; }
-
-    button, .file-label, input[type="text"].ctrl {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 500;
+    .toolbar-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
-    button, .file-label { cursor: pointer; transition: background 0.15s ease; }
-    button:hover, .file-label:hover { background: var(--header-bg); }
-    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    button.primary:hover { background: var(--primary-hover); }
-    button.danger { color: #b91c1c; border-color: #fecaca; }
-    button.danger:hover { background: #fef2f2; }
-    input[type="file"] { display: none; }
+    .tool-btn,
+    .file-label,
+    input[type="text"].ctrl {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .tool-btn,
+    .file-label {
+      cursor: pointer;
+      transition: background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-btn:hover,
+    .file-label:hover {
+      background: var(--header-bg);
+    }
+
+    .tool-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .tool-btn.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .tool-btn.danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .tool-btn.danger:hover {
+      background: #fef2f2;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    input[type="text"].ctrl {
+      background: var(--bg-page);
+      cursor: text;
+    }
 
     .sheet-tabs {
       background: var(--header-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 6px 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 16px 0;
       display: flex;
       gap: 6px;
       overflow-x: auto;
@@ -64,28 +399,35 @@
     }
 
     .tab {
-      padding: 6px 12px;
+      padding: 7px 14px;
       border: 1px solid transparent;
       border-bottom: none;
-      border-radius: 6px 6px 0 0;
+      border-radius: 8px 8px 0 0;
       background: transparent;
       cursor: pointer;
       font-size: 0.84rem;
-      color: var(--muted);
+      font-weight: 500;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
+    .tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
     .tab.active {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--primary);
-      font-weight: 600;
+      background: var(--bg-surface);
+      border-color: var(--border-color);
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .grid-container {
-      flex: 1;
+      height: 460px;
+      max-height: 65vh;
       overflow: auto;
-      background: var(--surface);
+      background: var(--bg-surface);
     }
 
     table {
@@ -95,7 +437,7 @@
     }
 
     th, td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       min-width: 130px;
       height: 32px;
       padding: 4px 8px;
@@ -108,8 +450,8 @@
 
     th {
       background: var(--header-bg);
-      color: var(--muted);
-      font-weight: 600;
+      color: var(--text-muted);
+      font-weight: 700;
       text-align: center;
       position: sticky;
       top: 0;
@@ -126,9 +468,9 @@
 
     td.row-num {
       background: var(--header-bg);
-      color: var(--muted);
+      color: var(--text-muted);
       text-align: center;
-      font-weight: 500;
+      font-weight: 600;
       min-width: 54px;
       width: 54px;
       position: sticky;
@@ -138,7 +480,7 @@
     }
 
     td[contenteditable="true"]:focus {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--accent);
       outline-offset: -2px;
       background: var(--focus-bg);
       white-space: normal;
@@ -148,63 +490,305 @@
 
     .status-bar {
       background: var(--header-bg);
-      border-top: 1px solid var(--border);
-      padding: 6px 16px;
+      border-top: 1px solid var(--border-color);
+      padding: 8px 16px;
       font-size: 0.8rem;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--text-muted);
       display: flex;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
+
+    /* Reserved AdSense Boxes (Commented out in HTML until approved) */
+    .ad-slot {
+      width: 100%;
+      min-height: 90px;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 12px;
+      text-align: center;
+    }
+
+    /* How To Use Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    .step-box { border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 9999px;
+      background: var(--accent); color: #ffffff; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .step-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+
+    /* FAQ */
+    .faq-item { border-top: 1px solid #e2e8f0; padding: 14px 0; }
+    .faq-item:first-child { border-top: 0; }
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .faq-summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 24px; height: 24px; border-radius: 8px; background: #f1f5f9; color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+    }
+    details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-ans { margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Footer */
+    .site-footer { background-color: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 22px 0; margin-top: 8px; }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); }
+    .footer-icon { width: 28px; height: 28px; object-fit: contain; }
+    .footer-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 14px; font-size: 0.9rem; color: var(--text-secondary); overflow-x: auto; max-width: 100%; }
+    .footer-nav a { white-space: nowrap; color: inherit; text-decoration: none; }
+    .footer-nav a:hover { color: var(--text-primary); text-decoration: underline; }
+    .footer-copy { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .brand-logo { width: 154px; height: 40px; }
+      .header-badge { display: none; }
+      .footer-nav { gap: 10px; font-size: 0.78rem; }
+    }
   </style>
-  
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
 </head>
 <body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </a>
 
-  <div class="toolbar">
-    <div class="toolbar-group">
-      <span class="brand">XLSX Full Editor</span>
-      <label class="file-label">
-        Open XLSX / CSV
-        <input type="file" id="fileInput" accept=".xlsx, .xls, .csv, .ods" />
-      </label>
-      <button type="button" onclick="createNewWorkbook()">New Sheet</button>
-      <button type="button" onclick="addSheetTab()">+ Tab</button>
-      <button type="button" onclick="addRow()">+ Row</button>
-      <button type="button" onclick="addColumn()">+ Col</button>
-      <button type="button" class="danger" onclick="deleteLastRow()">- Row</button>
-      <button type="button" class="danger" onclick="deleteLastCol()">- Col</button>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="hero-row">
+      <div>
+        <div class="pill-tag">
+          <span style="width:6px;height:6px;border-radius:9999px;background:#0f766e;"></span>
+          Spreadsheet &amp; Data Utility
+        </div>
+        <h1>Full XLSX Editor</h1>
+        <p class="subtitle">
+          Open, edit, filter, add sheets, rows, and columns, and export XLSX files locally in your browser.
+        </p>
+      </div>
+
+      <button type="button" class="pill-btn" onclick="createNewWorkbook()">Reset Blank Sheet</button>
     </div>
 
-    <div class="toolbar-group">
-      <input type="text" id="searchInput" class="ctrl" placeholder="Filter rows..." oninput="renderGrid()" />
-      <input type="text" id="fileNameInput" class="ctrl" value="edited-workbook.xlsx" />
-      <button type="button" class="primary" onclick="exportXLSX()">Download XLSX</button>
+    <!-- AD BOX 1: Above Spreadsheet Workbench (Uncomment after Google AdSense approval)
+    <div class="ad-slot" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1111111111"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </div>
-  </div>
+    -->
 
-  <div class="sheet-tabs" id="sheetTabs"></div>
+    <section aria-label="Spreadsheet editor" class="editor-shell">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label class="file-label">
+            Open XLSX / CSV
+            <input type="file" id="fileInput" accept=".xlsx, .xls, .csv, .ods" />
+          </label>
+          <button type="button" class="tool-btn" onclick="createNewWorkbook()">New Sheet</button>
+          <button type="button" class="tool-btn" onclick="addSheetTab()">+ Tab</button>
+          <button type="button" class="tool-btn" onclick="addRow()">+ Row</button>
+          <button type="button" class="tool-btn" onclick="addColumn()">+ Col</button>
+          <button type="button" class="tool-btn danger" onclick="deleteLastRow()">- Row</button>
+          <button type="button" class="tool-btn danger" onclick="deleteLastCol()">- Col</button>
+        </div>
 
-  <div class="grid-container">
-    <table id="gridTable"></table>
-  </div>
+        <div class="toolbar-group">
+          <label for="searchInput" class="sr-only">Filter rows</label>
+          <input type="text" id="searchInput" class="ctrl" placeholder="Filter rows..." oninput="renderGrid()" />
+          <label for="fileNameInput" class="sr-only">Export file name</label>
+          <input type="text" id="fileNameInput" class="ctrl font-mono" value="edited-workbook.xlsx" />
+          <button type="button" class="tool-btn primary" onclick="exportXLSX()">Download XLSX</button>
+        </div>
+      </div>
 
-  <div class="status-bar">
-    <span id="statusText">Ready</span>
-    <span id="dimensionsText">0 rows × 0 cols</span>
-  </div>
+      <div class="sheet-tabs" id="sheetTabs" role="tablist" aria-label="Worksheet tabs"></div>
+
+      <div class="grid-container">
+        <table id="gridTable"></table>
+      </div>
+
+      <div class="status-bar font-mono">
+        <span id="statusText">Ready</span>
+        <span id="dimensionsText">0 rows × 0 cols</span>
+      </div>
+    </section>
+
+    <!-- AD BOX 2: Between Workbench and How-to-Use (Uncomment after Google AdSense approval)
+    <div class="ad-slot" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    -->
+
+    <section aria-labelledby="howToUseHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#0f766e;">Quick Guide</span>
+          <h2 id="howToUseHeading" style="margin-top:4px;">How to Use the Full XLSX Editor</h2>
+          <p class="subtitle">Create or load a spreadsheet, modify cells and tabs, filter rows, and export XLSX locally.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-box">
+          <span class="step-num font-mono">1</span>
+          <h3>Open or New Sheet</h3>
+          <p class="step-desc">Click <strong>Open XLSX / CSV</strong> to load a file, or start in the blank sheet / click <strong>New Sheet</strong>.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">2</span>
+          <h3>Edit Grid &amp; Tabs</h3>
+          <p class="step-desc">Click cells to edit text or numbers, add tabs with <strong>+ Tab</strong>, and resize using <strong>+ Row</strong>, <strong>+ Col</strong>, <strong>- Row</strong>, or <strong>- Col</strong>.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">3</span>
+          <h3>Filter Matching Rows</h3>
+          <p class="step-desc">Enter a keyword in <strong>Filter rows...</strong> to quickly locate and update matching rows.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">4</span>
+          <h3>Download XLSX</h3>
+          <p class="step-desc">Set your output filename and click <strong>Download XLSX</strong> to export your workbook locally.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faqHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#0f766e;">Help &amp; Spreadsheet Reference</span>
+          <h2 id="faqHeading" style="margin-top:4px;">Frequently Asked Questions</h2>
+          <p class="subtitle">Expand any question below for details on privacy, supported formats, and cell values.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>1. Are my spreadsheet files uploaded to any server?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            No. All file parsing, cell editing, sheet switching, filtering, and XLSX generation run <strong>100% locally in your browser</strong> with zero server uploads.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>2. Which spreadsheet file formats can I open and export?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            You can open <strong>.xlsx</strong>, <strong>.xls</strong>, <strong>.csv</strong>, and <strong>.ods</strong> files and download your edited workbook as an <strong>.xlsx</strong> file.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>3. Are leading zeros kept on IDs or phone numbers?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            Yes. Values starting with a leading zero followed by digits (such as <code>03001234567</code> or codes) stay preserved as text strings rather than being stripped to plain numbers.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
+    </div>
+  </footer>
 
   <script>
     let workbook = null;
     let currentSheetName = "";
     let gridData = []; // 2D array of display strings/values
+
+    (function initYear() {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
 
     window.onload = () => createNewWorkbook();
 
@@ -453,6 +1037,18 @@
     function updateStatus(msg) {
       document.getElementById("statusText").textContent = msg;
     }
+  </script>
+
+  <!-- Deferred GTM so it does not block initial rendering -->
+  <script>
+    window.addEventListener("load", function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV";
+      document.head.appendChild(s);
+    });
   </script>
 </body>
 </html>

@@ -1,22 +1,69 @@
+
+Conversation with Gemini
+bro this is my site now i want to upgrade my privacy policy page so give me updated that page
+
+Your HTML file is ready
+
+HTML icon
+privacy-policy
+ HTML 
+Here’s what I upgraded in pages/privacy-policy.html to match your current site:
+
+Updated Tool List (24+ Tools): Replaced the old "18+ tools" wording and added your newer utilities—separating local browser/client-side tools (PDF Editor, PDF to Word, Word/XLSX Editors, Video Compressor, Image Compressor, PNG to SVG Vectorizer, Name Generator, AI Resume Builder, etc.) from external API/query tools (Currency Converter, Website Speed Checker, YouTube Thumbnail Downloader, Grammar Checker, Plagiarism Checker, AI Caption Builder).   
+version--0.1-main.zip
+
+Fixed Stylesheet Path & SEO/Performance Polish: Switched the broken ../assets/css/style.css link to your actual stylesheet ../assets/css/main.css, added Open Graph meta tags, font preconnects, aria-label/aria-current accessibility attributes, and a commented-out Google Tag Manager (GTM-K94ZNMXV) block ready to uncomment.   
+version--0.1-main.zip
+
+Added "At a Glance" Summary & New Legal Sections: Added a quick summary box for readers, plus dedicated sections for Browser Local Storage & Session Data, Third-Party Links, and expanded GDPR, UK GDPR & CCPA/CPRA rights, with the date updated to December 18, 2026.
+
+Drop this straight into pages/privacy-policy.html to replace the existing file.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy – OryoHub</title>
-    <meta name="description" content="Read OryoHub's Privacy Policy to learn how we handle browser-based file processing, cookies, Google AdSense advertising, and user privacy on oryohub.com.">
+    <meta name="description" content="Read OryoHub's Privacy Policy to learn how we handle browser-based file processing, cookies, Google AdSense advertising, GDPR/CCPA rights, and user privacy on oryohub.com.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://oryohub.com/pages/privacy-policy.html">
     <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
 
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:title" content="Privacy Policy – OryoHub">
+    <meta property="og:description" content="Learn how OryoHub protects your privacy with client-side browser processing, transparent cookie disclosures, and GDPR/CCPA compliance.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oryohub.com/pages/privacy-policy.html">
+    <meta property="og:image" content="https://oryohub.com/assets/images/og-banner.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Global Stylesheet -->
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google Tag Manager (Uncomment when active)
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K94ZNMXV');</script>
+    End Google Tag Manager -->
 
     <script>
         tailwind.config = {
@@ -43,15 +90,15 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center group">
+            <a href="/" class="flex items-center group" aria-label="OryoHub Home">
                 <img src="../assets/images/logo.svg" alt="OryoHub Logo" class="h-10 w-auto object-contain">
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
                 <a href="/" class="hover:text-brand-600 transition">Home</a>
                 <a href="about.html" class="hover:text-brand-600 transition">About</a>
                 <a href="contact.html" class="hover:text-brand-600 transition">Contact</a>
-                <a href="privacy-policy.html" class="text-brand-600 font-semibold">Privacy Policy</a>
+                <a href="privacy-policy.html" class="text-brand-600 font-semibold" aria-current="page">Privacy Policy</a>
                 <a href="terms.html" class="hover:text-brand-600 transition">Terms</a>
             </nav>
 
@@ -69,98 +116,143 @@
             <!-- Page Header -->
             <div class="border-b border-slate-200 pb-6 mb-8">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 mb-3">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Privacy & Data Protection
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Privacy &amp; Data Protection
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
                     Privacy Policy
                 </h1>
                 <p class="text-sm text-slate-500">
-                    Last Updated: November 28, 2026 • Domain: <span class="font-medium text-slate-700">oryohub.com</span>
+                    Last Updated: December 18, 2026 &bull; Domain: <span class="font-medium text-slate-700">oryohub.com</span>
                 </p>
+            </div>
+
+            <!-- Quick Privacy Summary Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-brand-600"></i> At a Glance
+                </h2>
+                <ul class="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>No account required</strong> to access our free tools.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Client-side processing</strong> keeps your files in your browser.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>No selling of data</strong>—we never sell your personal info.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Ad-supported</strong> with transparent cookie opt-out controls.</span>
+                    </li>
+                </ul>
             </div>
 
             <!-- Sections -->
             <div class="space-y-8 text-sm sm:text-base text-slate-600 leading-relaxed">
 
-                <section>
+                <section id="overview">
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">1. Overview</h2>
                     <p>
-                        At <strong>OryoHub</strong> (<a href="https://oryohub.com/" class="text-brand-600 hover:underline">https://oryohub.com/</a>), your privacy is a core priority. This Privacy Policy explains what information is collected when you visit our website, how our online tools process your inputs, and how third-party services such as Google AdSense and analytics operate on our platform.
+                        At <strong>OryoHub</strong> (<a href="https://oryohub.com/" class="text-brand-600 hover:underline">https://oryohub.com/</a>), your privacy is a core priority. This Privacy Policy explains what information is collected when you visit our website, how our suite of 24+ online utilities processes your files and inputs, how browser storage and cookies work, and how third-party services such as Google AdSense and analytics operate on our platform.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">2. Client-Side Tool Processing (Your Files & Inputs)</h2>
+                <section id="tool-processing">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">2. Client-Side Tool Processing (Your Files &amp; Inputs)</h2>
                     <p class="mb-3">
-                        OryoHub is designed around a privacy-first architecture:
+                        OryoHub is built around a privacy-first, client-side architecture. Depending on the utility you use, data is handled in one of two ways:
                     </p>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>Local Browser Execution:</strong> Tools such as our BMI Calculator, Age Calculator, Loan Calculator, Salary Calculator, Image to PDF Converter, Unit Converter, Password Generator, QR Code Generator, and Invoice Generator run directly inside your web browser using JavaScript. Your numbers, images, and generated passwords are not uploaded to or stored on OryoHub servers.</li>
-                        <li><strong>External API Tools:</strong> Certain tools—such as Currency Converter, Website Speed Checker, YouTube Thumbnail Downloader, and future AI-powered tools—may transmit only the specific query, URL, or text prompt you submit to trusted third-party APIs to retrieve live results. We do not permanently archive your submissions.</li>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>
+                            <strong>Local Browser Execution:</strong> Tools including our <em>PDF Editor, PDF to Word Converter, Word Editor, XLSX Editor, Image to PDF Converter, Image Compressor, Video Compressor, PNG to SVG Vectorizer, Age Calculator, BMI Calculator, Loan Calculator, Salary Calculator, Unit Converter, Password Generator, QR Code Generator, Name Generator, Invoice Generator, and AI Resume Builder</em> process your documents, images, videos, spreadsheets, and calculations directly inside your web browser using JavaScript/WebAssembly. Your uploaded files and generated outputs are <strong>not uploaded to or stored on OryoHub servers</strong>.
+                        </li>
+                        <li>
+                            <strong>External API &amp; Query-Based Tools:</strong> Certain utilities—such as the <em>Currency Converter, Website Speed Checker, YouTube Thumbnail Downloader, Grammar Checker, Plagiarism Checker, and AI Caption Builder</em>—may transmit only the specific query, URL, or text snippet you submit to third-party APIs or external endpoints solely to fetch live results. We do not permanently archive or log your submissions.
+                        </li>
                     </ul>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">3. Information We Automatically Collect</h2>
+                <section id="local-storage">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">3. Browser Local Storage &amp; Session Data</h2>
+                    <p>
+                        Some tools may temporarily use your browser's <code class="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded text-xs font-mono">localStorage</code> or <code class="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded text-xs font-mono">sessionStorage</code> to preserve your preferences or unsaved drafts (for example, invoice items, resume drafts, or tool settings) so you do not lose work if you refresh the page. This data remains strictly on your device and can be cleared at any time through your browser settings.
+                    </p>
+                </section>
+
+                <section id="auto-collected">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">4. Information We Automatically Collect</h2>
                     <p class="mb-3">
-                        Like most websites, our hosting provider (GitHub Pages) and analytics tools may automatically collect standard non-personally identifiable log data when you visit OryoHub, including:
+                        Like most websites, our static hosting provider (GitHub Pages) and analytics services may automatically collect standard, non-personally identifiable log data when you visit OryoHub, including:
                     </p>
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Browser type, device category, operating system, and screen resolution.</li>
-                        <li>Referring website URLs, pages visited, and time spent on each tool.</li>
+                        <li>Browser type and version, device category, operating system, and screen resolution.</li>
+                        <li>Referring website URLs, pages visited, interaction events, and approximate time spent on each tool.</li>
                         <li>Anonymized IP address and general geographic region (country/city level).</li>
                     </ul>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">4. Cookies & Google AdSense Advertising</h2>
+                <section id="cookies-adsense">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">5. Cookies, Analytics &amp; Google AdSense Advertising</h2>
                     <p class="mb-3">
-                        To keep all 18+ tools completely free for users worldwide, OryoHub uses third-party advertising networks, including <strong>Google AdSense</strong>:
+                        To keep all tools completely free for users worldwide, OryoHub uses (or may use) analytics tools (such as Google Tag Manager / Google Analytics) and third-party advertising networks, including <strong>Google AdSense</strong>:
                     </p>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's prior visits to OryoHub or other websites on the internet.</li>
-                        <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to OryoHub and/or other sites across the web.</li>
-                        <li>You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">www.aboutads.info</a>.</li>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) and similar technologies to serve ads based on a user's prior visits to OryoHub or other websites on the internet.</li>
+                        <li>Google's use of advertising cookies enables it and its partners to serve personalized ads to users based on their visit to OryoHub and/or other sites across the web.</li>
+                        <li>You can opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">www.aboutads.info</a>.</li>
+                        <li>You may also disable or delete cookies directly in your browser settings. Note that disabling cookies may affect how certain third-party services or saved preferences behave.</li>
                     </ul>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">5. Contact Form & Voluntary Information</h2>
+                <section id="contact-form">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">6. Contact Form &amp; Voluntary Information</h2>
                     <p>
-                        We do not require account registration to use OryoHub. If you choose to contact us via email or our <a href="contact.html" class="text-brand-600 hover:underline">Contact Page</a>, we will use your name, email address, and message solely to respond to your inquiry or bug report, and we will never sell or rent your contact details to third parties.
+                        We do not require account registration to use OryoHub. If you choose to reach out via email or our <a href="contact.html" class="text-brand-600 hover:underline">Contact Page</a>, we will use your name, email address, and message solely to respond to your inquiry, feedback, or bug report. We never sell, rent, or trade your contact details to third parties.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">6. GDPR & CCPA Privacy Rights</h2>
+                <section id="third-party-links">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">7. Third-Party Links</h2>
+                    <p>
+                        Our website may contain links to external sites, CDN libraries, or partner subdomains (such as <span class="font-medium text-slate-700">govgigz.oryohub.com</span> or external API documentation). We are not responsible for the privacy practices or content of third-party websites outside our control and encourage you to review their respective privacy policies.
+                    </p>
+                </section>
+
+                <section id="privacy-rights">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">8. Your Privacy Rights (GDPR, UK GDPR &amp; CCPA/CPRA)</h2>
                     <p class="mb-3">
                         Depending on your location (including the European Economic Area, United Kingdom, or California), you have the right to:
                     </p>
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Request access to, correction of, or deletion of any personal information you have voluntarily shared with us.</li>
-                        <li>Disable or clear browser cookies through your browser settings at any time.</li>
-                        <li>Opt out of personalized ad tracking via your browser or Google's ad consent controls.</li>
+                        <li>Request access to, correction of, or deletion of any personal information you have voluntarily provided to us.</li>
+                        <li>Object to or restrict certain processing activities, including personalized ad tracking.</li>
+                        <li>Disable or clear browser cookies and local storage data at any time.</li>
+                        <li>Exercise non-discrimination rights under CCPA/CPRA for making a privacy request. (OryoHub does <strong>not</strong> sell personal information.)</li>
                     </ul>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">7. Children's Information</h2>
+                <section id="children">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">9. Children's Information</h2>
                     <p>
-                        OryoHub is a general-audience utility website and does not knowingly collect any personally identifiable information from children under the age of 13. If you believe a child has submitted personal details through our contact channels, please notify us immediately so we can remove the record.
+                        OryoHub is a general-audience utility website and does not knowingly collect personally identifiable information from children under the age of 13. If you believe a child has submitted personal details through our contact channels, please notify us promptly so we can delete that record.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">8. Updates to This Policy</h2>
+                <section id="updates">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">10. Changes to This Privacy Policy</h2>
                     <p>
-                        We may revise this Privacy Policy periodically as we launch new tools or integrate updated analytics and advertising services. Any updates will be published on this page with an updated revision date.
+                        We may revise this Privacy Policy periodically as we launch new tools, update existing utilities, or integrate new analytics and advertising services. Any updates will be published on this page with a revised &ldquo;Last Updated&rdquo; date.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">9. Contact Us</h2>
+                <section id="contact-us">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">11. Contact Us</h2>
                     <p>
-                        For any privacy-related questions or requests, please get in touch via our <a href="contact.html" class="text-brand-600 font-medium hover:underline">Contact Page</a>.
+                        If you have any questions, concerns, or privacy requests regarding this Privacy Policy or our data practices, please reach out via our <a href="contact.html" class="text-brand-600 font-medium hover:underline">Contact Page</a>.
                     </p>
                 </section>
 
@@ -172,14 +264,14 @@
     <footer class="bg-white border-t border-slate-200 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <a href="/" class="flex items-center">
+                <a href="/" class="flex items-center" aria-label="OryoHub Home">
                     <img src="../assets/images/logo.svg" alt="OryoHub Logo" class="h-8 w-auto object-contain">
                 </a>
 
                 <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-500">
                     <a href="about.html" class="hover:text-brand-600 transition">About Us</a>
                     <a href="contact.html" class="hover:text-brand-600 transition">Contact</a>
-                    <a href="privacy-policy.html" class="text-brand-600 font-medium">Privacy Policy</a>
+                    <a href="privacy-policy.html" class="text-brand-600 font-medium" aria-current="page">Privacy Policy</a>
                     <a href="terms.html" class="hover:text-brand-600 transition">Terms of Service</a>
                 </div>
 

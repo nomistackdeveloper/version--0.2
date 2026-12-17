@@ -4,19 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Service – OryoHub</title>
-    <meta name="description" content="Read the Terms of Service governing your use of OryoHub.com and its free online calculators, converters, generators, checkers, and AI tools.">
+    <meta name="description" content="Read the Terms of Service governing your use of OryoHub.com and its 24+ free browser-based calculators, converters, editors, generators, checkers, and AI tools.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://oryohub.com/pages/terms.html">
     <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
 
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:title" content="Terms of Service – OryoHub">
+    <meta property="og:description" content="Terms and conditions for using OryoHub's free client-side web utilities, file editors, calculators, and AI-assisted tools.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oryohub.com/pages/terms.html">
+    <meta property="og:image" content="https://oryohub.com/assets/images/og-banner.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Global Stylesheet -->
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google Tag Manager (Uncomment when active)
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K94ZNMXV');</script>
+    End Google Tag Manager -->
 
     <script>
         tailwind.config = {
@@ -43,16 +60,16 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center group">
+            <a href="/" class="flex items-center group" aria-label="OryoHub Home">
                 <img src="../assets/images/logo.svg" alt="OryoHub Logo" class="h-10 w-auto object-contain">
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
                 <a href="/" class="hover:text-brand-600 transition">Home</a>
                 <a href="about.html" class="hover:text-brand-600 transition">About</a>
                 <a href="contact.html" class="hover:text-brand-600 transition">Contact</a>
                 <a href="privacy-policy.html" class="hover:text-brand-600 transition">Privacy Policy</a>
-                <a href="terms.html" class="text-brand-600 font-semibold">Terms</a>
+                <a href="terms.html" class="text-brand-600 font-semibold" aria-current="page">Terms</a>
             </nav>
 
             <a href="/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-lg border border-brand-100 transition">
@@ -65,7 +82,7 @@
     <!-- Main Legal Content -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
-            
+
             <!-- Page Header -->
             <div class="border-b border-slate-200 pb-6 mb-8">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100 mb-3">
@@ -75,80 +92,121 @@
                     Terms of Service
                 </h1>
                 <p class="text-sm text-slate-500">
-                    Last Updated: November 28, 2026 • Domain: <span class="font-medium text-slate-700">oryohub.com</span>
+                    Last Updated: December 18, 2026 &bull; Domain: <span class="font-medium text-slate-700">oryohub.com</span>
                 </p>
+            </div>
+
+            <!-- Quick Summary Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-brand-600"></i> Key Takeaways
+                </h2>
+                <ul class="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Free for personal &amp; commercial use</strong> without registration.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>You own your files</strong>—most tools run locally in your browser.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Informational outputs</strong>—verify financial, health &amp; AI results.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Fair use required</strong>—no scraping, abuse, or unlawful content.</span>
+                    </li>
+                </ul>
             </div>
 
             <!-- Sections -->
             <div class="space-y-8 text-sm sm:text-base text-slate-600 leading-relaxed">
 
-                <section>
+                <section id="acceptance">
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">1. Acceptance of Terms</h2>
                     <p>
-                        By accessing or using <strong>OryoHub</strong> (<a href="https://oryohub.com/" class="text-brand-600 hover:underline">https://oryohub.com/</a>), including all calculators, file converters, generators, checkers, and upcoming AI-powered utilities (collectively, the "Services"), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of the website.
+                        By accessing or using <strong>OryoHub</strong> (<a href="https://oryohub.com/" class="text-brand-600 hover:underline">https://oryohub.com/</a>) and its subdomains, including all 24+ calculators, document and media editors, file converters, generators, checkers, and AI-powered utilities (collectively, the &ldquo;Services&rdquo;), you agree to be bound by these Terms of Service and our <a href="privacy-policy.html" class="text-brand-600 hover:underline">Privacy Policy</a>. If you do not agree with any part of these terms, please discontinue use of the website.
                     </p>
                 </section>
 
-                <section>
+                <section id="permitted-use">
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">2. Permitted Use of Tools</h2>
                     <p class="mb-3">
-                        OryoHub provides free browser-based productivity utilities for personal, educational, and commercial workflows. When using our Services, you agree that you will not:
+                        OryoHub provides free browser-based productivity utilities for personal, educational, and commercial workflows. When using our Services, you agree that you will <strong>not</strong>:
                     </p>
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Use automated scrapers, bots, or scripts to overload or disrupt our web infrastructure or third-party APIs.</li>
-                        <li>Process, convert, or distribute unlawful, infringing, defamatory, or malicious content through any tool.</li>
-                        <li>Attempt to reverse-engineer, bypass security limits, or misrepresent OryoHub tools as your own proprietary software.</li>
+                        <li>Use automated scrapers, bots, or scripts to overload, disrupt, or circumvent rate limits on our web infrastructure or third-party APIs.</li>
+                        <li>Process, edit, convert, or distribute unlawful, infringing, defamatory, harmful, or malicious content through any tool.</li>
+                        <li>Attempt to reverse-engineer, bypass security controls, inject malicious code, or misrepresent OryoHub tools as your own proprietary software.</li>
+                        <li>Download or redistribute copyrighted third-party media (such as thumbnails or documents) without authorization from the respective rights holder.</li>
                     </ul>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">3. Accuracy & Informational Disclaimer</h2>
+                <section id="accuracy-disclaimer">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">3. Accuracy &amp; Informational Disclaimer</h2>
                     <p class="mb-3">
-                        All tools on OryoHub are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis without warranties of any kind, express or implied. Specifically:
+                        All tools on OryoHub are provided on an <strong>&ldquo;as is&rdquo;</strong> and <strong>&ldquo;as available&rdquo;</strong> basis without warranties of any kind, express or implied. Specifically:
                     </p>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>Health & Financial Calculators:</strong> Results from the BMI Calculator, Loan Calculator, Salary Calculator, and Currency Converter are for general informational estimates only and do not constitute medical, tax, investment, or legal advice.</li>
-                        <li><strong>Checkers & AI Tools:</strong> Outputs from Plagiarism, Grammar, Website Speed, and AI-assisted builders should be independently reviewed before academic, legal, or commercial submission.</li>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Health &amp; Financial Calculators:</strong> Results from the <em>BMI Calculator, Age Calculator, Loan Calculator, Salary Calculator, Unit Converter, and Currency Converter</em> are for general informational estimates only and do not constitute medical, tax, financial, investment, or legal advice.</li>
+                        <li><strong>Checkers &amp; AI-Assisted Tools:</strong> Outputs from the <em>Plagiarism Checker, Grammar Checker, Website Speed Checker, AI Resume Builder, and AI Caption Builder</em> may contain inaccuracies and should be independently reviewed before academic, legal, or commercial submission.</li>
+                        <li><strong>File Editors &amp; Converters:</strong> Always keep backup copies of your original documents, images, videos, and spreadsheets before editing, compressing, or converting them with online tools.</li>
                     </ul>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">4. User Files & Browser-Side Processing</h2>
+                <section id="user-files">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">4. User Files &amp; Browser-Side Processing</h2>
                     <p>
-                        Many OryoHub tools (such as Image to PDF, QR Code Generator, and Password Generator) execute directly within your local web browser. You retain full ownership and responsibility for any text, images, documents, or URLs you input into our tools. You confirm that you hold the necessary rights to process any files or media you use.
+                        Most OryoHub utilities (including our <em>PDF Editor, PDF to Word Converter, Word Editor, XLSX Editor, Image to PDF, Image Compressor, Video Compressor, PNG to SVG Vectorizer, Invoice Generator, QR Code Generator, and Password Generator</em>) execute directly within your local web browser. You retain full ownership of and responsibility for any text, images, videos, documents, spreadsheets, or URLs you input, and you confirm that you hold the necessary rights to process them.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">5. Intellectual Property</h2>
+                <section id="availability">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">5. Service Availability &amp; Modifications</h2>
                     <p>
-                        The OryoHub name, interlocking emblem logo, page layouts, custom code, and original text are the intellectual property of OryoHub.com and are protected under applicable copyright and trademark laws.
+                        We strive to keep OryoHub fast and reliable, but we do not guarantee uninterrupted or error-free operation. We reserve the right to update, modify, suspend, or discontinue any tool, feature, or third-party API integration at any time without prior notice.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">6. Third-Party Links & Advertising</h2>
+                <section id="intellectual-property">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">6. Intellectual Property</h2>
                     <p>
-                        OryoHub may display advertisements (such as Google AdSense) and include links to external websites or APIs. We do not endorse or assume responsibility for the content, privacy policies, or practices of any third-party websites or advertisers.
+                        The OryoHub name, logo, page layouts, user interface design, custom source code, and original written content are the intellectual property of OryoHub.com and are protected under applicable copyright and trademark laws. Open-source libraries used within individual tools remain subject to their respective licenses.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">7. Limitation of Liability</h2>
+                <section id="third-party">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">7. Third-Party Links, APIs &amp; Advertising</h2>
                     <p>
-                        To the fullest extent permitted by applicable law, OryoHub and its creators shall not be liable for any direct, indirect, incidental, or consequential damages—including data loss, calculation errors, or business interruption—arising from your use of or inability to use the Services.
+                        OryoHub may display advertisements (such as <strong>Google AdSense</strong>) and include links to external websites, partner subdomains (such as <span class="font-medium text-slate-700">govgigz.oryohub.com</span>), or third-party APIs. We do not endorse or assume responsibility for the content, availability, privacy policies, or practices of any third-party websites, services, or advertisers.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">8. Changes to These Terms</h2>
+                <section id="liability">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">8. Limitation of Liability</h2>
                     <p>
-                        We reserve the right to update or modify these Terms of Service at any time as new tools and features are added to OryoHub. Changes take effect immediately upon posting on this page with an updated revision date.
+                        To the fullest extent permitted by applicable law, OryoHub and its creators shall not be liable for any direct, indirect, incidental, special, or consequential damages—including data loss, corrupted files, calculation errors, or business interruption—arising from your use of or inability to use the Services.
                     </p>
                 </section>
 
-                <section>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">9. Contact Us</h2>
+                <section id="indemnification">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">9. Indemnification</h2>
+                    <p>
+                        You agree to indemnify and hold harmless OryoHub and its operators from any claims, liabilities, damages, or expenses arising out of your violation of these Terms of Service or your misuse of any tool or third-party content processed through the Services.
+                    </p>
+                </section>
+
+                <section id="updates">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">10. Changes to These Terms</h2>
+                    <p>
+                        We reserve the right to update or revise these Terms of Service periodically as new tools and features are added to OryoHub. Changes take effect immediately upon posting on this page with an updated &ldquo;Last Updated&rdquo; date. Your continued use of the Services after changes are posted constitutes acceptance of the revised terms.
+                    </p>
+                </section>
+
+                <section id="contact">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">11. Contact Us</h2>
                     <p>
                         If you have questions regarding these Terms of Service, please reach out through our <a href="contact.html" class="text-brand-600 font-medium hover:underline">Contact Page</a>.
                     </p>
@@ -162,7 +220,7 @@
     <footer class="bg-white border-t border-slate-200 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <a href="/" class="flex items-center">
+                <a href="/" class="flex items-center" aria-label="OryoHub Home">
                     <img src="../assets/images/logo.svg" alt="OryoHub Logo" class="h-8 w-auto object-contain">
                 </a>
 
@@ -170,7 +228,7 @@
                     <a href="about.html" class="hover:text-brand-600 transition">About Us</a>
                     <a href="contact.html" class="hover:text-brand-600 transition">Contact</a>
                     <a href="privacy-policy.html" class="hover:text-brand-600 transition">Privacy Policy</a>
-                    <a href="terms.html" class="text-brand-600 font-medium">Terms of Service</a>
+                    <a href="terms.html" class="text-brand-600 font-medium" aria-current="page">Terms of Service</a>
                 </div>
 
                 <p class="text-xs text-slate-400">

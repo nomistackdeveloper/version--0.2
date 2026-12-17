@@ -3,42 +3,599 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PNG to SVG Vectorizer Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script>
-    // Configure Tailwind CSS with Inter & JetBrains Mono fonts and class-based dark mode
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+  <title>PNG to SVG Vectorizer — Free Client-Side Image Vector Converter | OryoHub</title>
+  <meta name="description" content="Convert PNG images to scalable SVG vectors locally in your browser on OryoHub with color palette controls, smoothing, path simplification, live comparison slider, and zero server uploads." />
+  <meta name="keywords" content="png to svg vectorizer, png to svg converter, image to svg, vectorize png online, color quantization, client-side svg generator, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/png-to-svg-vectorizer/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:url" content="https://oryohub.com/tools/png-to-svg-vectorizer/" />
+  <meta property="og:title" content="PNG to SVG Vectorizer — Free Client-Side SVG Converter | OryoHub" />
+  <meta property="og:description" content="Trace and vectorize PNG images into clean SVG paths or blocks locally in your browser with zero uploads." />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PNG to SVG Vectorizer — OryoHub" />
+  <meta name="twitter:description" content="Convert PNG images to SVG vectors locally in your browser with zero server uploads." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Brand Icons -->
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/icon.png" />
+
+  <!-- Google AdSense Global Script (Uncomment after AdSense approval)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+  -->
+
+  <!-- JSON-LD Structured Data for SEO, AEO & GEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "PNG to SVG Vectorizer — OryoHub",
+          "url": "https://oryohub.com/tools/png-to-svg-vectorizer/",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
+          "description": "Free client-side PNG to SVG vectorizer using HTML5 Canvas pixel sampling, color quantization, contour path tracing, and path simplification.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
           },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              300: '#a5b4fc',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
-            }
+          "publisher": {
+            "@type": "Organization",
+            "name": "OryoHub",
+            "url": "https://oryohub.com"
           }
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Use the PNG to SVG Vectorizer on OryoHub",
+          "description": "Convert a PNG image into a scalable SVG file in four quick steps.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Upload a PNG or Load the Sample",
+              "text": "Drag and drop a PNG file or click the upload box to choose one, or click Try Sample PNG to test immediately."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Adjust Color Palette and Tracing Controls",
+              "text": "Tune Color Palette count, Detail & Smoothing, Path Simplification, Tracing Resolution, transparency handling, and Smooth Contours or Pixel/Grid Blocks."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Inspect with the Comparison Slider or Split View",
+              "text": "Compare the original PNG against the generated SVG using the interactive slider, split view, or SVG-only preview with zoom controls."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Copy Markup or Download the SVG",
+              "text": "Click Download SVG File or Export .svg to save your vector file, or Copy SVG to copy the markup directly."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my PNG images uploaded to a server during vectorization?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All pixel sampling, color quantization, contour tracing, and SVG generation run 100% locally in your web browser with zero server uploads."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which PNG images vectorize best with this tool?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Icons, logos, badges, flat illustrations, and graphics with defined edges and distinct colors vectorize cleanly, whereas high-detail photographic gradients produce many shapes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between Smooth Contours and Pixel/Grid Blocks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Smooth Contours traces color boundaries into SVG path elements with optional curve smoothing and path simplification, while Pixel/Grid Blocks merges horizontal runs of matching cells into SVG rect elements."
+              }
+            }
+          ]
         }
-      }
-    };
+      ]
+    }
   </script>
+
   <style>
-    /* Checkerboard background pattern to clearly inspect transparency in PNGs and SVGs */
-    .checkerboard-light {
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --radius-md: 12px;
+      --container-max: 1200px;
+      --header-height: 68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .hidden { display: none !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link { display: inline-flex; align-items: center; flex-shrink: 0; }
+
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pill-btn:hover { background-color: #e2e8f0; }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    /* Main Wrap */
+    .main-wrap {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin-inline: auto;
+      padding: 24px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 8px;
+    }
+
+    h1 { margin: 0; font-size: 1.875rem; font-weight: 800; color: #0f172a; }
+    h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    p { margin: 0; }
+
+    .subtitle { font-size: 0.875rem; color: #475569; margin-top: 4px; }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    /* Banner */
+    .status-banner {
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    .status-banner.is-success {
+      border-color: #a7f3d0;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .status-banner.is-error {
+      border-color: #fecdd3;
+      background: #fff1f2;
+      color: #9f1239;
+    }
+
+    .banner-close {
+      background: none;
+      border: 0;
+      color: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-active {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .drop-title { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-top: 10px; }
+    .drop-sub { font-size: 0.8rem; color: #475569; margin-top: 4px; }
+
+    .meta-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .meta-items { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .meta-muted { color: #475569; }
+    .meta-ok { color: #047857; font-weight: 700; }
+
+    .link-danger {
+      background: none;
+      border: 0;
+      color: #be123c;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .link-accent {
+      background: none;
+      border: 0;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .col-4 { grid-column: span 4 / span 4; }
+    .col-8 { grid-column: span 8 / span 8; }
+
+    @media (max-width: 960px) {
+      .col-4, .col-8 { grid-column: span 12 / span 12; }
+    }
+
+    .control-group { margin-top: 16px; }
+    .control-group:first-of-type { margin-top: 12px; }
+
+    .control-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .val-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+      margin-top: 8px;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #1d4ed8;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .opts-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .select-input {
+      width: 100%;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .swatches-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      min-height: 28px;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.72rem;
+      color: #0f172a;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.2);
+      flex-shrink: 0;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(90deg, #0284c7, #2563eb, #6d28d9);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:disabled {
+      background: #cbd5e1;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    /* Preview Area */
+    .right-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+    .seg-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      gap: 2px;
+    }
+
+    .seg-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .zoom-bar { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
+
+    .icon-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover { background: #e2e8f0; }
+
+    .checkerboard {
       background-color: #f8fafc;
       background-image:
         linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
@@ -49,589 +606,668 @@
       background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
     }
 
-    .dark .checkerboard-dark {
-      background-color: #0f172a;
-      background-image:
-        linear-gradient(45deg, #1e293b 25%, transparent 25%),
-        linear-gradient(-45deg, #1e293b 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1e293b 75%),
-        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    .empty-box {
+      height: 320px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
     }
 
-    /* Custom sleek range input styling */
-    input[type="range"].studio-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 9999px;
-      background: #e2e8f0;
-      outline: none;
+    .slider-stage-box {
+      position: relative;
+      height: 360px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
     }
 
-    .dark input[type="range"].studio-slider {
-      background: #334155;
+    .zoom-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
     }
 
-    input[type="range"].studio-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #4f46e5;
-      cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+    .svg-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-      background: #4338ca;
-    }
-
-    input[type="range"].studio-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #4f46e5;
-      cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    /* Custom thin scrollbars for code viewer */
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.4);
-      border-radius: 9999px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.65);
-    }
-
-    /* Ensure generated SVG inside preview container scales responsively */
-    .svg-preview-wrapper svg {
+    .svg-wrap svg {
       width: 100%;
       height: 100%;
       max-width: 100%;
       max-height: 100%;
       display: block;
     }
+
+    .png-clip-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .png-preview-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #1d4ed8;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .divider-handle {
+      pointer-events: auto;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: ew-resize;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    .corner-tag {
+      position: absolute;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      z-index: 10;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    .split-pane {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .split-head {
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .split-body {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .code-pre {
+      margin: 12px 0 0;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    .small-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .small-btn.primary {
+      border: 0;
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .small-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Reserved AdSense Boxes (Commented out in HTML until approved) */
+    .ad-slot {
+      width: 100%;
+      min-height: 90px;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 12px;
+      text-align: center;
+    }
+
+    /* How To Use Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    .step-box { border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 9999px;
+      background: #1d4ed8; color: #ffffff; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .step-desc { font-size: 0.78rem; color: #475569; margin-top: 6px; line-height: 1.5; }
+
+    /* FAQ */
+    .faq-item { border-top: 1px solid #e2e8f0; padding: 14px 0; }
+    .faq-item:first-child { border-top: 0; }
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .faq-summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 24px; height: 24px; border-radius: 8px; background: #f1f5f9; color: #334155;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+    }
+    details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-ans { margin-top: 10px; font-size: 0.84rem; color: #475569; line-height: 1.6; }
+
+    /* Footer */
+    .site-footer { background-color: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 22px 0; margin-top: 8px; }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); }
+    .footer-icon { width: 28px; height: 28px; object-fit: contain; }
+    .footer-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 14px; font-size: 0.9rem; color: var(--text-secondary); overflow-x: auto; max-width: 100%; }
+    .footer-nav a { white-space: nowrap; color: inherit; text-decoration: none; }
+    .footer-nav a:hover { color: var(--text-primary); text-decoration: underline; }
+    .footer-copy { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .brand-logo { width: 154px; height: 40px; }
+      .header-badge { display: none; }
+      .footer-nav { gap: 10px; font-size: 0.78rem; }
+    }
   </style>
-  
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 overflow-x-hidden">
-  <!-- Top Header Bar -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">PNG to SVG Vectorizer</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block truncate">100% client-side pixel tracing &amp; color quantization</p>
-        </div>
-      </div>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </a>
 
-      <!-- Header Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button
-          id="sampleBtn"
-          type="button"
-          class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-        >
-          Try Sample PNG
-        </button>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          aria-label="Toggle dark or light mode"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-        >
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Inline Notification / Status Banner (replaces alert/confirm) -->
-  <div id="statusBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-    <div id="statusBannerInner" class="rounded-2xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 border">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="statusBannerIcon" class="shrink-0"></span>
-        <span id="statusBannerText" class="truncate"></span>
+  <main class="main-wrap">
+    <div class="hero-row">
+      <div>
+        <div class="pill-tag">
+          <span style="width:6px;height:6px;border-radius:9999px;background:#0284c7;"></span>
+          Design &amp; Vector Utility
+        </div>
+        <h1>PNG to SVG Vectorizer</h1>
+        <p class="subtitle">
+          Convert PNG images into scalable SVG vectors locally in your browser with color quantization and contour tracing.
+        </p>
       </div>
-      <button id="closeBannerBtn" type="button" aria-label="Dismiss message" class="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-  </div>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    <!-- Upload Dropzone & File Metadata Bar -->
-    <section aria-label="Upload PNG image" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5">
+      <button id="sampleBtn" type="button" class="pill-btn">Try Sample PNG</button>
+    </div>
+
+    <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite">
+      <span id="statusBannerText"></span>
+      <button id="closeBannerBtn" type="button" aria-label="Dismiss message" class="banner-close">&times;</button>
+    </div>
+
+    <!-- Upload Dropzone & File Metadata -->
+    <section aria-label="Upload PNG image" class="card">
       <div
         id="dropzone"
         tabindex="0"
         role="button"
         aria-label="Upload PNG image by clicking or dragging and dropping"
-        class="group relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 rounded-2xl p-6 sm:p-8 text-center transition-all duration-200 bg-slate-50/70 dark:bg-slate-800/40 hover:bg-brand-50/40 dark:hover:bg-brand-950/20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500"
+        class="dropzone"
       >
         <input id="fileInput" type="file" accept="image/png,image/*" class="hidden" />
-        <div class="flex flex-col items-center justify-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100">
-              Drop your PNG image here, or <span class="text-brand-600 dark:text-brand-400 underline underline-offset-2">browse files</span>
-            </p>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Supports transparent &amp; opaque PNGs • Processed locally in your browser
-            </p>
-          </div>
-        </div>
+        <svg width="36" height="36" fill="none" stroke="#1d4ed8" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        </svg>
+        <p class="drop-title">Drop your PNG image here, or <span style="color:#1d4ed8;text-decoration:underline;">browse files</span></p>
+        <p class="drop-sub">Supports transparent &amp; opaque PNGs &bull; Processed 100% locally in your browser</p>
       </div>
 
-      <!-- Active File Summary & Quick Stats -->
-      <div id="fileMetaBar" class="hidden mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 min-w-0">
-          <span class="font-semibold text-slate-800 dark:text-slate-100 truncate max-w-[220px] sm:max-w-xs" id="metaFileName">—</span>
-          <span class="text-slate-500 dark:text-slate-400" id="metaDimensions">—</span>
-          <span class="text-slate-500 dark:text-slate-400" id="metaPngSize">—</span>
-          <span class="text-emerald-600 dark:text-emerald-400 font-medium" id="metaSvgStats">—</span>
+      <div id="fileMetaBar" class="meta-bar hidden">
+        <div class="meta-items font-mono">
+          <strong id="metaFileName">-</strong>
+          <span id="metaDimensions" class="meta-muted">-</span>
+          <span id="metaPngSize" class="meta-muted">-</span>
+          <span id="metaSvgStats" class="meta-ok">-</span>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="processingIndicator" class="hidden inline-flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-400">
-            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            Vectorizing...
-          </span>
-          <button
-            id="clearFileBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
-          >
-            Reset
-          </button>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="processingIndicator" class="hidden link-accent">Vectorizing...</span>
+          <button id="clearFileBtn" type="button" class="link-danger">Reset</button>
         </div>
       </div>
     </section>
 
-    <!-- Main Studio Grid: Controls Left (4 cols), Preview & Code Right (8 cols) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Vectorization Controls Panel -->
-      <aside aria-label="Vectorization settings" class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-6">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Vectorization Settings</h2>
-          <button
-            id="resetSettingsBtn"
-            type="button"
-            class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline cursor-pointer"
-          >
-            Defaults
-          </button>
+    <!-- AD BOX 1: Below Upload / Above Studio (Uncomment after Google AdSense approval)
+    <div class="ad-slot" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1111111111"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    -->
+
+    <!-- Main Studio Grid -->
+    <div class="studio-grid">
+      <aside aria-label="Vectorization settings" class="col-4 card">
+        <div class="card-header">
+          <h2>Vectorization Settings</h2>
+          <button id="resetSettingsBtn" type="button" class="link-accent">Defaults</button>
         </div>
 
-        <!-- Number of Colors / Palette -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-sm">
-            <label for="colorCountInput" class="font-medium text-slate-700 dark:text-slate-200">Color Palette (Colors)</label>
-            <span id="colorCountValue" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300">8</span>
+        <div class="control-group">
+          <div class="control-top">
+            <label for="colorCountInput">Color Palette (Colors)</label>
+            <span id="colorCountValue" class="val-chip font-mono">8</span>
           </div>
-          <input
-            id="colorCountInput"
-            type="range"
-            min="2"
-            max="24"
-            step="1"
-            value="8"
-            class="studio-slider w-full"
-          />
-          <div class="flex justify-between text-[11px] text-slate-400">
-            <span>2 (Minimal)</span>
-            <span>12</span>
-            <span>24 (Rich)</span>
-          </div>
+          <input id="colorCountInput" type="range" min="2" max="24" step="1" value="8" class="studio-slider" />
+          <div class="scale-ticks font-mono"><span>2</span><span>12</span><span>24</span></div>
         </div>
 
-        <!-- Detail / Smoothing Level -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-sm">
-            <label for="smoothingInput" class="font-medium text-slate-700 dark:text-slate-200">Detail &amp; Smoothing</label>
-            <span id="smoothingValue" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300">Medium</span>
+        <div class="control-group">
+          <div class="control-top">
+            <label for="smoothingInput">Detail &amp; Smoothing</label>
+            <span id="smoothingValue" class="val-chip font-mono">Medium (45%)</span>
           </div>
-          <input
-            id="smoothingInput"
-            type="range"
-            min="0"
-            max="100"
-            step="5"
-            value="45"
-            class="studio-slider w-full"
-          />
-          <div class="flex justify-between text-[11px] text-slate-400">
-            <span>Crisp / Pixel</span>
-            <span>Balanced</span>
-            <span>Smooth Curves</span>
-          </div>
+          <input id="smoothingInput" type="range" min="0" max="100" step="5" value="45" class="studio-slider" />
+          <div class="scale-ticks font-mono"><span>Crisp</span><span>Balanced</span><span>Smooth</span></div>
         </div>
 
-        <!-- Scale / Simplification -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-sm">
-            <label for="simplificationInput" class="font-medium text-slate-700 dark:text-slate-200">Path Simplification</label>
-            <span id="simplificationValue" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300">35%</span>
+        <div class="control-group">
+          <div class="control-top">
+            <label for="simplificationInput">Path Simplification</label>
+            <span id="simplificationValue" class="val-chip font-mono">35%</span>
           </div>
-          <input
-            id="simplificationInput"
-            type="range"
-            min="0"
-            max="90"
-            step="5"
-            value="35"
-            class="studio-slider w-full"
-          />
-          <div class="flex justify-between text-[11px] text-slate-400">
-            <span>High Detail</span>
-            <span>Clean</span>
-            <span>Lightweight</span>
-          </div>
+          <input id="simplificationInput" type="range" min="0" max="90" step="5" value="35" class="studio-slider" />
+          <div class="scale-ticks font-mono"><span>0%</span><span>45%</span><span>90%</span></div>
         </div>
 
-        <!-- Tracing Resolution / Scale -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-sm">
-            <label for="traceScaleInput" class="font-medium text-slate-700 dark:text-slate-200">Tracing Resolution</label>
-            <span id="traceScaleValue" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300">100%</span>
+        <div class="control-group">
+          <div class="control-top">
+            <label for="traceScaleInput">Tracing Resolution</label>
+            <span id="traceScaleValue" class="val-chip font-mono">100%</span>
           </div>
-          <input
-            id="traceScaleInput"
-            type="range"
-            min="25"
-            max="100"
-            step="5"
-            value="100"
-            class="studio-slider w-full"
-          />
-          <div class="flex justify-between text-[11px] text-slate-400">
-            <span>Fast (25%)</span>
-            <span>65%</span>
-            <span>Full (100%)</span>
-          </div>
+          <input id="traceScaleInput" type="range" min="25" max="100" step="5" value="100" class="studio-slider" />
+          <div class="scale-ticks font-mono"><span>25%</span><span>65%</span><span>100%</span></div>
         </div>
 
-        <!-- Transparency & Shape Mode Options -->
-        <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <label class="flex items-center justify-between gap-3 cursor-pointer">
-            <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Preserve Transparency</span>
-            <input id="preserveAlphaCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-brand-600 cursor-pointer" />
+        <div class="opts-box">
+          <label class="check-row">
+            <span>Preserve Transparency</span>
+            <input id="preserveAlphaCheckbox" type="checkbox" checked />
           </label>
 
-          <label class="flex items-center justify-between gap-3 cursor-pointer">
-            <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Round Path Corners</span>
-            <input id="roundCornersCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-brand-600 cursor-pointer" />
+          <label class="check-row">
+            <span>Round Path Corners</span>
+            <input id="roundCornersCheckbox" type="checkbox" checked />
           </label>
 
-          <div class="pt-1">
-            <label for="renderStyleSelect" class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">Vector Output Mode</label>
-            <select
-              id="renderStyleSelect"
-              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
-            >
+          <div>
+            <label for="renderStyleSelect" class="control-top">Vector Output Mode</label>
+            <select id="renderStyleSelect" class="select-input">
               <option value="contours">Smooth Contours (&lt;path&gt;)</option>
               <option value="blocks">Pixel/Grid Blocks (&lt;rect&gt;)</option>
             </select>
           </div>
         </div>
 
-        <!-- Extracted Palette Swatches -->
-        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Detected Palette</span>
-            <span id="paletteCountLabel" class="text-xs text-slate-400">0 colors</span>
+        <div class="opts-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="field-label">Detected Palette</span>
+            <span id="paletteCountLabel" class="meta-muted font-mono" style="font-size:0.72rem;">0 colors</span>
           </div>
-          <div id="paletteSwatches" class="flex flex-wrap gap-1.5 min-h-[28px]">
-            <span class="text-xs text-slate-400 italic">Upload a PNG to inspect colors</span>
+          <div id="paletteSwatches" class="swatches-wrap">
+            <span class="meta-muted" style="font-size:0.78rem;">Upload a PNG to inspect colors</span>
           </div>
         </div>
 
-        <!-- Primary Download CTA -->
-        <div class="pt-2 space-y-2.5">
-          <button
-            id="downloadSvgBtn"
-            type="button"
-            disabled
-            class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Download SVG File
-          </button>
-        </div>
+        <button id="downloadSvgBtn" type="button" disabled class="primary-btn">Download SVG File</button>
       </aside>
 
-      <!-- Right Column: Comparison Preview & Live SVG Code -->
-      <div class="lg:col-span-8 space-y-6 min-w-0">
-        <!-- Preview & Side-by-Side Comparison Card -->
-        <section aria-label="Comparison preview" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <!-- Preview Toolbar -->
-          <div class="p-4 sm:px-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-              <button
-                id="modeSliderBtn"
-                type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer"
-              >
-                Comparison Slider
-              </button>
-              <button
-                id="modeSplitBtn"
-                type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
-              >
-                Split View
-              </button>
-              <button
-                id="modeSvgOnlyBtn"
-                type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
-              >
-                SVG Only
-              </button>
+      <div class="right-stack col-8">
+        <section aria-label="Comparison preview" class="card">
+          <div class="card-header">
+            <div class="seg-tabs" role="group" aria-label="Preview mode">
+              <button id="modeSliderBtn" type="button" class="seg-tab active">Comparison Slider</button>
+              <button id="modeSplitBtn" type="button" class="seg-tab">Split View</button>
+              <button id="modeSvgOnlyBtn" type="button" class="seg-tab">SVG Only</button>
             </div>
 
-            <!-- Zoom Controls -->
-            <div class="flex items-center gap-1.5 text-xs">
-              <button id="zoomOutBtn" type="button" aria-label="Zoom out" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
-                </svg>
-              </button>
-              <span id="zoomLabel" class="font-mono font-medium px-2 text-slate-600 dark:text-slate-300">100%</span>
-              <button id="zoomInBtn" type="button" aria-label="Zoom in" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-              </button>
-              <button id="zoomResetBtn" type="button" class="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
-                Fit
-              </button>
+            <div class="zoom-bar">
+              <button id="zoomOutBtn" type="button" aria-label="Zoom out" class="icon-btn">&minus;</button>
+              <span id="zoomLabel" class="font-mono" style="min-width:44px;text-align:center;font-weight:700;">100%</span>
+              <button id="zoomInBtn" type="button" aria-label="Zoom in" class="icon-btn">+</button>
+              <button id="zoomResetBtn" type="button" class="icon-btn">Fit</button>
             </div>
           </div>
 
-          <!-- Viewport Area -->
-          <div class="p-4 sm:p-6">
-            <!-- Empty Placeholder State -->
-            <div id="emptyPreviewState" class="h-80 sm:h-96 rounded-2xl checkerboard-light dark:checkerboard-dark border border-slate-200/80 dark:border-slate-800 flex flex-col items-center justify-center text-center p-6">
-              <div class="w-14 h-14 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 mb-3 shadow-xs">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
-                </svg>
-              </div>
-              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">No image loaded yet</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">
-                Upload a PNG above or click <span class="font-medium text-brand-600 dark:text-brand-400">Try Sample PNG</span> to test real-time vectorization.
-              </p>
+          <div style="margin-top:16px;">
+            <div id="emptyPreviewState" class="empty-box checkerboard">
+              <p style="font-size:0.9rem;font-weight:700;color:#0f172a;">No image loaded yet</p>
+              <p class="drop-sub">Upload a PNG above or click <strong>Try Sample PNG</strong> to test live vectorization.</p>
             </div>
 
-            <!-- Mode 1: Interactive Comparison Slider -->
-            <div id="sliderViewContainer" class="hidden relative h-80 sm:h-[420px] rounded-2xl checkerboard-light dark:checkerboard-dark border border-slate-200/80 dark:border-slate-800 overflow-hidden select-none touch-none">
-              <div id="sliderZoomStage" class="w-full h-full flex items-center justify-center transition-transform duration-150 origin-center">
-                <!-- Base Layer: Converted SVG -->
-                <div id="sliderSvgLayer" class="svg-preview-wrapper w-full h-full flex items-center justify-center p-4"></div>
-
-                <!-- Clipped Overlay Layer: Original PNG -->
-                <div id="sliderPngClipLayer" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
-                  <div class="w-full h-full flex items-center justify-center p-4">
-                    <img id="sliderPngImg" src="" alt="Original PNG" class="max-w-full max-h-full object-contain" />
+            <div id="sliderViewContainer" class="hidden slider-stage-box checkerboard">
+              <div id="sliderZoomStage" class="zoom-stage">
+                <div id="sliderSvgLayer" class="svg-wrap"></div>
+                <div id="sliderPngClipLayer" class="png-clip-layer">
+                  <div class="svg-wrap">
+                    <img id="sliderPngImg" src="" alt="Original PNG" class="png-preview-img" />
                   </div>
                 </div>
               </div>
 
-              <!-- Vertical Divider & Drag Handle -->
-              <div id="sliderDivider" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-brand-600 shadow-[0_0_8px_rgba(79,70,229,0.7)] pointer-events-none z-10">
-                <div id="sliderHandle" class="pointer-events-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-brand-600 hover:bg-brand-700 text-white border-2 border-white shadow-lg flex items-center justify-center cursor-ew-resize transition-transform active:scale-110">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
-                  </svg>
-                </div>
+              <div id="sliderDivider" class="divider-line">
+                <div id="sliderHandle" class="divider-handle" title="Drag to compare">&harr;</div>
               </div>
 
-              <!-- Corner Badges -->
-              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-xs">PNG Original</span>
-              <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-brand-600/90 text-white text-[11px] font-semibold backdrop-blur-xs">SVG Vector</span>
+              <span class="corner-tag" style="left:10px;background:rgba(15,23,42,0.8);">PNG Original</span>
+              <span class="corner-tag" style="right:10px;background:#1d4ed8;">SVG Vector</span>
             </div>
 
-            <!-- Mode 2: Side-by-Side Split View -->
-            <div id="splitViewContainer" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
-                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
-                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Original PNG</span>
-                  <span id="splitPngBadge" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">PNG</span>
+            <div id="splitViewContainer" class="hidden split-grid">
+              <div class="split-pane">
+                <div class="split-head">
+                  <span>Original PNG</span>
+                  <span id="splitPngBadge" class="font-mono meta-muted">PNG</span>
                 </div>
-                <div class="h-72 sm:h-80 checkerboard-light dark:checkerboard-dark flex items-center justify-center p-4 overflow-hidden">
-                  <img id="splitPngImg" src="" alt="Original PNG side by side" class="max-w-full max-h-full object-contain transition-transform duration-150" />
+                <div class="split-body checkerboard">
+                  <img id="splitPngImg" src="" alt="Original PNG side by side" class="png-preview-img" />
                 </div>
               </div>
 
-              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
-                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
-                  <span class="text-xs font-semibold text-brand-700 dark:text-brand-300">Converted SVG</span>
-                  <span id="splitSvgBadge" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">SVG</span>
+              <div class="split-pane">
+                <div class="split-head">
+                  <span style="color:#1d4ed8;">Converted SVG</span>
+                  <span id="splitSvgBadge" class="font-mono meta-muted">SVG</span>
                 </div>
-                <div class="h-72 sm:h-80 checkerboard-light dark:checkerboard-dark flex items-center justify-center p-4 overflow-hidden">
-                  <div id="splitSvgLayer" class="svg-preview-wrapper w-full h-full flex items-center justify-center transition-transform duration-150"></div>
+                <div class="split-body checkerboard">
+                  <div id="splitSvgLayer" class="svg-wrap"></div>
                 </div>
               </div>
             </div>
 
-            <!-- Mode 3: SVG Only View -->
-            <div id="svgOnlyContainer" class="hidden h-80 sm:h-[420px] rounded-2xl checkerboard-light dark:checkerboard-dark border border-slate-200/80 dark:border-slate-800 flex items-center justify-center p-4 overflow-hidden relative">
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-brand-600/90 text-white text-[11px] font-semibold">SVG Vector Preview</span>
-              <div id="svgOnlyLayer" class="svg-preview-wrapper w-full h-full flex items-center justify-center transition-transform duration-150"></div>
+            <div id="svgOnlyContainer" class="hidden slider-stage-box checkerboard">
+              <span class="corner-tag" style="left:10px;background:#1d4ed8;">SVG Vector Preview</span>
+              <div id="svgOnlyLayer" class="svg-wrap"></div>
             </div>
           </div>
         </section>
 
-        <!-- Live SVG Code Viewer Card -->
-        <section aria-label="Live SVG markup" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Live SVG Code</h2>
-              <span id="codeLineCount" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">0 lines</span>
+        <section aria-label="Live SVG markup" class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <h2>Live SVG Code</h2>
+              <span id="codeLineCount" class="val-chip font-mono">0 lines</span>
             </div>
 
-            <div class="flex items-center gap-2">
-              <button
-                id="copyCodeBtn"
-                type="button"
-                disabled
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-50 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
-              >
-                <svg id="copyIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
+            <div style="display:flex;gap:8px;">
+              <button id="copyCodeBtn" type="button" disabled class="small-btn">
                 <span id="copyBtnText">Copy SVG</span>
               </button>
-
-              <button
-                id="downloadSvgCodeBtn"
-                type="button"
-                disabled
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white transition-colors cursor-pointer disabled:cursor-not-allowed"
-              >
-                Export .svg
-              </button>
+              <button id="downloadSvgCodeBtn" type="button" disabled class="small-btn primary">Export .svg</button>
             </div>
           </div>
 
-          <pre class="custom-scrollbar bg-slate-950 text-slate-100 p-4 sm:p-5 text-xs font-mono leading-relaxed max-h-72 overflow-auto select-all"><code id="svgCodeOutput">&lt;!-- Upload a PNG image to generate SVG markup --&gt;</code></pre>
+          <label for="svgCodeOutput" class="sr-only">Generated SVG markup</label>
+          <pre class="code-pre font-mono"><code id="svgCodeOutput">&lt;!-- Upload a PNG image to generate SVG markup --&gt;</code></pre>
         </section>
       </div>
     </div>
+
+    <!-- AD BOX 2: Between Studio and How-to-Use (Uncomment after Google AdSense approval)
+    <div class="ad-slot" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    -->
+
+    <section aria-labelledby="howToUseHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#1d4ed8;">Quick Guide</span>
+          <h2 id="howToUseHeading" style="margin-top:4px;">How to Use the PNG to SVG Vectorizer</h2>
+          <p class="subtitle">Trace and convert PNG graphics into scalable SVG markup locally in four simple steps.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-box">
+          <span class="step-num font-mono">1</span>
+          <h3>Upload or Try Sample</h3>
+          <p class="step-desc">Drop or select a PNG file, or tap <strong>Try Sample PNG</strong> to load a built-in emblem right away.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">2</span>
+          <h3>Tune Vector Controls</h3>
+          <p class="step-desc">Adjust <strong>Color Palette</strong>, <strong>Detail &amp; Smoothing</strong>, <strong>Path Simplification</strong>, and <strong>Tracing Resolution</strong>.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">3</span>
+          <h3>Compare &amp; Zoom</h3>
+          <p class="step-desc">Drag the <strong>Comparison Slider</strong> or switch to <strong>Split View</strong> / <strong>SVG Only</strong> and zoom in to inspect edges.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num font-mono">4</span>
+          <h3>Download or Copy SVG</h3>
+          <p class="step-desc">Click <strong>Download SVG File</strong> or <strong>Export .svg</strong> to save the file, or <strong>Copy SVG</strong> to copy code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faqHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#1d4ed8;">Help &amp; Vector Reference</span>
+          <h2 id="faqHeading" style="margin-top:4px;">Frequently Asked Questions</h2>
+          <p class="subtitle">Tap any question below to expand answers about local privacy, best source graphics, and output modes.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>1. Are my PNG images uploaded to OryoHub servers?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            No. All pixel sampling, color quantization, contour tracing, and SVG creation run <strong>100% locally in your browser</strong> with zero server uploads.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>2. What kinds of PNG images give the cleanest SVG results?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            Icons, logos, badges, and flat graphics with crisp edges and limited colors produce clean vectors. Complex photos with heavy gradients create many more shapes.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>3. What is the difference between Smooth Contours and Pixel/Grid Blocks?</span>
+            <span class="faq-plus font-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-ans">
+            <strong>Smooth Contours</strong> traces color regions into <strong>&lt;path&gt;</strong> shapes with corner smoothing and simplification, while <strong>Pixel/Grid Blocks</strong> merges horizontal runs of matching cells into <strong>&lt;rect&gt;</strong> blocks.
+          </p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <span>PNG to SVG Vectorizer Studio • Runs offline in your browser</span>
-      <span>No server uploads • Canvas pixel sampling &amp; color quantization</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Hidden working canvas for offscreen image sampling -->
   <canvas id="workCanvas" class="hidden"></canvas>
 
   <script>
-    /**
-     * PNG to SVG Vectorizer Studio
-     * Client-side raster-to-vector engine using HTML5 Canvas pixel sampling,
-     * median-cut / k-means-style color quantization, marching/contour path tracing
-     * with Catmull-Rom / quadratic smoothing, and Ramer-Douglas-Peucker simplification.
-     */
     (function () {
       'use strict';
 
-      // -----------------------------------------------------------------------
-      // Application State
-      // -----------------------------------------------------------------------
+      const currentYearEl = document.getElementById('currentYear');
+      if (currentYearEl) {
+        currentYearEl.textContent = String(new Date().getFullYear());
+      }
+
       const state = {
         fileName: '',
         pngBytes: 0,
         imgWidth: 0,
         imgHeight: 0,
         pngDataUrl: '',
-        rgbaData: null, // Uint8ClampedArray of original image at full resolution
+        rgbaData: null,
         svgString: '',
         palette: [],
-        viewMode: 'slider', // 'slider' | 'split' | 'svg-only'
-        sliderPos: 50, // percentage 0..100
-        zoom: 1, // 0.5 .. 3
+        viewMode: 'slider',
+        sliderPos: 50,
+        zoom: 1,
         isDraggingSlider: false,
         debounceTimer: null,
         settings: {
           colorCount: 8,
-          smoothing: 45, // 0..100
-          simplification: 35, // 0..90 (%)
-          traceScale: 100, // 25..100 (%)
+          smoothing: 45,
+          simplification: 35,
+          traceScale: 100,
           preserveAlpha: true,
           roundCorners: true,
-          renderStyle: 'contours' // 'contours' | 'blocks'
+          renderStyle: 'contours'
         }
       };
 
-      // -----------------------------------------------------------------------
-      // DOM Element References
-      // -----------------------------------------------------------------------
       const el = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
         sampleBtn: document.getElementById('sampleBtn'),
         statusBanner: document.getElementById('statusBanner'),
-        statusBannerInner: document.getElementById('statusBannerInner'),
-        statusBannerIcon: document.getElementById('statusBannerIcon'),
         statusBannerText: document.getElementById('statusBannerText'),
         closeBannerBtn: document.getElementById('closeBannerBtn'),
-
         dropzone: document.getElementById('dropzone'),
         fileInput: document.getElementById('fileInput'),
         fileMetaBar: document.getElementById('fileMetaBar'),
@@ -641,8 +1277,6 @@
         metaSvgStats: document.getElementById('metaSvgStats'),
         processingIndicator: document.getElementById('processingIndicator'),
         clearFileBtn: document.getElementById('clearFileBtn'),
-
-        // Settings controls
         resetSettingsBtn: document.getElementById('resetSettingsBtn'),
         colorCountInput: document.getElementById('colorCountInput'),
         colorCountValue: document.getElementById('colorCountValue'),
@@ -658,8 +1292,6 @@
         paletteSwatches: document.getElementById('paletteSwatches'),
         paletteCountLabel: document.getElementById('paletteCountLabel'),
         downloadSvgBtn: document.getElementById('downloadSvgBtn'),
-
-        // Preview & Comparison controls
         modeSliderBtn: document.getElementById('modeSliderBtn'),
         modeSplitBtn: document.getElementById('modeSplitBtn'),
         modeSvgOnlyBtn: document.getElementById('modeSvgOnlyBtn'),
@@ -667,7 +1299,6 @@
         zoomInBtn: document.getElementById('zoomInBtn'),
         zoomResetBtn: document.getElementById('zoomResetBtn'),
         zoomLabel: document.getElementById('zoomLabel'),
-
         emptyPreviewState: document.getElementById('emptyPreviewState'),
         sliderViewContainer: document.getElementById('sliderViewContainer'),
         sliderZoomStage: document.getElementById('sliderZoomStage'),
@@ -676,57 +1307,25 @@
         sliderPngImg: document.getElementById('sliderPngImg'),
         sliderDivider: document.getElementById('sliderDivider'),
         sliderHandle: document.getElementById('sliderHandle'),
-
         splitViewContainer: document.getElementById('splitViewContainer'),
         splitPngImg: document.getElementById('splitPngImg'),
         splitSvgLayer: document.getElementById('splitSvgLayer'),
         splitPngBadge: document.getElementById('splitPngBadge'),
         splitSvgBadge: document.getElementById('splitSvgBadge'),
-
         svgOnlyContainer: document.getElementById('svgOnlyContainer'),
         svgOnlyLayer: document.getElementById('svgOnlyLayer'),
-
-        // Code viewer
         svgCodeOutput: document.getElementById('svgCodeOutput'),
         codeLineCount: document.getElementById('codeLineCount'),
         copyCodeBtn: document.getElementById('copyCodeBtn'),
         copyBtnText: document.getElementById('copyBtnText'),
         downloadSvgCodeBtn: document.getElementById('downloadSvgCodeBtn'),
-
         workCanvas: document.getElementById('workCanvas')
       };
 
-      // -----------------------------------------------------------------------
-      // Theme Initialization & Notification Helpers
-      // -----------------------------------------------------------------------
-      function initTheme() {
-        try {
-          const savedTheme = localStorage.getItem('png2svg_theme');
-          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            el.html.classList.add('dark');
-          } else {
-            el.html.classList.remove('dark');
-          }
-        } catch (_) {
-          // Fallback if storage is restricted
-        }
-      }
-
-      function toggleTheme() {
-        const isDark = el.html.classList.toggle('dark');
-        try {
-          localStorage.setItem('png2svg_theme', isDark ? 'dark' : 'light');
-        } catch (_) {}
-      }
-
-      function showBanner(message, type = 'info') {
-        el.statusBanner.classList.remove('hidden');
-        const styles = {
-          info: 'bg-brand-50 dark:bg-brand-950/60 border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-200',
-          success: 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200',
-          error: 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
-        };
-        el.statusBannerInner.className = `rounded-2xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 border ${styles[type] || styles.info}`;
+      function showBanner(message, type) {
+        el.statusBanner.classList.remove('hidden', 'is-success', 'is-error');
+        if (type === 'success') el.statusBanner.classList.add('is-success');
+        if (type === 'error') el.statusBanner.classList.add('is-error');
         el.statusBannerText.textContent = message;
       }
 
@@ -742,30 +1341,32 @@
         return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
       }
 
-      // -----------------------------------------------------------------------
-      // Image Loading & Sample PNG Generator
-      // -----------------------------------------------------------------------
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
       function createSamplePngDataUrl() {
         const canvas = document.createElement('canvas');
         canvas.width = 240;
         canvas.height = 240;
         const ctx = canvas.getContext('2d');
-
-        // Transparent background with crisp geometric emblem & badge
         ctx.clearRect(0, 0, 240, 240);
 
-        // Outer rounded badge
-        ctx.fillStyle = '#4f46e5';
+        ctx.fillStyle = '#1d4ed8';
         roundRectPath(ctx, 24, 24, 192, 192, 44);
         ctx.fill();
 
-        // Inner accent circle
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = '#0284c7';
         ctx.beginPath();
         ctx.arc(120, 112, 54, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp white geometric star / diamond
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.moveTo(120, 72);
@@ -775,22 +1376,11 @@
         ctx.closePath();
         ctx.fill();
 
-        // Bottom accent bar
         ctx.fillStyle = '#facc15';
         roundRectPath(ctx, 68, 174, 104, 16, 8);
         ctx.fill();
 
         return canvas.toDataURL('image/png');
-      }
-
-      function roundRectPath(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
       }
 
       function loadSamplePng() {
@@ -803,45 +1393,34 @@
       function handleFileSelect(file) {
         if (!file) return;
         const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
-        const isImage = file.type.startsWith('image/');
-
-        if (!isImage) {
+        if (!file.type.startsWith('image/')) {
           showBanner('Please select a valid PNG image file.', 'error');
           return;
         }
         if (!isPng) {
-          showBanner('Non-PNG image detected—converting it via Canvas anyway, though PNG is recommended.', 'info');
+          showBanner('Non-PNG image detected—converting via Canvas anyway.', 'info');
         } else {
           hideBanner();
         }
 
         const reader = new FileReader();
-        reader.onerror = () => {
-          showBanner('Could not read the selected file. Please try another PNG.', 'error');
-        };
-        reader.onload = (event) => {
-          loadImageFromDataUrl(event.target.result, file.name, file.size);
-        };
+        reader.onerror = () => showBanner('Could not read the selected file.', 'error');
+        reader.onload = (event) => loadImageFromDataUrl(event.target.result, file.name, file.size);
         reader.readAsDataURL(file);
       }
 
       function loadImageFromDataUrl(dataUrl, name, byteSize) {
         const img = new Image();
-        img.onerror = () => {
-          showBanner('Failed to decode the image. Ensure the PNG file is not corrupted.', 'error');
-        };
+        img.onerror = () => showBanner('Failed to decode the image.', 'error');
         img.onload = () => {
           try {
-            // Limit extreme dimensions slightly for smooth browser performance while keeping high fidelity
             const maxDim = 512;
             let targetW = img.naturalWidth || img.width;
             let targetH = img.naturalHeight || img.height;
-
             if (targetW <= 0 || targetH <= 0) {
               showBanner('Image has invalid dimensions.', 'error');
               return;
             }
-
             if (targetW > maxDim || targetH > maxDim) {
               const ratio = Math.min(maxDim / targetW, maxDim / targetH);
               targetW = Math.max(1, Math.round(targetW * ratio));
@@ -853,7 +1432,6 @@
             el.workCanvas.height = targetH;
             ctx.clearRect(0, 0, targetW, targetH);
             ctx.drawImage(img, 0, 0, targetW, targetH);
-
             const imageData = ctx.getImageData(0, 0, targetW, targetH);
 
             state.fileName = name.replace(/\.[^/.]+$/, '') || 'vectorized';
@@ -902,7 +1480,7 @@
         el.svgOnlyLayer.innerHTML = '';
         el.svgCodeOutput.textContent = '<!-- Upload a PNG image to generate SVG markup -->';
         el.codeLineCount.textContent = '0 lines';
-        el.paletteSwatches.innerHTML = '<span class="text-xs text-slate-400 italic">Upload a PNG to inspect colors</span>';
+        el.paletteSwatches.innerHTML = '<span class="meta-muted" style="font-size:0.78rem;">Upload a PNG to inspect colors</span>';
         el.paletteCountLabel.textContent = '0 colors';
         el.downloadSvgBtn.disabled = true;
         el.copyCodeBtn.disabled = true;
@@ -910,31 +1488,24 @@
         hideBanner();
       }
 
-      // -----------------------------------------------------------------------
-      // Client-Side Image Quantization & Vectorization Engine
-      // -----------------------------------------------------------------------
-      function scheduleConversion(delay = 80) {
+      function scheduleConversion(delay) {
         if (!state.rgbaData) return;
         el.processingIndicator.classList.remove('hidden');
-        if (state.debounceTimer) {
-          clearTimeout(state.debounceTimer);
-        }
+        if (state.debounceTimer) clearTimeout(state.debounceTimer);
         state.debounceTimer = setTimeout(() => {
           runVectorization();
           el.processingIndicator.classList.add('hidden');
-        }, delay);
+        }, delay || 80);
       }
 
-      /**
-       * Samples image pixels at the requested trace scale and extracts a quantized palette
-       * using weighted RGB clustering (k-means style refinement over sampled opaque pixels).
-       */
+      function rgbToHex(r, g, b) {
+        return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+      }
+
       function quantizePixels(rgba, srcW, srcH, scaleRatio, colorCount, preserveAlpha) {
         const w = Math.max(4, Math.round(srcW * scaleRatio));
         const h = Math.max(4, Math.round(srcH * scaleRatio));
-
-        // Sample grid from source RGBA
-        const grid = new Int16Array(w * h); // stores palette index, or -1 for transparent
+        const grid = new Int16Array(w * h);
         const opaqueSamples = [];
         const alphaThreshold = preserveAlpha ? 96 : -1;
 
@@ -951,13 +1522,13 @@
             if (preserveAlpha && a < alphaThreshold) {
               grid[y * w + x] = -1;
             } else {
-              // If transparency is ignored, composite over white
               if (!preserveAlpha && a < 255) {
                 const alphaNorm = a / 255;
-                const cr = Math.round(r * alphaNorm + 255 * (1 - alphaNorm));
-                const cg = Math.round(g * alphaNorm + 255 * (1 - alphaNorm));
-                const cb = Math.round(b * alphaNorm + 255 * (1 - alphaNorm));
-                opaqueSamples.push([cr, cg, cb]);
+                opaqueSamples.push([
+                  Math.round(r * alphaNorm + 255 * (1 - alphaNorm)),
+                  Math.round(g * alphaNorm + 255 * (1 - alphaNorm)),
+                  Math.round(b * alphaNorm + 255 * (1 - alphaNorm))
+                ]);
               } else {
                 opaqueSamples.push([r, g, b]);
               }
@@ -970,7 +1541,6 @@
           return { width: w, height: h, grid, palette: [] };
         }
 
-        // Initialize centroids using evenly spaced samples + diversity boost
         const k = Math.min(colorCount, opaqueSamples.length);
         const centroids = [];
         const step = Math.max(1, Math.floor(opaqueSamples.length / k));
@@ -979,7 +1549,6 @@
           centroids.push([sample[0], sample[1], sample[2]]);
         }
 
-        // Run lightweight k-means iterations on a subsampled set for snappy performance
         const maxSamples = 2500;
         const sampleStride = Math.max(1, Math.floor(opaqueSamples.length / maxSamples));
         const trainingSet = [];
@@ -987,15 +1556,12 @@
           trainingSet.push(opaqueSamples[i]);
         }
 
-        const iterations = 7;
-        for (let iter = 0; iter < iterations; iter++) {
+        for (let iter = 0; iter < 7; iter++) {
           const sums = Array.from({ length: k }, () => [0, 0, 0, 0]);
-
           for (let s = 0; s < trainingSet.length; s++) {
             const [r, g, b] = trainingSet[s];
             let bestIdx = 0;
             let bestDist = Infinity;
-
             for (let c = 0; c < k; c++) {
               const [cr, cg, cb] = centroids[c];
               const dr = r - cr;
@@ -1007,7 +1573,6 @@
                 bestIdx = c;
               }
             }
-
             sums[bestIdx][0] += r;
             sums[bestIdx][1] += g;
             sums[bestIdx][2] += b;
@@ -1023,13 +1588,11 @@
           }
         }
 
-        // Map every pixel in grid to nearest centroid
         for (let y = 0; y < h; y++) {
           const sy = Math.min(srcH - 1, Math.floor(((y + 0.5) * srcH) / h));
           for (let x = 0; x < w; x++) {
             const pos = y * w + x;
             if (grid[pos] === -1) continue;
-
             const sx = Math.min(srcW - 1, Math.floor(((x + 0.5) * srcW) / w));
             const idx = (sy * srcW + sx) * 4;
             let r = rgba[idx];
@@ -1061,7 +1624,6 @@
           }
         }
 
-        // Count pixels per palette color and filter out unused colors
         const counts = new Array(k).fill(0);
         for (let i = 0; i < grid.length; i++) {
           if (grid[i] >= 0) counts[grid[i]]++;
@@ -1079,66 +1641,42 @@
           .filter((item) => item.count > 0)
           .sort((a, b) => b.count - a.count);
 
-        // Remap grid indices to sorted palette indices
         const remap = new Int16Array(k).fill(-1);
         palette.forEach((item, sortedIdx) => {
           remap[item.origIndex] = sortedIdx;
         });
 
         for (let i = 0; i < grid.length; i++) {
-          if (grid[i] >= 0) {
-            grid[i] = remap[grid[i]];
-          }
+          if (grid[i] >= 0) grid[i] = remap[grid[i]];
         }
 
         return { width: w, height: h, grid, palette };
       }
 
-      function rgbToHex(r, g, b) {
-        return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
-      }
-
-      /**
-       * Extracts closed boundary loops (polygons) for a given color index on the quantized grid.
-       * Uses edge-following around pixel boundaries so adjacent cells share clean vertices.
-       */
       function extractColorPolygons(grid, w, h, colorIdx) {
-        // Build directed boundary segments from pixel edges where (x, y) matches colorIdx and neighbor does not
-        // Each pixel (x, y) occupies [x, x+1] x [y, y+1]
-        const edgeMap = new Map(); // key "x1,y1" -> array of { x2, y2, used }
-
+        const edgeMap = new Map();
         function addEdge(x1, y1, x2, y2) {
           const key = `${x1},${y1}`;
           if (!edgeMap.has(key)) edgeMap.set(key, []);
           edgeMap.get(key).push({ x1, y1, x2, y2, used: false });
         }
-
-        const isMatch = (x, y) => {
-          if (x < 0 || y < 0 || x >= w || y >= h) return false;
-          return grid[y * w + x] === colorIdx;
-        };
+        const isMatch = (x, y) => x >= 0 && y >= 0 && x < w && y < h && grid[y * w + x] === colorIdx;
 
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             if (!isMatch(x, y)) continue;
-            // Top edge (left to right)
             if (!isMatch(x, y - 1)) addEdge(x, y, x + 1, y);
-            // Right edge (top to bottom)
             if (!isMatch(x + 1, y)) addEdge(x + 1, y, x + 1, y + 1);
-            // Bottom edge (right to left)
             if (!isMatch(x, y + 1)) addEdge(x + 1, y + 1, x, y + 1);
-            // Left edge (bottom to top)
             if (!isMatch(x - 1, y)) addEdge(x, y + 1, x, y);
           }
         }
 
         const polygons = [];
-
-        for (const [startKey, edges] of edgeMap.entries()) {
+        for (const [, edges] of edgeMap.entries()) {
           for (const edge of edges) {
             if (edge.used) continue;
             edge.used = true;
-
             const ring = [{ x: edge.x1, y: edge.y1 }];
             let curX = edge.x2;
             let curY = edge.y2;
@@ -1149,60 +1687,50 @@
               ring.push({ x: curX, y: curY });
               const nextList = edgeMap.get(`${curX},${curY}`);
               if (!nextList) break;
-
               const nextEdge = nextList.find((e) => !e.used);
               if (!nextEdge) break;
-
               nextEdge.used = true;
               curX = nextEdge.x2;
               curY = nextEdge.y2;
             }
-
-            if (ring.length >= 4) {
-              polygons.push(ring);
-            }
+            if (ring.length >= 4) polygons.push(ring);
           }
         }
-
         return polygons;
       }
 
-      /**
-       * Simplifies collinear points and applies Ramer-Douglas-Peucker simplification
-       * controlled by the user's simplification slider (0..90%).
-       */
-      function simplifyPolygon(points, simplificationPct) {
-        if (points.length <= 4) return points;
+      function perpendicularDistance(pt, lineStart, lineEnd) {
+        const dx = lineEnd.x - lineStart.x;
+        const dy = lineEnd.y - lineStart.y;
+        if (dx === 0 && dy === 0) return Math.hypot(pt.x - lineStart.x, pt.y - lineStart.y);
+        const num = Math.abs(dy * pt.x - dx * pt.y + lineEnd.x * lineStart.y - lineEnd.y * lineStart.x);
+        return num / Math.hypot(dx, dy);
+      }
 
-        // First drop strictly collinear points
-        const collinearCleaned = [];
-        const n = points.length;
-        for (let i = 0; i < n; i++) {
-          const prev = points[(i - 1 + n) % n];
-          const curr = points[i];
-          const next = points[(i + 1) % n];
-          const cross = (curr.x - prev.x) * (next.y - curr.y) - (curr.y - prev.y) * (next.x - curr.x);
-          if (Math.abs(cross) > 1e-6) {
-            collinearCleaned.push(curr);
+      function rdpOpen(pts, epsilon) {
+        if (pts.length <= 2) return pts;
+        let maxDist = 0;
+        let index = 0;
+        const start = pts[0];
+        const end = pts[pts.length - 1];
+        for (let i = 1; i < pts.length - 1; i++) {
+          const d = perpendicularDistance(pts[i], start, end);
+          if (d > maxDist) {
+            maxDist = d;
+            index = i;
           }
         }
-
-        if (collinearCleaned.length <= 4 || simplificationPct <= 0) {
-          return collinearCleaned.length >= 3 ? collinearCleaned : points;
+        if (maxDist > epsilon) {
+          return rdpOpen(pts.slice(0, index + 1), epsilon).slice(0, -1).concat(rdpOpen(pts.slice(index), epsilon));
         }
-
-        const epsilon = 0.25 + (simplificationPct / 90) * 3.2;
-        const simplified = rdpClosed(collinearCleaned, epsilon);
-        return simplified.length >= 3 ? simplified : collinearCleaned;
+        return [start, end];
       }
 
       function rdpClosed(pts, epsilon) {
         if (pts.length <= 3) return pts;
-        // Split closed ring at two farthest points so simplification stays symmetric
         let idxA = 0;
         let idxB = Math.floor(pts.length / 2);
         let maxDist = -1;
-
         for (let i = 0; i < pts.length; i++) {
           for (let j = i + 1; j < pts.length; j++) {
             const dx = pts[i].x - pts[j].x;
@@ -1215,131 +1743,73 @@
             }
           }
         }
-
         const half1 = rdpOpen(pts.slice(idxA, idxB + 1), epsilon);
         const tail = pts.slice(idxB).concat(pts.slice(0, idxA + 1));
         const half2 = rdpOpen(tail, epsilon);
-
         const combined = half1.slice(0, -1).concat(half2.slice(0, -1));
         return combined.length >= 3 ? combined : pts;
       }
 
-      function rdpOpen(pts, epsilon) {
-        if (pts.length <= 2) return pts;
-        let maxDist = 0;
-        let index = 0;
-        const start = pts[0];
-        const end = pts[pts.length - 1];
-
-        for (let i = 1; i < pts.length - 1; i++) {
-          const d = perpendicularDistance(pts[i], start, end);
-          if (d > maxDist) {
-            maxDist = d;
-            index = i;
-          }
+      function simplifyPolygon(points, simplificationPct) {
+        if (points.length <= 4) return points;
+        const collinearCleaned = [];
+        const n = points.length;
+        for (let i = 0; i < n; i++) {
+          const prev = points[(i - 1 + n) % n];
+          const curr = points[i];
+          const next = points[(i + 1) % n];
+          const cross = (curr.x - prev.x) * (next.y - curr.y) - (curr.y - prev.y) * (next.x - curr.x);
+          if (Math.abs(cross) > 1e-6) collinearCleaned.push(curr);
         }
-
-        if (maxDist > epsilon) {
-          const left = rdpOpen(pts.slice(0, index + 1), epsilon);
-          const right = rdpOpen(pts.slice(index), epsilon);
-          return left.slice(0, -1).concat(right);
+        if (collinearCleaned.length <= 4 || simplificationPct <= 0) {
+          return collinearCleaned.length >= 3 ? collinearCleaned : points;
         }
-        return [start, end];
+        const epsilon = 0.25 + (simplificationPct / 90) * 3.2;
+        const simplified = rdpClosed(collinearCleaned, epsilon);
+        return simplified.length >= 3 ? simplified : collinearCleaned;
       }
 
-      function perpendicularDistance(pt, lineStart, lineEnd) {
-        const dx = lineEnd.x - lineStart.x;
-        const dy = lineEnd.y - lineStart.y;
-        if (dx === 0 && dy === 0) {
-          return Math.hypot(pt.x - lineStart.x, pt.y - lineStart.y);
-        }
-        const num = Math.abs(dy * pt.x - dx * pt.y + lineEnd.x * lineStart.y - lineEnd.y * lineStart.x);
-        return num / Math.hypot(dx, dy);
-      }
-
-      /**
-       * Converts a polygon into an SVG <path d="..."> string, optionally smoothing
-       * corners/edges using quadratic Bezier curves based on smoothing (0..100).
-       */
       function polygonToSvgPath(points, scaleToSource, smoothingPct, roundCorners) {
         if (!points || points.length < 3) return '';
         const pts = points.map((p) => ({
           x: +(p.x * scaleToSource).toFixed(2),
           y: +(p.y * scaleToSource).toFixed(2)
         }));
-
         if (!roundCorners || smoothingPct <= 5) {
-          const commands = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`);
-          commands.push('Z');
-          return commands.join(' ');
+          return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).concat('Z').join(' ');
         }
-
-        // Blend factor for quadratic corner rounding (0..0.42)
         const factor = Math.min(0.42, (smoothingPct / 100) * 0.45);
         const len = pts.length;
         const segStarts = [];
         const segEnds = [];
-
         for (let i = 0; i < len; i++) {
           const prev = pts[(i - 1 + len) % len];
           const curr = pts[i];
           const next = pts[(i + 1) % len];
-
-          const inDx = curr.x - prev.x;
-          const inDy = curr.y - prev.y;
-          const outDx = next.x - curr.x;
-          const outDy = next.y - curr.y;
-
           segStarts.push({
-            x: +(curr.x - inDx * factor).toFixed(2),
-            y: +(curr.y - inDy * factor).toFixed(2)
+            x: +(curr.x - (curr.x - prev.x) * factor).toFixed(2),
+            y: +(curr.y - (curr.y - prev.y) * factor).toFixed(2)
           });
           segEnds.push({
-            x: +(curr.x + outDx * factor).toFixed(2),
-            y: +(curr.y + outDy * factor).toFixed(2)
+            x: +(curr.x + (next.x - curr.x) * factor).toFixed(2),
+            y: +(curr.y + (next.y - curr.y) * factor).toFixed(2)
           });
         }
-
         let d = `M${segEnds[0].x} ${segEnds[0].y}`;
         for (let i = 1; i <= len; i++) {
           const idx = i % len;
           const corner = pts[idx];
-          const entryPt = segStarts[idx];
-          const exitPt = segEnds[idx];
-          d += ` L${entryPt.x} ${entryPt.y} Q${corner.x} ${corner.y} ${exitPt.x} ${exitPt.y}`;
+          d += ` L${segStarts[idx].x} ${segStarts[idx].y} Q${corner.x} ${corner.y} ${segEnds[idx].x} ${segEnds[idx].y}`;
         }
-        d += ' Z';
-        return d;
+        return `${d} Z`;
       }
 
-      /**
-       * Runs full conversion from current state and updates SVG output, palette UI, and preview.
-       */
       function runVectorization() {
         if (!state.rgbaData) return;
-
         try {
           const t0 = performance.now();
-          const {
-            colorCount,
-            smoothing,
-            simplification,
-            traceScale,
-            preserveAlpha,
-            roundCorners,
-            renderStyle
-          } = state.settings;
-
-          const scaleRatio = traceScale / 100;
-          const quantized = quantizePixels(
-            state.rgbaData,
-            state.imgWidth,
-            state.imgHeight,
-            scaleRatio,
-            colorCount,
-            preserveAlpha
-          );
-
+          const { colorCount, smoothing, simplification, traceScale, preserveAlpha, roundCorners, renderStyle } = state.settings;
+          const quantized = quantizePixels(state.rgbaData, state.imgWidth, state.imgHeight, traceScale / 100, colorCount, preserveAlpha);
           state.palette = quantized.palette;
           renderPaletteSwatches(quantized.palette);
 
@@ -1347,24 +1817,19 @@
           const srcH = state.imgHeight;
           const cellW = srcW / quantized.width;
           const cellH = srcH / quantized.height;
-
           const svgElements = [];
           let shapeCount = 0;
 
           if (renderStyle === 'blocks') {
-            // Horizontal run-length merged rectangle blocks per color
             for (let c = 0; c < quantized.palette.length; c++) {
               const color = quantized.palette[c];
               const rects = [];
-
               for (let y = 0; y < quantized.height; y++) {
                 let x = 0;
                 while (x < quantized.width) {
                   if (quantized.grid[y * quantized.width + x] === c) {
                     const startX = x;
-                    while (x < quantized.width && quantized.grid[y * quantized.width + x] === c) {
-                      x++;
-                    }
+                    while (x < quantized.width && quantized.grid[y * quantized.width + x] === c) x++;
                     const rx = +(startX * cellW).toFixed(2);
                     const ry = +(y * cellH).toFixed(2);
                     const rw = +((x - startX) * cellW).toFixed(2);
@@ -1379,18 +1844,13 @@
                   }
                 }
               }
-
-              if (rects.length > 0) {
-                svgElements.push(`  <g fill="${color.hex}">\n${rects.join('\n')}\n  </g>`);
-              }
+              if (rects.length > 0) svgElements.push(`  <g fill="${color.hex}">\n${rects.join('\n')}\n  </g>`);
             }
           } else {
-            // Contour path tracing per quantized color
             for (let c = 0; c < quantized.palette.length; c++) {
               const color = quantized.palette[c];
               const polygons = extractColorPolygons(quantized.grid, quantized.width, quantized.height, c);
               const paths = [];
-
               for (const poly of polygons) {
                 const simplified = simplifyPolygon(poly, simplification);
                 const d = polygonToSvgPath(simplified, cellW, smoothing, roundCorners);
@@ -1399,10 +1859,7 @@
                   shapeCount++;
                 }
               }
-
-              if (paths.length > 0) {
-                svgElements.push(`  <g fill="${color.hex}" fill-rule="evenodd">\n${paths.join('\n')}\n  </g>`);
-              }
+              if (paths.length > 0) svgElements.push(`  <g fill="${color.hex}" fill-rule="evenodd">\n${paths.join('\n')}\n  </g>`);
             }
           }
 
@@ -1413,10 +1870,8 @@
           ].join('\n');
 
           state.svgString = svgMarkup;
-
           const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
           const svgByteSize = new Blob([svgMarkup], { type: 'image/svg+xml' }).size;
-
           renderSvgOutputs(svgMarkup, shapeCount, svgByteSize, elapsedMs);
         } catch (err) {
           showBanner(`Vectorization error: ${err.message}`, 'error');
@@ -1425,20 +1880,16 @@
 
       function renderPaletteSwatches(palette) {
         if (!palette || palette.length === 0) {
-          el.paletteSwatches.innerHTML = '<span class="text-xs text-slate-400 italic">No opaque colors detected</span>';
+          el.paletteSwatches.innerHTML = '<span class="meta-muted" style="font-size:0.78rem;">No opaque colors detected</span>';
           el.paletteCountLabel.textContent = '0 colors';
           return;
         }
-
         el.paletteCountLabel.textContent = `${palette.length} ${palette.length === 1 ? 'color' : 'colors'}`;
         el.paletteSwatches.innerHTML = palette
           .map(
             (col) => `
-              <span
-                title="${col.hex.toUpperCase()} (${col.count} px)"
-                class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-mono text-slate-700 dark:text-slate-200"
-              >
-                <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background-color: ${col.hex};"></span>
+              <span class="swatch-chip font-mono" title="${col.hex.toUpperCase()} (${col.count} px)">
+                <span class="swatch-dot" style="background-color:${col.hex};"></span>
                 <span>${col.hex.toUpperCase()}</span>
               </span>
             `
@@ -1464,28 +1915,13 @@
         el.downloadSvgCodeBtn.disabled = false;
       }
 
-      // -----------------------------------------------------------------------
-      // View Modes, Comparison Slider & Zoom Controls
-      // -----------------------------------------------------------------------
       function switchViewMode(mode) {
         state.viewMode = mode;
-
-        const buttons = [
-          { btn: el.modeSliderBtn, active: mode === 'slider' },
-          { btn: el.modeSplitBtn, active: mode === 'split' },
-          { btn: el.modeSvgOnlyBtn, active: mode === 'svg-only' }
-        ];
-
-        buttons.forEach(({ btn, active }) => {
-          if (active) {
-            btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer';
-          } else {
-            btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
-          }
-        });
+        el.modeSliderBtn.classList.toggle('active', mode === 'slider');
+        el.modeSplitBtn.classList.toggle('active', mode === 'split');
+        el.modeSvgOnlyBtn.classList.toggle('active', mode === 'svg-only');
 
         if (!state.rgbaData) return;
-
         el.emptyPreviewState.classList.add('hidden');
         el.sliderViewContainer.classList.toggle('hidden', mode !== 'slider');
         el.splitViewContainer.classList.toggle('hidden', mode !== 'split');
@@ -1497,16 +1933,13 @@
         const clamped = Math.max(0, Math.min(100, pct));
         state.sliderPos = clamped;
         el.sliderDivider.style.left = `${clamped}%`;
-        // Clip original PNG from right by (100 - clamped)%
-        const rightClip = (100 - clamped).toFixed(2);
-        el.sliderPngClipLayer.style.clipPath = `inset(0 ${rightClip}% 0 0)`;
+        el.sliderPngClipLayer.style.clipPath = `inset(0 ${(100 - clamped).toFixed(2)}% 0 0)`;
       }
 
       function updateSliderFromClientX(clientX) {
         const rect = el.sliderViewContainer.getBoundingClientRect();
         if (!rect.width) return;
-        const pct = ((clientX - rect.left) / rect.width) * 100;
-        updateSliderPosition(pct);
+        updateSliderPosition(((clientX - rect.left) / rect.width) * 100);
       }
 
       function setZoom(newZoom) {
@@ -1519,9 +1952,6 @@
         el.svgOnlyLayer.style.transform = transformVal;
       }
 
-      // -----------------------------------------------------------------------
-      // Settings Sync & Reset
-      // -----------------------------------------------------------------------
       function describeSmoothing(val) {
         if (val <= 15) return `Crisp (${val}%)`;
         if (val <= 55) return `Medium (${val}%)`;
@@ -1532,16 +1962,12 @@
         const s = state.settings;
         el.colorCountInput.value = s.colorCount;
         el.colorCountValue.textContent = String(s.colorCount);
-
         el.smoothingInput.value = s.smoothing;
         el.smoothingValue.textContent = describeSmoothing(s.smoothing);
-
         el.simplificationInput.value = s.simplification;
         el.simplificationValue.textContent = `${s.simplification}%`;
-
         el.traceScaleInput.value = s.traceScale;
         el.traceScaleValue.textContent = `${s.traceScale}%`;
-
         el.preserveAlphaCheckbox.checked = s.preserveAlpha;
         el.roundCornersCheckbox.checked = s.roundCorners;
         el.renderStyleSelect.value = s.renderStyle;
@@ -1561,33 +1987,40 @@
         scheduleConversion(0);
       }
 
-      // -----------------------------------------------------------------------
-      // Clipboard Copy & SVG File Download
-      // -----------------------------------------------------------------------
-      function copySvgCode() {
-        if (!state.svgString) return;
-        try {
-          const tempTextarea = document.createElement('textarea');
-          tempTextarea.value = state.svgString;
-          tempTextarea.setAttribute('readonly', '');
-          tempTextarea.style.position = 'fixed';
-          tempTextarea.style.left = '-9999px';
-          document.body.appendChild(tempTextarea);
-          tempTextarea.select();
-          const copied = document.execCommand('copy');
-          document.body.removeChild(tempTextarea);
+      function onCopiedSuccess() {
+        el.copyBtnText.textContent = 'Copied!';
+        setTimeout(() => {
+          el.copyBtnText.textContent = 'Copy SVG';
+        }, 1800);
+        showBanner('SVG markup copied to clipboard.', 'success');
+      }
 
-          if (copied) {
-            el.copyBtnText.textContent = 'Copied!';
-            setTimeout(() => {
-              el.copyBtnText.textContent = 'Copy SVG';
-            }, 1800);
-            showBanner('SVG markup copied to clipboard.', 'success');
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand('copy')) {
+            onCopiedSuccess();
           } else {
             showBanner('Unable to copy automatically. Select the code block to copy manually.', 'error');
           }
         } catch (err) {
           showBanner(`Copy failed: ${err.message}`, 'error');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copySvgCode() {
+        if (!state.svgString) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(state.svgString).then(onCopiedSuccess).catch(() => fallbackCopy(state.svgString));
+        } else {
+          fallbackCopy(state.svgString);
         }
       }
 
@@ -1609,146 +2042,138 @@
         }
       }
 
-      // -----------------------------------------------------------------------
-      // Event Listeners Setup
-      // -----------------------------------------------------------------------
-      function bindEvents() {
-        el.themeToggleBtn.addEventListener('click', toggleTheme);
-        el.sampleBtn.addEventListener('click', loadSamplePng);
-        el.closeBannerBtn.addEventListener('click', hideBanner);
-        el.clearFileBtn.addEventListener('click', clearLoadedImage);
-        el.resetSettingsBtn.addEventListener('click', resetSettingsToDefaults);
+      el.sampleBtn.addEventListener('click', loadSamplePng);
+      el.closeBannerBtn.addEventListener('click', hideBanner);
+      el.clearFileBtn.addEventListener('click', clearLoadedImage);
+      el.resetSettingsBtn.addEventListener('click', resetSettingsToDefaults);
 
-        // Dropzone click & keyboard trigger
-        el.dropzone.addEventListener('click', () => el.fileInput.click());
-        el.dropzone.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            el.fileInput.click();
-          }
+      el.dropzone.addEventListener('click', () => el.fileInput.click());
+      el.dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+
+      el.fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]);
+      });
+
+      ['dragenter', 'dragover'].forEach((evtName) => {
+        el.dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.add('drag-active');
         });
+      });
 
-        el.fileInput.addEventListener('change', (e) => {
-          if (e.target.files && e.target.files[0]) {
-            handleFileSelect(e.target.files[0]);
-          }
+      ['dragleave', 'drop'].forEach((evtName) => {
+        el.dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.remove('drag-active');
         });
+      });
 
-        // Drag and drop events
-        ['dragenter', 'dragover'].forEach((evtName) => {
-          el.dropzone.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            el.dropzone.classList.add('border-brand-500', 'bg-brand-50/60', 'dark:bg-brand-950/30');
-          });
-        });
+      el.dropzone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) handleFileSelect(files[0]);
+      });
 
-        ['dragleave', 'drop'].forEach((evtName) => {
-          el.dropzone.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            el.dropzone.classList.remove('border-brand-500', 'bg-brand-50/60', 'dark:bg-brand-950/30');
-          });
-        });
+      el.colorCountInput.addEventListener('input', (e) => {
+        state.settings.colorCount = Number(e.target.value);
+        el.colorCountValue.textContent = String(state.settings.colorCount);
+        scheduleConversion(90);
+      });
 
-        el.dropzone.addEventListener('drop', (e) => {
-          const files = e.dataTransfer && e.dataTransfer.files;
-          if (files && files[0]) {
-            handleFileSelect(files[0]);
-          }
-        });
+      el.smoothingInput.addEventListener('input', (e) => {
+        state.settings.smoothing = Number(e.target.value);
+        el.smoothingValue.textContent = describeSmoothing(state.settings.smoothing);
+        scheduleConversion(80);
+      });
 
-        // Settings listeners
-        el.colorCountInput.addEventListener('input', (e) => {
-          state.settings.colorCount = Number(e.target.value);
-          el.colorCountValue.textContent = String(state.settings.colorCount);
-          scheduleConversion(90);
-        });
+      el.simplificationInput.addEventListener('input', (e) => {
+        state.settings.simplification = Number(e.target.value);
+        el.simplificationValue.textContent = `${state.settings.simplification}%`;
+        scheduleConversion(80);
+      });
 
-        el.smoothingInput.addEventListener('input', (e) => {
-          state.settings.smoothing = Number(e.target.value);
-          el.smoothingValue.textContent = describeSmoothing(state.settings.smoothing);
-          scheduleConversion(80);
-        });
+      el.traceScaleInput.addEventListener('input', (e) => {
+        state.settings.traceScale = Number(e.target.value);
+        el.traceScaleValue.textContent = `${state.settings.traceScale}%`;
+        scheduleConversion(100);
+      });
 
-        el.simplificationInput.addEventListener('input', (e) => {
-          state.settings.simplification = Number(e.target.value);
-          el.simplificationValue.textContent = `${state.settings.simplification}%`;
-          scheduleConversion(80);
-        });
+      el.preserveAlphaCheckbox.addEventListener('change', (e) => {
+        state.settings.preserveAlpha = e.target.checked;
+        scheduleConversion(40);
+      });
 
-        el.traceScaleInput.addEventListener('input', (e) => {
-          state.settings.traceScale = Number(e.target.value);
-          el.traceScaleValue.textContent = `${state.settings.traceScale}%`;
-          scheduleConversion(100);
-        });
+      el.roundCornersCheckbox.addEventListener('change', (e) => {
+        state.settings.roundCorners = e.target.checked;
+        scheduleConversion(40);
+      });
 
-        el.preserveAlphaCheckbox.addEventListener('change', (e) => {
-          state.settings.preserveAlpha = e.target.checked;
-          scheduleConversion(40);
-        });
+      el.renderStyleSelect.addEventListener('change', (e) => {
+        state.settings.renderStyle = e.target.value;
+        scheduleConversion(40);
+      });
 
-        el.roundCornersCheckbox.addEventListener('change', (e) => {
-          state.settings.roundCorners = e.target.checked;
-          scheduleConversion(40);
-        });
+      el.modeSliderBtn.addEventListener('click', () => switchViewMode('slider'));
+      el.modeSplitBtn.addEventListener('click', () => switchViewMode('split'));
+      el.modeSvgOnlyBtn.addEventListener('click', () => switchViewMode('svg-only'));
 
-        el.renderStyleSelect.addEventListener('change', (e) => {
-          state.settings.renderStyle = e.target.value;
-          scheduleConversion(40);
-        });
+      el.zoomInBtn.addEventListener('click', () => setZoom(state.zoom + 0.25));
+      el.zoomOutBtn.addEventListener('click', () => setZoom(state.zoom - 0.25));
+      el.zoomResetBtn.addEventListener('click', () => setZoom(1));
 
-        // Preview mode tabs
-        el.modeSliderBtn.addEventListener('click', () => switchViewMode('slider'));
-        el.modeSplitBtn.addEventListener('click', () => switchViewMode('split'));
-        el.modeSvgOnlyBtn.addEventListener('click', () => switchViewMode('svg-only'));
+      el.sliderViewContainer.addEventListener('mousedown', (e) => {
+        state.isDraggingSlider = true;
+        updateSliderFromClientX(e.clientX);
+      });
 
-        // Zoom controls
-        el.zoomInBtn.addEventListener('click', () => setZoom(state.zoom + 0.25));
-        el.zoomOutBtn.addEventListener('click', () => setZoom(state.zoom - 0.25));
-        el.zoomResetBtn.addEventListener('click', () => setZoom(1));
+      window.addEventListener('mousemove', (e) => {
+        if (!state.isDraggingSlider) return;
+        updateSliderFromClientX(e.clientX);
+      });
 
-        // Interactive comparison slider (Mouse + Touch)
-        el.sliderViewContainer.addEventListener('mousedown', (e) => {
-          state.isDraggingSlider = true;
-          updateSliderFromClientX(e.clientX);
-        });
+      window.addEventListener('mouseup', () => {
+        state.isDraggingSlider = false;
+      });
 
-        window.addEventListener('mousemove', (e) => {
-          if (!state.isDraggingSlider) return;
-          updateSliderFromClientX(e.clientX);
-        });
+      el.sliderViewContainer.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        state.isDraggingSlider = true;
+        updateSliderFromClientX(e.touches[0].clientX);
+      }, { passive: true });
 
-        window.addEventListener('mouseup', () => {
-          state.isDraggingSlider = false;
-        });
+      window.addEventListener('touchmove', (e) => {
+        if (!state.isDraggingSlider || !e.touches || !e.touches[0]) return;
+        updateSliderFromClientX(e.touches[0].clientX);
+      }, { passive: true });
 
-        el.sliderViewContainer.addEventListener('touchstart', (e) => {
-          if (!e.touches || !e.touches[0]) return;
-          state.isDraggingSlider = true;
-          updateSliderFromClientX(e.touches[0].clientX);
-        }, { passive: true });
+      window.addEventListener('touchend', () => {
+        state.isDraggingSlider = false;
+      });
 
-        window.addEventListener('touchmove', (e) => {
-          if (!state.isDraggingSlider || !e.touches || !e.touches[0]) return;
-          updateSliderFromClientX(e.touches[0].clientX);
-        }, { passive: true });
+      el.copyCodeBtn.addEventListener('click', copySvgCode);
+      el.downloadSvgBtn.addEventListener('click', downloadSvgFile);
+      el.downloadSvgCodeBtn.addEventListener('click', downloadSvgFile);
 
-        window.addEventListener('touchend', () => {
-          state.isDraggingSlider = false;
-        });
-
-        // Copy & download buttons
-        el.copyCodeBtn.addEventListener('click', copySvgCode);
-        el.downloadSvgBtn.addEventListener('click', downloadSvgFile);
-        el.downloadSvgCodeBtn.addEventListener('click', downloadSvgFile);
-      }
-
-      // Initialize application
-      initTheme();
       syncSettingsUI();
-      bindEvents();
     })();
+  </script>
+
+  <!-- Deferred GTM so it does not block initial rendering -->
+  <script>
+    window.addEventListener('load', function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+      document.head.appendChild(s);
+    });
   </script>
 </body>
 </html>

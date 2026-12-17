@@ -61,7 +61,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -72,8 +71,181 @@
       }
     };
   </script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --container-max: 1200px;
+      --header-height: 68px;
+    }
+
+    .site-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .footer-nav a {
+      white-space: nowrap;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo {
+        width: 154px;
+        height: 40px;
+      }
+
+      .header-badge {
+        display: none;
+      }
+
+      .footer-nav {
+        gap: 10px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 overflow-x-hidden">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
   <!-- Google Tag Manager (noscript) -->
   <noscript>
     <iframe
@@ -84,53 +256,26 @@
     ></iframe>
   </noscript>
 
-  <!-- Sticky Header (Matches Main Page Logo Setup) -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="../index.html" class="flex items-center gap-2.5 group focus:outline-none min-w-0">
+  <header class="site-header" id="top">
+    <div class="site-container header-inner">
+      <a href="../index.html" class="brand-link" aria-label="OryoHub Home">
         <img
-          src="../assets/images/logo.svg"
+          src="../assets/images/logo.png"
           alt="OryoHub Logo"
-          class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 shrink-0"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
         />
-        <div style="display:none" class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 items-center justify-center p-1.5 shadow-sm shrink-0">
-          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="oryoGradAbout" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="50%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradAbout)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
-            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <span class="text-xs font-mono font-semibold text-slate-400 dark:text-slate-500 truncate">/ about</span>
       </a>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a
-          href="../index.html"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
-        >
-          All Tools
-        </a>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          aria-label="Toggle dark or light theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-        >
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <div class="header-actions">
+        <a href="../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
@@ -139,63 +284,63 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
 
     <!-- 1. What OryoHub Is -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-3">
-      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60">
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-200/70">
         <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
         Free Online Utilities • 23+ Tools
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
         About OryoHub
       </h1>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
         <strong>OryoHub</strong> is a free online tool website built for everyday tasks worldwide. We provide <strong>23+ free tools</strong>—including calculators, image, video, and AI tools—for <strong>students, job seekers, shopkeepers, and everyone</strong>. No login, no sign-up, and no hidden charges.
       </p>
     </section>
 
     <!-- 2. Why We Built OryoHub -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-2.5">
-      <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Why We Built OryoHub</h2>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-2.5">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900">Why We Built OryoHub</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
         We made OryoHub because most tool websites ask for money, show too many ads, or ask for login. We wanted a simple, easy-to-use website where anyone can open a tool, use it in <strong>10 seconds</strong>, and leave. That’s it.
       </p>
     </section>
 
     <!-- 3. Complete Toolkit List (23 Tools) -->
-    <section aria-labelledby="toolkitHeading" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+    <section aria-labelledby="toolkitHeading" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <h2 id="toolkitHeading" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+        <h2 id="toolkitHeading" class="text-base sm:text-lg font-bold text-slate-900">
           What You’ll Find in the OryoHub Toolkit (23 Tools)
         </h2>
-        <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 shrink-0">
+        <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-blue-50 text-blue-600 shrink-0">
           23 Tools
         </span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
-          <h3 class="font-bold text-slate-900 dark:text-white">Calculators &amp; Converters</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+          <h3 class="font-bold text-slate-900">Calculators &amp; Converters</h3>
+          <p class="text-slate-600 leading-relaxed">
             Age Calculator, BMI Calculator, Currency Converter, Loan Calculator, Salary Calculator, and Unit Converter for daily math, health metrics, money, and measurements.
           </p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
-          <h3 class="font-bold text-slate-900 dark:text-white">PDF, Docs &amp; Spreadsheets</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+          <h3 class="font-bold text-slate-900">PDF, Docs &amp; Spreadsheets</h3>
+          <p class="text-slate-600 leading-relaxed">
             Image to PDF, PDF to Word, Word Editor, XLSX Editor, and Invoice Generator for study work, office files, and business billing.
           </p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
-          <h3 class="font-bold text-slate-900 dark:text-white">Image &amp; Video Utilities</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+          <h3 class="font-bold text-slate-900">Image &amp; Video Utilities</h3>
+          <p class="text-slate-600 leading-relaxed">
             Image Compressor, PNG to SVG Vectorizer, Video Compressor, and YouTube Thumbnail Downloader for fast media optimization and sharing.
           </p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
-          <h3 class="font-bold text-slate-900 dark:text-white">Writing, AI, Security &amp; Web Tools</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+          <h3 class="font-bold text-slate-900">Writing, AI, Security &amp; Web Tools</h3>
+          <p class="text-slate-600 leading-relaxed">
             AI Resume Builder, AI Caption Builder, Grammar Checker, Plagiarism Checker, Name Generator, Password Generator, QR Code Generator, and Website Speed Checker.
           </p>
         </div>
@@ -203,69 +348,69 @@
     </section>
 
     <!-- 4. Privacy & Data Safety -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-2.5">
-      <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Your Privacy Is Safe</h2>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-2.5">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900">Your Privacy Is Safe</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
         Your privacy is safe—our tools work <strong>100% in your browser</strong>. Your images or files are never uploaded to our server. When you close the page, everything is gone. We don’t sell your data.
       </p>
     </section>
 
     <!-- 5. Clear Disclaimer -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-2">
-      <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Important Note</h2>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-2">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900">Important Note</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
         <strong>OryoHub</strong> is not related to <strong>Genshin Impact</strong> or any video game. OryoHub is only a free tools website.
       </p>
     </section>
 
     <!-- 6. Contact Note -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <p class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p class="text-xs sm:text-sm font-semibold text-slate-900">
         Fast, free tools for everyone.
       </p>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+      <p class="text-xs sm:text-sm text-slate-600">
         For any question or suggestion, contact us at
-        <a href="mailto:oryohub@oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">oryohub@oryohub.com</a>
+        <a href="mailto:oryohub@oryohub.com" class="font-semibold text-blue-600 hover:underline">oryohub@oryohub.com</a>
         or visit
-        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">oryohub.com</a>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 hover:underline">oryohub.com</a>
         <span class="text-xs text-slate-400">(dedicated contact page coming soon).</span>
       </p>
     </section>
 
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-6">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
-      <span>OryoHub • Free Online Tools</span>
-      <div class="flex items-center gap-3">
-        <a href="../index.html" class="hover:text-blue-600 dark:hover:text-sky-400">Home</a>
-        <a href="privacy-policy.html" class="hover:text-blue-600 dark:hover:text-sky-400">Privacy</a>
-        <a href="terms.html" class="hover:text-blue-600 dark:hover:text-sky-400">Terms</a>
+  <footer class="site-footer">
+    <div class="site-container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
       </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
     (function () {
-      'use strict';
-      const html = document.documentElement;
-      const toggleBtn = document.getElementById('themeToggleBtn');
-
-      try {
-        const saved = localStorage.getItem('oryohub_theme');
-        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          html.classList.add('dark');
-        }
-      } catch (_) {}
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-          const isDark = html.classList.toggle('dark');
-          try {
-            localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
-          } catch (_) {}
-        });
+      var yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
       }
     })();
   </script>

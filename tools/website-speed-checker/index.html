@@ -3,8 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="description" content="OryoHub Website Speed Checker — Measure browser response timing, estimate Core Web Vitals and page load speeds across 3G/4G/Fiber networks, and review optimization steps locally in your browser." />
-  <title>Website Speed Checker — OryoHub</title>
+  <link rel="canonical" href="https://oryohub.com/index.html" />
+  <title>Website Speed Checker &amp; Core Web Vitals Tool — OryoHub</title>
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:title" content="Website Speed Checker &amp; Core Web Vitals Tool — OryoHub" />
+  <meta property="og:description" content="Measure browser response timing, simulate 3G/4G/Fiber load times, and preview Core Web Vitals locally in your browser." />
+  <meta property="og:url" content="https://oryohub.com/index.html" />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Website Speed Checker &amp; Core Web Vitals Tool — OryoHub" />
+  <meta name="twitter:description" content="Free client-side website speed test, network simulator, and Core Web Vitals checklist by OryoHub." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
 
   <!-- Brand Icons & Manifest -->
   <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
@@ -25,6 +39,70 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
           crossorigin="anonymous"></script>
   -->
+
+  <!-- Structured Data: SEO, AEO & GEO (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://oryohub.com/index.html#webapp",
+        "name": "OryoHub Website Speed Checker",
+        "url": "https://oryohub.com/index.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and a modern web browser.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "OryoHub",
+          "url": "https://oryohub.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://oryohub.com/assets/images/icon.png"
+          }
+        },
+        "description": "Client-side website speed test tool that measures browser fetch timing, estimates load times across 3G, 4G, and Fiber connections, and models Core Web Vitals optimization gains."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://oryohub.com/index.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the OryoHub Website Speed Checker measure performance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It runs a lightweight browser fetch timing probe where cross-origin policies permit and pairs it with a client-side network simulator to estimate load times across Slow 3G, Regular 3G, 4G LTE, Broadband, and Fiber."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are good Core Web Vitals targets for a website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Commonly cited good thresholds are Largest Contentful Paint (LCP) at or under 2.5 seconds, Interaction to Next Paint (INP) at or under 200 milliseconds, and Cumulative Layout Shift (CLS) at or under 0.1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can a browser speed probe show blocked or CORS restrictions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Third-party servers control cross-origin requests. When direct browser timing is restricted, use the included Page Weight Simulator or launch Google PageSpeed Insights for full multi-asset lab diagnostics."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -659,6 +737,57 @@
       font-weight: 600;
     }
 
+    /* GEO & AEO Sections */
+    .geo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .geo-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+    }
+
+    .geo-box h3 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .geo-box p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+    }
+
+    .faq-item h3 {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
     /* Shared Single-Row Footer matching OryoHub */
     .site-footer {
       background-color: var(--bg-surface);
@@ -726,7 +855,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .workspace-grid {
+      .workspace-grid,
+      .geo-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -792,7 +922,7 @@
           Measure browser response timing, estimate load times across mobile and broadband connections, and preview Core Web Vitals right in your browser.
         </p>
         <div class="privacy-notice" role="note">
-          <strong>Client-Side Timing Note:</strong> Browser network requests are subject to cross-origin (CORS) security policies on external sites. Use the page weight simulator, checklist, or direct external audit links below for full multi-asset lab diagnostics.
+          <strong>Direct Answer (AEO):</strong> A website speed test evaluates how fast a page responds and transfers assets over a network. Use OryoHub's browser probe, payload simulator, and Core Web Vitals checklist below to spot bottlenecks before running a full lab audit.
         </div>
       </section>
 
@@ -1017,6 +1147,49 @@
           </div>
         </section>
       </div>
+
+      <!-- GEO Benchmark Reference -->
+      <section aria-label="Core Web Vitals reference benchmarks" class="card">
+        <div class="card-header-bar">
+          <h2>Core Web Vitals Reference Benchmarks</h2>
+          <span class="status-text mono">Good thresholds</span>
+        </div>
+        <div class="geo-grid">
+          <div class="geo-box">
+            <h3>LCP &le; 2.5s</h3>
+            <p>Largest Contentful Paint measures main-content rendering speed. Keep hero images compressed and avoid blocking scripts.</p>
+          </div>
+          <div class="geo-box">
+            <h3>INP &le; 200ms</h3>
+            <p>Interaction to Next Paint tracks responsiveness to clicks, taps, and inputs. Keep main-thread tasks short.</p>
+          </div>
+          <div class="geo-box">
+            <h3>CLS &le; 0.10</h3>
+            <p>Cumulative Layout Shift prevents unexpected jumps. Always set explicit width and height attributes on media.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AEO FAQ Section -->
+      <section aria-label="Frequently asked questions" class="card">
+        <div class="card-header-bar">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How does the OryoHub Website Speed Checker measure performance?</h3>
+            <p>It performs a client-side fetch timing request where cross-origin policies permit and calculates estimated load times across mobile and broadband profiles using RTT and payload size.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What are good Core Web Vitals targets for a website?</h3>
+            <p>Target LCP at or below 2.5s, INP at or below 200ms, and CLS at or below 0.10 across both mobile and desktop viewports.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why can a browser probe show blocked or CORS restrictions?</h3>
+            <p>External origins restrict full timing headers in the browser. Use the payload simulator for modeling and open Google PageSpeed Insights for multi-asset lab waterfalls.</p>
+          </div>
+        </div>
+      </section>
 
       <!-- Bottom AdSense Banner Block (Commented out until Google AdSense approval) -->
       <!--

@@ -6,12 +6,14 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
   <!-- Primary SEO Meta Tags -->
-  <title>Free Live Currency Converter &amp; Exchange Rate Calculator | OryoHub</title>
-  <meta name="description" content="Convert USD to EUR, GBP, CAD, MXN, JPY, INR, PKR and 160+ world currencies instantly with live exchange rates. Fast, free, offline-ready browser currency calculator by OryoHub." />
-  <meta name="keywords" content="currency converter, live exchange rates, USD to EUR, USD to GBP, USD to CAD, USD to MXN, USD to INR, USD to PKR, foreign exchange calculator, money converter, oryohub" />
+  <title>Currency Converter Calculator &amp; Money Converter Online | OryoHub</title>
+  <meta name="description" content="Free online currency converter calculator for 160+ global currencies including USD, EUR, GBP, CAD, MXN, JPY, AUD, INR, and PKR. Instant browser conversion with offline cached rates." />
+  <meta name="keywords" content="currency converter calculator, money converter online, live exchange rates, foreign exchange calculator, USD to EUR, USD to GBP, USD to CAD, USD to JPY, USD to INR, USD to PKR, OryoHub" />
   <meta name="author" content="OryoHub" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://oryohub.com/tools/currency-converter/" />
+  <link rel="alternate" hreflang="en" href="https://oryohub.com/tools/currency-converter/" />
+  <link rel="alternate" hreflang="x-default" href="https://oryohub.com/tools/currency-converter/" />
 
   <!-- Brand Icons & Manifest -->
   <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
@@ -22,15 +24,25 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OryoHub" />
-  <meta property="og:title" content="Free Live Currency Converter &amp; Exchange Rate Calculator | OryoHub" />
-  <meta property="og:description" content="Instant foreign exchange rate calculator for 160+ currencies. Works offline with cached browser rates. Free &amp; no sign-up." />
+  <meta property="og:title" content="Currency Converter Calculator &amp; Money Converter Online | OryoHub" />
+  <meta property="og:description" content="Convert 160+ global currencies online in real time with offline browser caching. Free, fast, and no sign-up." />
   <meta property="og:url" content="https://oryohub.com/tools/currency-converter/" />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free Live Currency Converter | OryoHub" />
-  <meta name="twitter:description" content="Convert 160+ global currencies in real time directly in your browser." />
+  <meta name="twitter:title" content="Currency Converter Calculator | OryoHub" />
+  <meta name="twitter:description" content="Online money converter for 160+ world currencies with local browser caching." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Google Tag Manager & gtag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 
   <!-- Google AdSense Script (Enable after approval; replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
   <!--
@@ -38,50 +50,63 @@
           crossorigin="anonymous"></script>
   -->
 
-  <!-- Structured Data (JSON-LD) for Google Rich Results -->
+  <!-- Structured Data (JSON-LD) for SEO, AEO & GEO -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
+        "@id": "https://oryohub.com/tools/currency-converter/#webapp",
         "name": "OryoHub Currency Converter",
         "url": "https://oryohub.com/tools/currency-converter/",
         "applicationCategory": "FinanceApplication",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "browserRequirements": "Requires JavaScript and a modern web browser.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free real-time online currency converter and foreign exchange rate calculator supporting over 160 global currencies with offline browser storage."
+        "publisher": {
+          "@type": "Organization",
+          "name": "OryoHub",
+          "url": "https://oryohub.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://oryohub.com/assets/images/icon.png"
+          }
+        },
+        "description": "Worldwide online currency converter calculator supporting 160+ fiat exchange rates with local browser caching and offline fallback."
       },
       {
         "@type": "FAQPage",
+        "@id": "https://oryohub.com/tools/currency-converter/#faq",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "How accurate are the exchange rates on OryoHub Currency Converter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "OryoHub fetches live mid-market foreign exchange rates updated regularly and caches them directly in your browser so you always have fast access even on slow connections."
+              "text": "OryoHub fetches mid-market foreign exchange rates and caches them locally in your browser. Banks, cards, and transfer providers may add separate spreads or fees."
             }
           },
           {
             "@type": "Question",
-            "name": "Does this currency converter work offline?",
+            "name": "Does this currency converter calculator work offline?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Once you visit OryoHub, the latest exchange rates and your preferred currencies are saved locally in your browser storage, allowing instant conversions even without an internet connection."
+              "text": "Yes. Once loaded, the latest fetched rates and your selected currency pair are saved in browser storage so conversions continue working offline."
             }
           },
           {
             "@type": "Question",
-            "name": "Is OryoHub Currency Converter completely free?",
+            "name": "Is OryoHub Currency Converter free worldwide?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, OryoHub is 100% free to use with zero hidden fees, subscriptions, or account registration required."
+              "text": "Yes. It is free to use globally with no registration or server-side tracking of your conversion amounts."
             }
           }
         ]
@@ -119,16 +144,8 @@
       --header-height: 68px;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -141,737 +158,119 @@
       display: flex;
       flex-direction: column;
     }
-
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input,
-    select {
-      font-family: inherit;
-    }
-
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
     input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: 16px;
-    }
-
-    .container-narrow {
-      width: 100%;
-      max-width: 896px;
-      margin-inline: auto;
-      padding-inline: 16px;
-    }
-
-    /* Sticky Header matching OryoHub */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      min-height: var(--header-height);
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: var(--header-height);
-      padding-block: 8px;
-    }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo {
-      width: 170px;
-      height: 44px;
-      min-width: 170px;
-      min-height: 44px;
-      max-width: 170px;
-      max-height: 44px;
-      object-fit: contain;
-      object-position: left center;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pill-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background-color: var(--bg-muted);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 0.84rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .pill-btn:hover {
-      background-color: #e2e8f0;
-    }
-
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background-color: var(--trust-bg);
-      border: 1px solid var(--trust-border);
-      color: var(--trust-text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--trust-dot);
-      flex-shrink: 0;
-    }
-
-    .main-content {
-      flex: 1;
-      padding: 28px 0 36px;
-    }
-
-    /* AdSense Boxes */
-    .ad-section {
-      padding: 6px 0 18px;
-    }
-
-    .ad-box {
-      width: 100%;
-      min-height: 96px;
-      padding: 10px 14px;
-      background-color: var(--bg-surface);
-      border: 1px dashed #94a3b8;
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .ad-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    /* Hero & Converter */
-    .converter-section {
-      padding: 12px 0 28px;
-    }
-
-    .hero-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .hero-header h1 {
-      margin: 0;
-      font-size: clamp(1.85rem, 4vw, 2.85rem);
-      line-height: 1.15;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .hero-header p {
-      margin: 12px auto 0;
-      max-width: 660px;
-      font-size: 1rem;
-      color: var(--text-secondary);
-    }
-
-    .converter-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-    }
-
-    .converter-topbar {
-      background-color: var(--brand-navy);
-      color: #ffffff;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .topbar-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .topbar-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.78rem;
-      color: #e2e8f0;
-    }
-
-    .refresh-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border: none;
-      border-radius: 6px;
-      background-color: var(--accent);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .refresh-btn:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .converter-body {
-      padding: 24px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 3fr 3fr 1.5fr 3fr;
-      gap: 14px;
-      align-items: end;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .field-input,
-    .field-select {
-      width: 100%;
-      height: 48px;
-      padding: 0 14px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .field-input {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .field-select {
-      cursor: pointer;
-    }
-
-    .field-input:focus,
-    .field-select:focus {
-      outline: none;
-      border-color: var(--accent);
-      background-color: var(--bg-surface);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-    }
-
-    .swap-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .swap-btn {
-      width: 48px;
-      height: 48px;
-      border: none;
-      border-radius: var(--radius-md);
-      background-color: var(--accent);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .swap-btn:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .swap-btn:active {
-      transform: scale(0.96);
-    }
-
-    .result-box {
-      margin-top: 24px;
-      padding: 20px 22px;
-      border-radius: var(--radius-lg);
-      background-color: var(--bg-muted);
-      border: 1px solid var(--border-color);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .result-sub {
-      margin: 0;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .result-main {
-      margin-top: 4px;
-      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
-      line-height: 1.15;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .result-rate {
-      margin: 6px 0 0;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border: none;
-      border-radius: var(--radius-md);
-      background-color: var(--accent);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .copy-btn:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .quick-pairs-wrap {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .quick-pairs-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-    }
-
-    .quick-pairs-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .quick-pair {
-      padding: 6px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-muted);
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .quick-pair:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    /* Rates Table */
-    .rates-section {
-      padding: 20px 0 28px;
-    }
-
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .rates-header {
-      padding: 16px 24px;
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .rates-header h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .rates-header p {
-      margin: 2px 0 0;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .base-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    .rates-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.88rem;
-    }
-
-    .rates-table th {
-      padding: 12px 24px;
-      background-color: var(--bg-page);
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .rates-table th.num,
-    .rates-table td.num {
-      text-align: right;
-    }
-
-    .rates-table td {
-      padding: 13px 24px;
-      border-bottom: 1px solid #f1f5f9;
-      color: var(--text-primary);
-    }
-
-    .rates-table tbody tr {
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .rates-table tbody tr:hover {
-      background-color: var(--bg-page);
-    }
-
-    /* Features & FAQ */
-    .info-section {
-      padding: 36px 0;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .section-heading-center {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 32px;
-    }
-
-    .section-heading-center h2 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .section-heading-center p {
-      margin: 8px 0 0;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .feature-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .feature-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-
-    .feature-card h3 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .feature-card p {
-      margin: 6px 0 0;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .faq-item {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .faq-item h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .faq-item p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 60;
-      background-color: var(--text-primary);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Shared Single-Row Footer matching OryoHub */
-    .site-footer {
-      background-color: var(--bg-surface);
-      border-top: 1px solid var(--border-color);
-      padding: 22px 0;
-      margin-top: 28px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .footer-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .footer-icon {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-      min-height: 28px;
-      max-width: 28px;
-      max-height: 28px;
-      object-fit: contain;
-    }
-
-    .footer-nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: nowrap;
-      gap: 14px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
-
-    .footer-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .footer-nav a {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .footer-nav a:hover {
-      color: var(--text-primary);
-      text-decoration: underline;
-    }
-
-    .footer-copy {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 960px) {
-      .features-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 768px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .swap-btn {
-        width: 100%;
-      }
-    }
-
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 16px; }
+    .container-narrow { width: 100%; max-width: 896px; margin-inline: auto; padding-inline: 16px; }
+
+    .site-header { position: sticky; top: 0; z-index: 50; min-height: var(--header-height); background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--header-height); padding-block: 8px; }
+    .brand-link { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .brand-logo { width: 170px; height: 44px; min-width: 170px; min-height: 44px; max-width: 170px; max-height: 44px; object-fit: contain; object-position: left center; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .pill-btn { padding: 6px 14px; border-radius: 999px; background-color: var(--bg-muted); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.84rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .pill-btn:hover { background-color: #e2e8f0; }
+    .header-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background-color: var(--trust-bg); border: 1px solid var(--trust-border); color: var(--trust-text); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--trust-dot); flex-shrink: 0; }
+
+    .main-content { flex: 1; padding: 28px 0 36px; }
+    .ad-section { padding: 6px 0 18px; }
+    .ad-box { width: 100%; min-height: 96px; padding: 10px 14px; background-color: var(--bg-surface); border: 1px dashed #94a3b8; border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .ad-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+
+    .converter-section { padding: 12px 0 28px; }
+    .hero-header { text-align: center; margin-bottom: 28px; }
+    .hero-header h1 { margin: 0; font-size: clamp(1.85rem, 4vw, 2.85rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
+    .hero-header p { margin: 12px auto 0; max-width: 680px; font-size: 1rem; color: var(--text-secondary); }
+    .aeo-note { margin: 14px auto 0; max-width: 680px; padding: 10px 14px; border-radius: var(--radius-md); background-color: var(--accent-soft); border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.86rem; }
+
+    .converter-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .converter-topbar { background-color: var(--brand-navy); color: #ffffff; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .topbar-left { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; }
+    .topbar-right { display: inline-flex; align-items: center; gap: 12px; font-size: 0.78rem; color: #e2e8f0; }
+    .refresh-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border: none; border-radius: 6px; background-color: var(--accent); color: #ffffff; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .refresh-btn:hover { background-color: var(--accent-hover); }
+
+    .converter-body { padding: 24px; }
+    .form-grid { display: grid; grid-template-columns: 3fr 3fr 1.5fr 3fr; gap: 14px; align-items: end; }
+    .field-label { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 6px; }
+    .field-input, .field-select { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background-color: var(--bg-page); color: var(--text-primary); font-size: 0.95rem; font-weight: 600; }
+    .field-input { font-size: 1.1rem; font-weight: 700; }
+    .field-select { cursor: pointer; }
+    .field-input:focus, .field-select:focus { outline: none; border-color: var(--accent); background-color: var(--bg-surface); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14); }
+    .swap-wrap { display: flex; justify-content: center; }
+    .swap-btn { width: 48px; height: 48px; border: none; border-radius: var(--radius-md); background-color: var(--accent); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-sm); }
+    .swap-btn:hover { background-color: var(--accent-hover); }
+
+    .result-box { margin-top: 24px; padding: 20px 22px; border-radius: var(--radius-lg); background-color: var(--bg-muted); border: 1px solid var(--border-color); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .result-sub { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+    .result-main { margin-top: 4px; font-size: clamp(1.6rem, 3.5vw, 2.35rem); line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; color: var(--text-primary); }
+    .result-rate { margin: 6px 0 0; font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); }
+    .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border: none; border-radius: var(--radius-md); background-color: var(--accent); color: #ffffff; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .copy-btn:hover { background-color: var(--accent-hover); }
+
+    .quick-pairs-wrap { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+    .quick-pairs-label { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 10px; }
+    .quick-pairs-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-pair { padding: 6px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background-color: var(--bg-muted); color: var(--text-primary); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .quick-pair:hover { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .rates-section { padding: 20px 0 28px; }
+    .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .rates-header { padding: 16px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .rates-header h2 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--text-primary); }
+    .rates-header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--text-secondary); }
+    .base-pill { font-size: 0.78rem; font-weight: 700; color: var(--accent); background-color: var(--accent-soft); border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 6px; }
+    .table-wrap { overflow-x: auto; }
+    .rates-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    .rates-table th { padding: 12px 24px; background-color: var(--bg-page); border-bottom: 1px solid #e2e8f0; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
+    .rates-table th.num, .rates-table td.num { text-align: right; }
+    .rates-table td { padding: 13px 24px; border-bottom: 1px solid #f1f5f9; color: var(--text-primary); }
+    .rates-table tbody tr { cursor: pointer; }
+    .rates-table tbody tr:hover { background-color: var(--bg-page); }
+
+    .info-section { padding: 36px 0; border-top: 1px solid #e2e8f0; }
+    .section-heading-center { text-align: center; max-width: 640px; margin: 0 auto 32px; }
+    .section-heading-center h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--text-primary); }
+    .section-heading-center p { margin: 8px 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+    .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .feature-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .feature-icon { width: 40px; height: 40px; border-radius: var(--radius-md); background-color: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; }
+    .feature-card h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+    .feature-card p { margin: 6px 0 0; font-size: 0.85rem; color: var(--text-secondary); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+    .faq-item h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+    .faq-item p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 60; background-color: var(--text-primary); color: #ffffff; font-size: 0.8rem; font-weight: 600; padding: 10px 16px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { background-color: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 22px 0; margin-top: 28px; }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); }
+    .footer-icon { width: 28px; height: 28px; min-width: 28px; min-height: 28px; max-width: 28px; max-height: 28px; object-fit: contain; }
+    .footer-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 14px; font-size: 0.9rem; color: var(--text-secondary); overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .footer-nav::-webkit-scrollbar { display: none; }
+    .footer-nav a { white-space: nowrap; flex-shrink: 0; }
+    .footer-nav a:hover { color: var(--text-primary); text-decoration: underline; }
+    .footer-copy { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+
+    @media (max-width: 960px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .swap-btn { width: 100%; } }
     @media (max-width: 640px) {
-      .brand-logo {
-        width: 154px;
-        height: 40px;
-        min-width: 154px;
-        min-height: 40px;
-        max-width: 154px;
-        max-height: 40px;
-      }
-
-      .header-badge {
-        display: none;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-nav {
-        gap: 10px;
-        font-size: 0.78rem;
-      }
+      .brand-logo { width: 154px; height: 40px; min-width: 154px; min-height: 40px; max-width: 154px; max-height: 40px; }
+      .header-badge { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-nav { gap: 10px; font-size: 0.78rem; }
     }
   </style>
-
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
 </head>
 <body>
 
@@ -879,15 +278,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
-        <img
-          src="../../assets/images/logo.png"
-          alt="OryoHub Logo"
-          class="brand-logo"
-          width="170"
-          height="44"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <img src="../../assets/images/logo.png" alt="OryoHub Logo" class="brand-logo" width="170" height="44" fetchpriority="high" decoding="async" />
       </a>
 
       <div class="header-actions">
@@ -909,12 +300,7 @@
       <div class="container-narrow">
         <div class="ad-box" data-ad-slot="currency-converter-top">
           <span class="ad-label">Advertisement</span>
-          <ins class="adsbygoogle"
-               style="display:block; width:100%;"
-               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-               data-ad-slot="1111111111"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
+          <ins class="adsbygoogle" style="display:block; width:100%;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
       </div>
@@ -925,10 +311,13 @@
     <section id="converter" class="converter-section">
       <div class="container-narrow">
         <div class="hero-header">
-          <h1>Live Currency Converter</h1>
+          <h1>Currency Converter Calculator</h1>
           <p>
-            Convert US Dollars (USD) and 160+ world currencies instantly using real-time mid-market exchange rates saved right in your browser.
+            Online money converter for 160+ global currencies using mid-market exchange rates cached locally in your browser.
           </p>
+          <div class="aeo-note" role="note">
+            <strong>Direct Answer:</strong> A currency converter calculator multiplies your amount by the ratio of target-to-base exchange rates. Reference rates reflect mid-market benchmarks and exclude retail bank or card spreads.
+          </div>
         </div>
 
         <div class="converter-card">
@@ -943,9 +332,7 @@
 
             <div class="topbar-right">
               <span id="lastUpdatedText" class="mono">Loading rates...</span>
-              <button type="button" id="btnRefreshRates" class="refresh-btn" title="Fetch latest exchange rates">
-                Refresh
-              </button>
+              <button type="button" id="btnRefreshRates" class="refresh-btn" title="Fetch latest exchange rates">Refresh</button>
             </div>
           </div>
 
@@ -953,15 +340,7 @@
             <div class="form-grid">
               <div>
                 <label for="amountInput" class="field-label">Amount</label>
-                <input
-                  type="number"
-                  id="amountInput"
-                  value="100"
-                  min="0"
-                  step="any"
-                  placeholder="100"
-                  class="field-input mono"
-                />
+                <input type="number" id="amountInput" value="100" min="0" step="any" placeholder="100" class="field-input mono" />
               </div>
 
               <div>
@@ -980,9 +359,7 @@
               </div>
 
               <div class="swap-wrap">
-                <button type="button" id="btnSwap" aria-label="Swap Currencies" class="swap-btn" title="Swap currencies">
-                  &#8644;
-                </button>
+                <button type="button" id="btnSwap" aria-label="Swap Currencies" class="swap-btn" title="Swap currencies">&#8644;</button>
               </div>
 
               <div>
@@ -1009,14 +386,12 @@
               </div>
 
               <div>
-                <button type="button" id="btnCopyResult" class="copy-btn">
-                  Copy Result
-                </button>
+                <button type="button" id="btnCopyResult" class="copy-btn">Copy Result</button>
               </div>
             </div>
 
             <div class="quick-pairs-wrap">
-              <span class="quick-pairs-label">Popular US Conversions:</span>
+              <span class="quick-pairs-label">Popular Global Pairs:</span>
               <div class="quick-pairs-list">
                 <button type="button" class="quick-pair" data-from="USD" data-to="EUR">USD &rarr; EUR</button>
                 <button type="button" class="quick-pair" data-from="USD" data-to="GBP">USD &rarr; GBP</button>
@@ -1038,12 +413,7 @@
       <div class="container-narrow">
         <div class="ad-box" data-ad-slot="currency-converter-mid" style="min-height: 180px;">
           <span class="ad-label">Advertisement</span>
-          <ins class="adsbygoogle"
-               style="display:block; width:100%;"
-               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-               data-ad-slot="2222222222"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
+          <ins class="adsbygoogle" style="display:block; width:100%;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
       </div>
@@ -1057,7 +427,7 @@
           <div class="rates-header">
             <div>
               <h2>Live US Dollar (USD) Exchange Rates</h2>
-              <p>Quick reference table for major global currencies against 1 USD</p>
+              <p>Reference table for major world currencies against 1 USD</p>
             </div>
             <span class="base-pill mono">Base: 1 USD</span>
           </div>
@@ -1085,12 +455,7 @@
       <div class="container-narrow">
         <div class="ad-box" data-ad-slot="currency-converter-bottom">
           <span class="ad-label">Advertisement</span>
-          <ins class="adsbygoogle"
-               style="display:block; width:100%;"
-               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-               data-ad-slot="3333333333"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
+          <ins class="adsbygoogle" style="display:block; width:100%;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
       </div>
@@ -1102,32 +467,32 @@
       <div class="container">
         <div class="section-heading-center">
           <h2>Why Use OryoHub Currency Converter?</h2>
-          <p>Engineered for travelers, online shoppers, freelancers, and international businesses.</p>
+          <p>Built for travelers, cross-border shoppers, freelancers, and international teams.</p>
         </div>
 
         <div class="features-grid">
           <div class="feature-card">
             <div class="feature-icon">FX</div>
-            <h3>Real-Time Mid-Market Rates</h3>
-            <p>Get accurate, up-to-date foreign exchange rates across 160+ global currencies including USD, EUR, GBP, CAD, and MXN.</p>
+            <h3>Mid-Market Reference Rates</h3>
+            <p>Access exchange rates across 160+ world currencies including USD, EUR, GBP, CAD, JPY, and MXN.</p>
           </div>
 
           <div class="feature-card">
             <div class="feature-icon">OFF</div>
-            <h3>Browser Data Save &amp; Offline Mode</h3>
-            <p>Exchange rates and your last-used currencies are automatically saved in your browser so you can convert offline anytime.</p>
+            <h3>Offline Browser Cache</h3>
+            <p>Rates and your selected currency pair stay saved locally in browser storage for instant offline lookups.</p>
           </div>
 
           <div class="feature-card">
             <div class="feature-icon">SPD</div>
-            <h3>Fast on Mobile &amp; Desktop</h3>
-            <p>Lightweight single-page design loads quickly on phones, tablets, and desktop browsers with minimal overhead.</p>
+            <h3>Lightweight Performance</h3>
+            <p>Single-page client-side execution keeps load times low across mobile and desktop connections.</p>
           </div>
 
           <div class="feature-card">
             <div class="feature-icon">100%</div>
-            <h3>100% Free &amp; Private</h3>
-            <p>No login, no tracking of your financial amounts, and zero subscription fees. Everything runs directly in your browser.</p>
+            <h3>Free &amp; Client-Side</h3>
+            <p>No sign-up wall, no subscription, and no server uploads of your conversion amounts.</p>
           </div>
         </div>
       </div>
@@ -1143,17 +508,17 @@
         <div class="faq-list">
           <div class="faq-item">
             <h3>How accurate are the exchange rates on OryoHub Currency Converter?</h3>
-            <p>OryoHub fetches live mid-market foreign exchange rates updated regularly and caches them directly in your browser so you always have fast access even on slow connections.</p>
+            <p>OryoHub fetches mid-market foreign exchange rates and caches them directly in your browser. Actual bank, card, or remittance settlement rates may differ due to spreads and fees.</p>
           </div>
 
           <div class="faq-item">
-            <h3>Does this currency converter work offline?</h3>
-            <p>Yes. Once you visit OryoHub, the latest exchange rates and your preferred currencies are saved locally in your browser storage, allowing instant conversions even without an internet connection.</p>
+            <h3>Does this currency converter calculator work offline?</h3>
+            <p>Yes. Once loaded, the latest fetched exchange rates and your chosen currency pair are stored locally in your browser so conversions still run offline.</p>
           </div>
 
           <div class="faq-item">
             <h3>Is OryoHub Currency Converter completely free?</h3>
-            <p>Yes, OryoHub is 100% free to use with zero hidden fees, subscriptions, or account registration required.</p>
+            <p>Yes. It is free globally with no account required.</p>
           </div>
         </div>
       </div>
@@ -1162,23 +527,13 @@
   </main>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    Copied to clipboard!
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
 
   <!-- Shared Single-Row Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img
-          src="../../assets/images/icon.png"
-          alt="OryoHub Icon"
-          class="footer-icon"
-          width="28"
-          height="28"
-          loading="lazy"
-          decoding="async"
-        />
+        <img src="../../assets/images/icon.png" alt="OryoHub Icon" class="footer-icon" width="28" height="28" loading="lazy" decoding="async" />
         <span>OryoHub</span>
       </div>
 
@@ -1199,9 +554,7 @@
       'use strict';
 
       const yearEl = document.getElementById('currentYear');
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-      }
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
       const amountInput = document.getElementById('amountInput');
       const fromSelect = document.getElementById('fromCurrency');
@@ -1251,44 +604,32 @@
         toast.textContent = msg;
         toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('show');
-        }, 2200);
+        toastTimer = setTimeout(() => { toast.classList.remove('show'); }, 2200);
       }
 
       function populateDropdowns(ratesObj) {
         const priority = ['USD', 'EUR', 'GBP', 'CAD', 'MXN', 'JPY', 'AUD', 'CHF', 'INR', 'PKR', 'AED', 'SAR'];
         const allCodes = Object.keys(ratesObj).sort();
         const orderedCodes = [...new Set([...priority.filter((c) => ratesObj[c]), ...allCodes])];
-
         const currentFrom = fromSelect.value || 'USD';
         const currentTo = toSelect.value || 'EUR';
 
         const buildOptions = () =>
-          orderedCodes
-            .map((code) => {
-              const name = CURRENCY_NAMES[code] || code;
-              return `<option value="${code}">${code} - ${name}</option>`;
-            })
-            .join('');
+          orderedCodes.map((code) => `<option value="${code}">${code} - ${CURRENCY_NAMES[code] || code}</option>`).join('');
 
         fromSelect.innerHTML = buildOptions();
         toSelect.innerHTML = buildOptions();
-
         fromSelect.value = ratesObj[currentFrom] ? currentFrom : 'USD';
         toSelect.value = ratesObj[currentTo] ? currentTo : 'EUR';
       }
 
       function savePreferences() {
         try {
-          localStorage.setItem(
-            STORAGE_PREFS_KEY,
-            JSON.stringify({
-              amount: amountInput.value,
-              from: fromSelect.value,
-              to: toSelect.value
-            })
-          );
+          localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify({
+            amount: amountInput.value,
+            from: fromSelect.value,
+            to: toSelect.value
+          }));
         } catch (_) {}
       }
 
@@ -1326,35 +667,23 @@
         }
 
         const oneHour = 60 * 60 * 1000;
-        if (!force && hasCache && lastUpdatedTimestamp && Date.now() - lastUpdatedTimestamp < oneHour) {
-          return;
-        }
+        if (!force && hasCache && lastUpdatedTimestamp && Date.now() - lastUpdatedTimestamp < oneHour) return;
 
         try {
           const response = await fetch('https://open.er-api.com/v6/latest/USD');
           if (!response.ok) throw new Error('Network response error');
           const data = await response.json();
-
           if (data && data.rates) {
             exchangeRates = data.rates;
             lastUpdatedTimestamp = Date.now();
-
             try {
-              localStorage.setItem(
-                STORAGE_RATES_KEY,
-                JSON.stringify({
-                  rates: exchangeRates,
-                  timestamp: lastUpdatedTimestamp
-                })
-              );
+              localStorage.setItem(STORAGE_RATES_KEY, JSON.stringify({ rates: exchangeRates, timestamp: lastUpdatedTimestamp }));
             } catch (_) {}
-
             populateDropdowns(exchangeRates);
             loadPreferences();
             calculateConversion();
             renderUsdTable();
             updateTimestampLabel(false);
-
             if (force) showToast('Exchange rates updated!');
           }
         } catch (_) {
@@ -1389,43 +718,37 @@
         const amount = parseFloat(amountInput.value);
         const from = fromSelect.value;
         const to = toSelect.value;
-
         const fromRate = exchangeRates[from] || 1;
         const toRate = exchangeRates[to] || 1;
-
         const validAmount = Number.isNaN(amount) || amount < 0 ? 0 : amount;
         const converted = (validAmount / fromRate) * toRate;
         const singleUnitRate = (1 / fromRate) * toRate;
         const inverseUnitRate = (1 / toRate) * fromRate;
-
         const fromName = CURRENCY_NAMES[from] || from;
         const decimals = converted >= 1000 ? 2 : converted < 1 ? 4 : 2;
 
         conversionSubtitle.textContent = `${validAmount.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${fromName} =`;
         conversionResult.textContent = `${converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: decimals })} ${to}`;
         unitRateDisplay.textContent = `1 ${from} = ${singleUnitRate.toFixed(4)} ${to} \u2022 1 ${to} = ${inverseUnitRate.toFixed(4)} ${from}`;
-
         savePreferences();
       }
 
       function renderUsdTable() {
         const majorCodes = ['EUR', 'GBP', 'CAD', 'MXN', 'JPY', 'AUD', 'CHF', 'INR', 'PKR', 'AED'];
-        ratesTableBody.innerHTML = majorCodes
-          .map((code) => {
-            const rate = exchangeRates[code];
-            if (!rate) return '';
-            const inverse = 1 / rate;
-            const name = CURRENCY_NAMES[code] || code;
-            return `
-              <tr data-code="${code}">
-                <td style="font-weight: 700;">${name}</td>
-                <td class="mono" style="font-weight: 700; color: var(--accent);">${code}</td>
-                <td class="num mono" style="font-weight: 700;">${rate.toFixed(4)}</td>
-                <td class="num mono" style="color: var(--text-secondary);">${inverse.toFixed(4)}</td>
-              </tr>
-            `;
-          })
-          .join('');
+        ratesTableBody.innerHTML = majorCodes.map((code) => {
+          const rate = exchangeRates[code];
+          if (!rate) return '';
+          const inverse = 1 / rate;
+          const name = CURRENCY_NAMES[code] || code;
+          return `
+            <tr data-code="${code}">
+              <td style="font-weight: 700;">${name}</td>
+              <td class="mono" style="font-weight: 700; color: var(--accent);">${code}</td>
+              <td class="num mono" style="font-weight: 700;">${rate.toFixed(4)}</td>
+              <td class="num mono" style="color: var(--text-secondary);">${inverse.toFixed(4)}</td>
+            </tr>
+          `;
+        }).join('');
 
         ratesTableBody.querySelectorAll('tr[data-code]').forEach((row) => {
           row.addEventListener('click', () => {
@@ -1442,27 +765,19 @@
       amountInput.addEventListener('input', calculateConversion);
       fromSelect.addEventListener('change', calculateConversion);
       toSelect.addEventListener('change', calculateConversion);
-
       btnSwap.addEventListener('click', () => {
         const temp = fromSelect.value;
         fromSelect.value = toSelect.value;
         toSelect.value = temp;
         calculateConversion();
       });
-
-      btnRefresh.addEventListener('click', () => {
-        fetchLiveRates(true);
-      });
-
+      btnRefresh.addEventListener('click', () => fetchLiveRates(true));
       btnCopy.addEventListener('click', () => {
         const textToCopy = `${conversionSubtitle.textContent} ${conversionResult.textContent}`;
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(textToCopy).then(() => {
-            showToast('Copied conversion result!');
-          });
+          navigator.clipboard.writeText(textToCopy).then(() => showToast('Copied conversion result!'));
         }
       });
-
       document.querySelectorAll('.quick-pair').forEach((btn) => {
         btn.addEventListener('click', () => {
           fromSelect.value = btn.getAttribute('data-from');
@@ -1470,7 +785,6 @@
           calculateConversion();
         });
       });
-
       window.addEventListener('online', () => updateTimestampLabel(false));
       window.addEventListener('offline', () => updateTimestampLabel(true));
 

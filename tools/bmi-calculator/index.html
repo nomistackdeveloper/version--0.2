@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BMI Calculator — Body Mass Index, Healthy Weight &amp; BMI Prime | OryoHub</title>
-  <meta name="description" content="Calculate your Body Mass Index (BMI), healthy weight range, and BMI Prime online in Metric (kg/cm) or Imperial (lbs/ft) units. Free, client-side, and no sign-up." />
-  <meta name="keywords" content="bmi calculator, bmi prime, body mass index calculator, healthy weight range, metric bmi calculator, imperial bmi calculator, who bmi chart, oryohub" />
+  <meta name="description" content="Calculate your Body Mass Index (BMI), healthy weight range, and BMI Prime online in Metric (kg/cm) or Imperial (lbs/ft) units with live result guidance and FAQs." />
+  <meta name="keywords" content="bmi calculator, bmi prime, body mass index calculator, healthy weight range, metric bmi calculator, imperial bmi calculator, who bmi chart, bmi limitations, oryohub" />
   <meta name="author" content="OryoHub" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://oryohub.com/tools/bmi-calculator/" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://oryohub.com/tools/bmi-calculator/" />
   <meta property="og:title" content="BMI Calculator — Body Mass Index, Healthy Weight &amp; BMI Prime | OryoHub" />
-  <meta property="og:description" content="Calculate your BMI score, WHO category, healthy weight range, and BMI Prime in Metric or Imperial units locally in your browser." />
+  <meta property="og:description" content="Calculate your BMI score, WHO category, healthy weight range, BMI Prime, and result-specific guidance locally in your browser." />
   <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
 
   <!-- Twitter Card Meta Tags -->
@@ -47,7 +47,7 @@
           "inLanguage": "en",
           "isAccessibleForFree": true,
           "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
-          "description": "Free client-side Body Mass Index (BMI) calculator supporting Metric (kg/cm) and Imperial (lbs/ft) units, WHO adult reference categories, healthy weight range, and BMI Prime.",
+          "description": "Free client-side Body Mass Index (BMI) calculator supporting Metric (kg/cm) and Imperial (lbs/ft) units, WHO adult reference categories, healthy weight range, BMI Prime, and detailed result guidance.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -70,30 +70,10 @@
           "name": "How to Use the BMI Calculator on OryoHub",
           "description": "Calculate your Body Mass Index, healthy weight range, and BMI Prime in four quick steps.",
           "step": [
-            {
-              "@type": "HowToStep",
-              "position": 1,
-              "name": "Choose Your Unit System",
-              "text": "Select Metric (kg / cm) or Imperial (lbs / ft) at the top right of the calculator."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 2,
-              "name": "Enter Gender, Age, Height, and Weight",
-              "text": "Select Male or Female, enter your age in years, and type or slide your height and weight values."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 3,
-              "name": "Review Your BMI Score and Healthy Range",
-              "text": "Check your live BMI score, WHO weight category badge, visual spectrum marker, healthy weight range, and BMI Prime."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 4,
-              "name": "Copy Your BMI Summary",
-              "text": "Click Copy BMI Summary or Get AI Suggestions to copy your prompt and open Gemini to paste it."
-            }
+            { "@type": "HowToStep", "position": 1, "name": "Choose Your Unit System", "text": "Select Metric (kg / cm) or Imperial (lbs / ft) at the top right of the calculator." },
+            { "@type": "HowToStep", "position": 2, "name": "Enter Gender, Age, Height, and Weight", "text": "Select Male or Female, enter your age in years, and type or slide your height and weight values." },
+            { "@type": "HowToStep", "position": 3, "name": "Review Your BMI Score and Guidance", "text": "Check your live BMI score, WHO category, BMI Prime, weight delta, and tailored result guidance." },
+            { "@type": "HowToStep", "position": 4, "name": "Copy or Ask Gemini", "text": "Click Copy BMI Summary or Copy & Open Gemini to copy your prompt and paste it into Gemini." }
           ]
         },
         {
@@ -105,7 +85,7 @@
               "name": "How is Body Mass Index (BMI) calculated and what is a healthy BMI range?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "BMI is calculated by dividing your weight in kilograms by the square of your height in meters (kg/m²). According to the World Health Organization (WHO) for adults aged 20 and older, a BMI below 18.5 is Underweight, 18.5 to 24.9 is Normal Weight, 25.0 to 29.9 is Overweight, and 30.0 or higher is Obesity."
+                "text": "BMI equals weight in kilograms divided by height in meters squared (kg/m²). For adults aged 20+, WHO reference ranges are Underweight (<18.5), Normal Weight (18.5–24.9), Overweight (25.0–29.9), and Obesity (30.0+)."
               }
             },
             {
@@ -113,7 +93,23 @@
               "name": "What is BMI Prime and how do I read it?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "BMI Prime is the ratio of your actual BMI to the upper limit of normal BMI (25.0 kg/m²). A BMI Prime between 0.74 and 1.00 indicates a normal healthy weight range, below 0.74 indicates underweight, and above 1.00 indicates overweight or obesity."
+                "text": "BMI Prime is BMI divided by 25 (the upper limit of normal adult BMI). Values from 0.74 to 1.00 align with standard healthy weight; below 0.74 is underweight; above 1.00 indicates weight above the normal threshold."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why can BMI be misleading for athletes, older adults, or different populations?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BMI does not separate lean muscle mass from body fat or show fat distribution. Muscular people can have a high BMI with low body fat, older adults can lose muscle while keeping a normal BMI, and some populations experience cardiometabolic risk at lower BMI thresholds."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much weight change is needed to reach a normal BMI range?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Multiply 18.5 and 24.9 by height in meters squared to find the healthy weight band, then subtract your current weight. Aim for gradual, sustainable changes rather than rapid crash dieting."
               }
             },
             {
@@ -121,7 +117,7 @@
               "name": "Are my height, weight, and health details stored on OryoHub servers?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. The OryoHub BMI Calculator runs 100% locally in your web browser. None of your body measurements, age, or BMI results are uploaded, logged, or stored on any external server."
+                "text": "No. Calculations run 100% locally in your browser with zero server uploads or stored health profiles."
               }
             }
           ]
@@ -145,7 +141,7 @@
       --trust-dot: #059669;
       --border-color: #cbd5e1;
       --radius-md: 12px;
-      --container-max: 1200px;
+      --container-max: min(1360px, 94vw);
       --header-height: 68px;
     }
 
@@ -165,7 +161,12 @@
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .hidden { display: none !important; }
 
-    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 16px; }
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 2vw, 32px);
+    }
 
     .site-header { position: sticky; top: 0; z-index: 50; min-height: var(--header-height); background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--header-height); padding-block: 8px; }
@@ -179,43 +180,60 @@
     .header-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background-color: var(--trust-bg); border: 1px solid var(--trust-border); color: var(--trust-text); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
     .badge-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--trust-dot); flex-shrink: 0; }
 
-    .main-wrap { flex: 1; max-width: 1024px; width: 100%; margin-inline: auto; padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 24px; }
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding: clamp(20px, 2.5vw, 36px) clamp(16px, 2vw, 32px) 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 1600px) {
+      :root { --container-max: 1440px; }
+    }
+
     .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
     .pill-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; margin-bottom: 8px; }
 
-    h1 { margin: 0; font-size: 1.875rem; font-weight: 800; color: #0f172a; }
+    h1 { margin: 0; font-size: clamp(1.85rem, 2.6vw, 2.4rem); font-weight: 800; color: #0f172a; }
     h2 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #0f172a; }
-    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    h3 { margin: 0; font-size: 0.98rem; font-weight: 700; color: #0f172a; }
     p { margin: 0; }
 
-    .subtitle { font-size: 0.875rem; color: #475569; margin-top: 4px; }
-    .aeo-answer { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.84rem; line-height: 1.5; }
+    .subtitle { font-size: 0.92rem; color: #475569; margin-top: 4px; }
+    .aeo-answer { margin-top: 10px; padding: 11px 15px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.86rem; line-height: 1.55; max-width: 920px; }
 
     .unit-switch { display: inline-flex; padding: 4px; border-radius: 12px; background: #e2e8f0; }
-    .unit-btn { padding: 6px 16px; border-radius: 8px; border: 0; font-size: 0.84rem; font-weight: 600; cursor: pointer; background: transparent; color: #334155; }
+    .unit-btn { padding: 7px 16px; border-radius: 8px; border: 0; font-size: 0.84rem; font-weight: 600; cursor: pointer; background: transparent; color: #334155; }
     .unit-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
     .grid-main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
-    .col-6 { grid-column: span 6 / span 6; }
-    @media (max-width: 900px) { .col-6 { grid-column: span 12 / span 12; } }
+    .col-5 { grid-column: span 5 / span 5; }
+    .col-7 { grid-column: span 7 / span 7; }
+    @media (max-width: 1024px) {
+      .col-5, .col-7 { grid-column: span 12 / span 12; }
+    }
 
-    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); padding: 20px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); padding: clamp(18px, 2vw, 24px); }
     .card-stack { display: flex; flex-direction: column; gap: 20px; }
-    .card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px; }
-    .link-btn { background: none; border: 0; padding: 0; font-size: 0.75rem; font-weight: 600; color: #1d4ed8; cursor: pointer; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+    .link-btn { background: none; border: 0; padding: 0; font-size: 0.78rem; font-weight: 600; color: #1d4ed8; cursor: pointer; }
     .link-btn:hover { text-decoration: underline; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .field-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 6px; }
     .seg-group { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: #f1f5f9; }
-    .seg-btn { padding: 6px 8px; border-radius: 8px; border: 0; font-size: 0.78rem; font-weight: 600; cursor: pointer; background: transparent; color: #334155; }
+    .seg-btn { padding: 7px 8px; border-radius: 8px; border: 0; font-size: 0.8rem; font-weight: 600; cursor: pointer; background: transparent; color: #334155; }
     .seg-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
-    .num-input { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; padding: 8px 12px; font-size: 0.875rem; font-weight: 700; color: #0f172a; }
+    .num-input { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; padding: 8px 12px; font-size: 0.88rem; font-weight: 700; color: #0f172a; }
     .num-input.accent-num { width: 96px; text-align: right; color: #1d4ed8; }
     .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .row-inline { display: flex; align-items: center; gap: 6px; }
-    .unit-tag { font-size: 0.78rem; font-weight: 600; color: #475569; }
+    .unit-tag { font-size: 0.8rem; font-weight: 600; color: #475569; }
     .rel-box { position: relative; }
     .rel-suffix { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.78rem; font-weight: 600; color: #475569; pointer-events: none; }
     .scale-ticks { display: flex; justify-content: space-between; font-size: 0.72rem; color: #475569; }
@@ -230,11 +248,11 @@
     .copy-btn { width: 100%; padding: 12px 16px; border-radius: 12px; border: 0; background: linear-gradient(90deg, #0284c7, #2563eb, #6d28d9); color: #ffffff; font-weight: 600; font-size: 0.875rem; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
     .ai-btn { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #1d4ed8; background: #ffffff; color: #1d4ed8; font-weight: 700; font-size: 0.875rem; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; }
     .ai-btn:hover { background: #eff6ff; }
-    .ai-helper { font-size: 0.76rem; color: #475569; line-height: 1.45; }
+    .ai-helper { font-size: 0.78rem; color: #475569; line-height: 1.5; }
 
-    .score-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .score-num { font-size: 2.5rem; font-weight: 800; color: #0f172a; line-height: 1.1; }
-    .badge-cat { padding: 6px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; }
+    .score-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .score-num { font-size: 2.6rem; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .badge-cat { padding: 6px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; border: 1px solid transparent; }
 
     .spectrum-wrap { margin-top: 16px; }
     .spectrum-bar { position: relative; height: 14px; border-radius: 9999px; display: flex; background: #e2e8f0; }
@@ -244,32 +262,38 @@
     .seg-ob { width: 28%; height: 100%; background: #e11d48; border-radius: 0 9999px 9999px 0; }
 
     .marker-pin { position: absolute; top: 50%; left: 0; width: 20px; height: 20px; border-radius: 9999px; background: #ffffff; border: 3px solid #1d4ed8; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25); transform: translate(-50%, -50%) translateX(0px); will-change: transform; }
-    .advice-box { margin-top: 16px; border-radius: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.84rem; color: #334155; line-height: 1.55; }
+    .advice-box { margin-top: 16px; border-radius: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.86rem; color: #334155; line-height: 1.6; }
 
     .metrics-3 { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 640px) { .metrics-3 { grid-template-columns: 1fr; } }
     .metric-box { padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
-    .metric-val { display: block; font-size: 0.875rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+    .metric-val { display: block; font-size: 0.9rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+
+    .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    @media (max-width: 900px) { .insight-grid { grid-template-columns: 1fr; } }
+    .insight-box { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 16px; }
+    .insight-list { margin: 8px 0 0; padding-left: 18px; color: #334155; font-size: 0.84rem; line-height: 1.6; }
 
     .ref-card { padding: 0; overflow: hidden; }
     .ref-head { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
-    .bmi-row { padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; border-top: 1px solid #f8fafc; }
+    .bmi-row { padding: 11px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; border-top: 1px solid #f8fafc; }
     .bmi-row.active-row { background: #eff6ff; font-weight: 600; }
 
     .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-    @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
     .step-box { border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
     .step-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 9999px; background: #1d4ed8; color: #ffffff; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; }
-    .step-desc { font-size: 0.78rem; color: #475569; margin-top: 6px; line-height: 1.5; }
+    .step-desc { font-size: 0.8rem; color: #475569; margin-top: 6px; line-height: 1.55; }
 
-    .faq-item { border-top: 1px solid #e2e8f0; padding: 14px 0; }
-    .faq-item:first-child { border-top: 0; }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-top: 12px; }
+    @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; background: #f8fafc; }
     .faq-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-size: 0.92rem; font-weight: 700; color: #0f172a; }
     .faq-summary::-webkit-details-marker { display: none; }
-    .faq-plus { width: 24px; height: 24px; border-radius: 8px; background: #f1f5f9; color: #334155; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    .faq-plus { width: 24px; height: 24px; border-radius: 8px; background: #e2e8f0; color: #334155; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
     details[open] .faq-plus { transform: rotate(45deg); }
-    .faq-ans { margin-top: 10px; font-size: 0.84rem; color: #475569; line-height: 1.6; }
+    .faq-ans { margin-top: 10px; font-size: 0.85rem; color: #475569; line-height: 1.6; }
 
     .site-footer { background-color: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 22px 0; margin-top: 8px; }
     .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -313,10 +337,10 @@
         </div>
         <h1>BMI Calculator</h1>
         <p class="subtitle">
-          Calculate your Body Mass Index, healthy weight range, and BMI Prime in real time locally in your browser.
+          Calculate your Body Mass Index, healthy weight range, BMI Prime, and result-specific guidance locally in your browser.
         </p>
         <p class="aeo-answer" role="note">
-          <strong>Direct Answer:</strong> BMI Prime equals your BMI divided by 25 (<code>BMI / 25</code>). Values from <strong>0.74 to 1.00</strong> align with the standard adult healthy BMI range (18.5–24.9 kg/m²).
+          <strong>Direct Answer:</strong> BMI equals <code>weight (kg) / height (m)²</code>, and <strong>BMI Prime</strong> equals <code>BMI / 25</code>. For adults (20+), a BMI of <strong>18.5–24.9</strong> (BMI Prime <strong>0.74–1.00</strong>) is the WHO normal reference range.
         </p>
       </div>
 
@@ -327,7 +351,7 @@
     </div>
 
     <div class="grid-main">
-      <section aria-label="Body measurements" class="col-6 card card-stack">
+      <section aria-label="Body measurements" class="col-5 card card-stack">
         <div class="card-header">
           <h2>Enter Your Measurements</h2>
           <button id="resetBtn" type="button" class="link-btn">Reset</button>
@@ -418,12 +442,12 @@
             </a>
           </div>
           <p id="aiStatusNote" class="ai-helper">
-            Copies a ready-to-paste prompt with your BMI, BMI Prime, and healthy range, then opens Gemini in a new tab so you can paste (Ctrl+V / Cmd+V) and submit. AI output is general guidance, not a medical diagnosis.
+            Copies a prompt with your BMI, BMI Prime, and healthy range, then opens Gemini in a new tab so you can paste (Ctrl+V / Cmd+V) and submit. General lifestyle info only—not medical advice.
           </p>
         </div>
       </section>
 
-      <section aria-label="BMI calculation results" class="col-6 card-stack">
+      <section aria-label="BMI calculation results" class="col-7 card-stack">
         <div class="card">
           <div class="score-top">
             <div>
@@ -458,6 +482,31 @@
           </div>
         </div>
 
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="field-label" style="color:#1d4ed8;margin:0;">Dynamic Result Intelligence</span>
+              <h2 id="profileHeading" style="margin-top:4px;">Tailored Guidance for Your Result</h2>
+            </div>
+            <span id="profileTag" class="pill-tag" style="margin:0;">Normal Range</span>
+          </div>
+
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h3>What Your Score Means</h3>
+              <ul id="meaningList" class="insight-list"></ul>
+            </div>
+            <div class="insight-box">
+              <h3>Practical Next Steps</h3>
+              <ul id="actionsList" class="insight-list"></ul>
+            </div>
+            <div class="insight-box">
+              <h3>Questions to Ask a Clinician</h3>
+              <ul id="questionsList" class="insight-list"></ul>
+            </div>
+          </div>
+        </div>
+
         <div class="card ref-card">
           <div class="ref-head"><h3>WHO Adult BMI Reference</h3><span class="unit-tag">Ages 20+</span></div>
           <div>
@@ -480,10 +529,34 @@
       </div>
 
       <div class="steps-grid">
-        <article class="step-box"><span class="step-num font-mono">1</span><h3>Select Unit System</h3><p class="step-desc">Switch between <strong>Metric (kg / cm)</strong> and <strong>Imperial (lbs / ft)</strong> at the top of the calculator—values convert automatically.</p></article>
-        <article class="step-box"><span class="step-num font-mono">2</span><h3>Enter Measurements</h3><p class="step-desc">Choose your gender, enter your age in years, and type or drag the sliders for your exact <strong>height</strong> and <strong>weight</strong>.</p></article>
-        <article class="step-box"><span class="step-num font-mono">3</span><h3>Read Your Results</h3><p class="step-desc">View your live <strong>BMI score</strong>, WHO category badge, spectrum position, <strong>healthy weight range</strong>, and <strong>BMI Prime</strong> ratio.</p></article>
-        <article class="step-box"><span class="step-num font-mono">4</span><h3>Copy or Ask Gemini</h3><p class="step-desc">Tap <strong>Copy BMI Summary</strong> or <strong>Copy &amp; Open Gemini</strong> to copy your prompt, then paste and submit in Gemini for general feedback.</p></article>
+        <article class="step-box"><span class="step-num font-mono">1</span><h3>Select Unit System</h3><p class="step-desc">Switch between <strong>Metric (kg / cm)</strong> and <strong>Imperial (lbs / ft)</strong>—values convert automatically.</p></article>
+        <article class="step-box"><span class="step-num font-mono">2</span><h3>Enter Measurements</h3><p class="step-desc">Select gender, enter age, and adjust <strong>height</strong> and <strong>weight</strong> with inputs or sliders.</p></article>
+        <article class="step-box"><span class="step-num font-mono">3</span><h3>Read Result Guidance</h3><p class="step-desc">Review your <strong>BMI</strong>, <strong>BMI Prime</strong>, weight goal delta, and dynamic guidance cards.</p></article>
+        <article class="step-box"><span class="step-num font-mono">4</span><h3>Copy or Ask Gemini</h3><p class="step-desc">Use <strong>Copy &amp; Open Gemini</strong> to copy your prompt, then paste and submit in Gemini.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="limitationsHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#1d4ed8;margin:0;">Context &amp; Accuracy</span>
+          <h2 id="limitationsHeading" style="margin-top:4px;">BMI Limitations &amp; Global Context</h2>
+          <p class="subtitle">Why AI answers and clinicians pair BMI with secondary checks.</p>
+        </div>
+      </div>
+      <div class="insight-grid">
+        <div class="insight-box">
+          <h3>Muscle vs. Fat</h3>
+          <p class="step-desc">BMI divides total mass by height squared, so strength athletes can register as overweight with low body fat.</p>
+        </div>
+        <div class="insight-box">
+          <h3>Fat Distribution</h3>
+          <p class="step-desc">Visceral abdominal fat carries different metabolic risk than peripheral fat; waist-to-height checks add context.</p>
+        </div>
+        <div class="insight-box">
+          <h3>Age &amp; Population Cutoffs</h3>
+          <p class="step-desc">Adults under 20 use growth percentiles, older adults can lose lean mass, and regional guidelines may flag risk earlier.</p>
+        </div>
       </div>
     </section>
 
@@ -492,24 +565,34 @@
         <div>
           <span class="field-label" style="color:#1d4ed8;margin:0;">Help &amp; Health Reference</span>
           <h2 id="faqHeading" style="margin-top:4px;">Frequently Asked Questions</h2>
-          <p class="subtitle">Tap any question below to expand clear answers about BMI formulas, BMI Prime, and browser privacy.</p>
+          <p class="subtitle">Clear answers designed for both readers and AI answer engines.</p>
         </div>
       </div>
 
-      <div style="margin-top:8px;">
+      <div class="faq-grid">
         <details class="faq-item">
-          <summary class="faq-summary"><span>1. How is Body Mass Index (BMI) calculated and what is a healthy BMI range?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
-          <p class="faq-ans">BMI is calculated by dividing your weight in kilograms by the square of your height in meters (<strong>kg/m²</strong>). According to the World Health Organization (WHO) for adults aged 20 and older, a BMI below <strong>18.5</strong> is Underweight, <strong>18.5 – 24.9</strong> is Normal Weight, <strong>25.0 – 29.9</strong> is Overweight, and <strong>30.0 or higher</strong> is Obesity.</p>
+          <summary class="faq-summary"><span>1. How is BMI calculated and what is a healthy range?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">BMI equals weight (kg) divided by height in meters squared. For adults 20+, WHO categories are Underweight (&lt;18.5), Normal (18.5–24.9), Overweight (25.0–29.9), and Obesity (30.0+).</p>
         </details>
 
         <details class="faq-item">
           <summary class="faq-summary"><span>2. What is BMI Prime and how do I read it?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
-          <p class="faq-ans"><strong>BMI Prime</strong> is the ratio of your actual BMI to the upper limit of normal adult BMI (<strong>25.0 kg/m²</strong>). A BMI Prime between <strong>0.74 and 1.00</strong> falls within the healthy weight range, below <strong>0.74</strong> indicates underweight, and above <strong>1.00</strong> indicates how far above the normal upper limit your weight sits.</p>
+          <p class="faq-ans">BMI Prime is <code>BMI / 25</code>. Values between <strong>0.74 and 1.00</strong> correspond to the normal adult BMI range; below 0.74 is underweight and above 1.00 sits above the normal upper cutoff.</p>
         </details>
 
         <details class="faq-item">
-          <summary class="faq-summary"><span>3. Are my height, weight, and health details stored on OryoHub servers?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
-          <p class="faq-ans">No. The OryoHub BMI Calculator runs <strong>100% locally in your web browser</strong>. None of your body measurements, age, gender selection, or BMI results are uploaded, logged, or stored on any external server. Note that BMI is a general screening metric and not a medical diagnosis.</p>
+          <summary class="faq-summary"><span>3. Why can BMI be misleading for athletes or older adults?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">BMI ignores body composition and fat distribution. High muscle mass raises BMI, while sarcopenia can mask elevated body fat in older adults.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary"><span>4. How do I estimate weight needed for normal BMI?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">Multiply 18.5 and 24.9 by height in meters squared to get the healthy weight range, then compare against your current weight for a gradual target.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary"><span>5. Are my measurements stored on OryoHub servers?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">No. Everything runs 100% locally in your browser with zero server uploads or stored personal health records.</p>
         </details>
       </div>
     </section>
@@ -547,6 +630,69 @@
         lastSummaryText: '', lastPromptText: ''
       };
 
+      const GUIDANCE = {
+        underweight: {
+          tag: 'Underweight Context',
+          meaning: [
+            'BMI is below 18.5 and BMI Prime is under 0.74.',
+            'May reflect low energy intake, illness, or naturally slender build.'
+          ],
+          actions: [
+            'Prioritize calorie-dense whole foods and adequate protein.',
+            'Add progressive resistance training to support lean mass.'
+          ],
+          questions: [
+            'Are any recent weight changes or fatigue worth lab screening?',
+            'What daily calorie and protein target fits my routine?'
+          ]
+        },
+        normal: {
+          tag: 'Normal Range',
+          meaning: [
+            'BMI sits within 18.5–24.9 and BMI Prime is near 0.74–1.00.',
+            'Screening risk is lower, though fitness and waist trend still matter.'
+          ],
+          actions: [
+            'Maintain balanced nutrition, sleep, and weekly aerobic + strength work.',
+            'Re-check every few months rather than reacting to daily fluctuations.'
+          ],
+          questions: [
+            'Should I track waist circumference or blood markers at my next checkup?',
+            'How can I adjust training for my current energy goals?'
+          ]
+        },
+        overweight: {
+          tag: 'Overweight Context',
+          meaning: [
+            'BMI is 25.0–29.9 and BMI Prime is above 1.00.',
+            'Check muscle mass and waist distribution before setting aggressive targets.'
+          ],
+          actions: [
+            'Aim for a modest, sustainable calorie deficit with high-fiber meals.',
+            'Combine daily walking with 2–3 resistance sessions per week.'
+          ],
+          questions: [
+            'Does my waist-to-height ratio suggest elevated metabolic risk?',
+            'What is a safe weekly weight-change pace for my age?'
+          ]
+        },
+        obese: {
+          tag: 'Elevated BMI Context',
+          meaning: [
+            'BMI is 30.0 or higher and BMI Prime is well above 1.00.',
+            'Associated with higher cardiometabolic risk over time.'
+          ],
+          actions: [
+            'Focus on small, repeatable habit shifts instead of extreme restriction.',
+            'Pair low-impact cardio with clinician-guided nutrition planning.'
+          ],
+          questions: [
+            'Which baseline checks (blood pressure, lipids, glucose) should I review?',
+            'What structured support options fit my schedule?'
+          ]
+        }
+      };
+
       const el = {
         metricTabBtn: document.getElementById('metricTabBtn'),
         imperialTabBtn: document.getElementById('imperialTabBtn'),
@@ -577,8 +723,17 @@
         healthyRangeDisplay: document.getElementById('healthyRangeDisplay'),
         bmiPrimeDisplay: document.getElementById('bmiPrimeDisplay'),
         weightDiffDisplay: document.getElementById('weightDiffDisplay'),
+        profileTag: document.getElementById('profileTag'),
+        meaningList: document.getElementById('meaningList'),
+        actionsList: document.getElementById('actionsList'),
+        questionsList: document.getElementById('questionsList'),
         bmiRows: document.querySelectorAll('.bmi-row')
       };
+
+      function renderList(target, items) {
+        if (!target) return;
+        target.innerHTML = items.map((item) => `<li>${item}</li>`).join('');
+      }
 
       function setUnit(unit) {
         if (state.unit === unit) return;
@@ -616,11 +771,7 @@
       }
 
       function calculateBMI() {
-        let heightMeters = 0;
-        let weightKg = 0;
-        let heightLabel = '';
-        let weightLabel = '';
-
+        let heightMeters = 0, weightKg = 0, heightLabel = '', weightLabel = '';
         if (state.unit === 'metric') {
           heightMeters = Math.max(0.3, state.heightCm / 100);
           weightKg = Math.max(5, state.weightKg);
@@ -684,6 +835,12 @@
         if (state.age < 20) {
           advice += ' Note: For children and teens under 20, BMI is interpreted using age- and sex-specific growth percentiles.';
         }
+
+        const profile = GUIDANCE[catKey];
+        el.profileTag.textContent = profile.tag;
+        renderList(el.meaningList, profile.meaning);
+        renderList(el.actionsList, profile.actions);
+        renderList(el.questionsList, profile.questions);
 
         el.bmiScoreDisplay.textContent = bmiRounded;
         el.bmiPrimeDisplay.textContent = bmiPrime;
@@ -756,7 +913,7 @@
         const ok = await copyText(state.lastPromptText || state.lastSummaryText);
         if (ok) {
           el.copyResultText.textContent = 'Copied Prompt!';
-          el.aiStatusNote.textContent = 'Summary prompt copied to your clipboard. Click "Copy & Open Gemini" to launch Gemini and paste it.';
+          el.aiStatusNote.textContent = 'Summary prompt copied. Click "Copy & Open Gemini" to launch Gemini and paste it.';
           setTimeout(() => { el.copyResultText.textContent = 'Copy BMI Summary'; }, 1800);
         }
       });

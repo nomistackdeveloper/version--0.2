@@ -3,485 +3,534 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BMI Calculator — OryoHub</title>
-  <meta name="description" content="Calculate your Body Mass Index (BMI), healthy weight range, and BMI Prime instantly in Metric or Imperial units on OryoHub." />
-  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+  <title>BMI Calculator — Body Mass Index, Healthy Weight &amp; BMI Prime | OryoHub</title>
+  <meta name="description" content="Calculate your Body Mass Index (BMI), healthy weight range, and BMI Prime online in Metric (kg/cm) or Imperial (lbs/ft) units. Free, client-side, and no sign-up." />
+  <meta name="keywords" content="bmi calculator, bmi prime, body mass index calculator, healthy weight range, metric bmi calculator, imperial bmi calculator, who bmi chart, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/bmi-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://oryohub.com/tools/bmi-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://oryohub.com/tools/bmi-calculator/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://oryohub.com/tools/bmi-calculator/" />
+  <meta property="og:title" content="BMI Calculator — Body Mass Index, Healthy Weight &amp; BMI Prime | OryoHub" />
+  <meta property="og:description" content="Calculate your BMI score, WHO category, healthy weight range, and BMI Prime in Metric or Imperial units locally in your browser." />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BMI Calculator — OryoHub" />
+  <meta name="twitter:description" content="Calculate Body Mass Index, healthy weight range, and BMI Prime locally in your browser with zero uploads." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Brand Icons -->
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/icon.png" />
+
+  <!-- JSON-LD Structured Data for SEO, AEO & GEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://oryohub.com/tools/bmi-calculator/#webapp",
+          "name": "BMI Calculator — OryoHub",
+          "url": "https://oryohub.com/tools/bmi-calculator/",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "Any",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
+          "description": "Free client-side Body Mass Index (BMI) calculator supporting Metric (kg/cm) and Imperial (lbs/ft) units, WHO adult reference categories, healthy weight range, and BMI Prime.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
           },
-          colors: {
-            oryo: {
-              cyan: '#06b6d4',
-              blue: '#2563eb',
-              purple: '#7c3aed',
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://oryohub.com/#organization",
+            "name": "OryoHub",
+            "url": "https://oryohub.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://oryohub.com/assets/images/icon.png"
             }
           }
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://oryohub.com/tools/bmi-calculator/#howto",
+          "name": "How to Use the BMI Calculator on OryoHub",
+          "description": "Calculate your Body Mass Index, healthy weight range, and BMI Prime in four quick steps.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Choose Your Unit System",
+              "text": "Select Metric (kg / cm) or Imperial (lbs / ft) at the top right of the calculator."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Enter Gender, Age, Height, and Weight",
+              "text": "Select Male or Female, enter your age in years, and type or slide your height and weight values."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Review Your BMI Score and Healthy Range",
+              "text": "Check your live BMI score, WHO weight category badge, visual spectrum marker, healthy weight range, and BMI Prime."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Copy Your BMI Summary",
+              "text": "Click Copy BMI Summary or Get AI Suggestions to copy your prompt and open Gemini to paste it."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://oryohub.com/tools/bmi-calculator/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is Body Mass Index (BMI) calculated and what is a healthy BMI range?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BMI is calculated by dividing your weight in kilograms by the square of your height in meters (kg/m²). According to the World Health Organization (WHO) for adults aged 20 and older, a BMI below 18.5 is Underweight, 18.5 to 24.9 is Normal Weight, 25.0 to 29.9 is Overweight, and 30.0 or higher is Obesity."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is BMI Prime and how do I read it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BMI Prime is the ratio of your actual BMI to the upper limit of normal BMI (25.0 kg/m²). A BMI Prime between 0.74 and 1.00 indicates a normal healthy weight range, below 0.74 indicates underweight, and above 1.00 indicates overweight or obesity."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my height, weight, and health details stored on OryoHub servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The OryoHub BMI Calculator runs 100% locally in your web browser. None of your body measurements, age, or BMI results are uploaded, logged, or stored on any external server."
+              }
+            }
+          ]
         }
-      }
-    };
+      ]
+    }
   </script>
+
   <style>
-    /* Custom sleek range input matching OryoHub blue-to-purple gradient */
-    input[type="range"].oryo-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 9999px;
-      background: #e2e8f0;
-      outline: none;
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --radius-md: 12px;
+      --container-max: 1200px;
+      --header-height: 68px;
     }
 
-    .dark input[type="range"].oryo-slider {
-      background: #334155;
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    input[type="range"].oryo-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
-      transition: transform 0.15s ease;
-    }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hidden { display: none !important; }
 
-    input[type="range"].oryo-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-    }
+    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 16px; }
 
-    input[type="range"].oryo-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
-      transition: transform 0.15s ease;
+    .site-header { position: sticky; top: 0; z-index: 50; min-height: var(--header-height); background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--header-height); padding-block: 8px; }
+    .brand-link { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .brand-logo { width: 170px; height: 44px; object-fit: contain; object-position: left center; display: block; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .pill-btn { padding: 6px 14px; border-radius: 999px; background-color: var(--bg-muted); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.84rem; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; }
+    .pill-btn:hover { background-color: #e2e8f0; }
+
+    .header-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background-color: var(--trust-bg); border: 1px solid var(--trust-border); color: var(--trust-text); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--trust-dot); flex-shrink: 0; }
+
+    .main-wrap { flex: 1; max-width: 1024px; width: 100%; margin-inline: auto; padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 24px; }
+    .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .pill-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; margin-bottom: 8px; }
+
+    h1 { margin: 0; font-size: 1.875rem; font-weight: 800; color: #0f172a; }
+    h2 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    p { margin: 0; }
+
+    .subtitle { font-size: 0.875rem; color: #475569; margin-top: 4px; }
+    .aeo-answer { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.84rem; line-height: 1.5; }
+
+    .unit-switch { display: inline-flex; padding: 4px; border-radius: 12px; background: #e2e8f0; }
+    .unit-btn { padding: 6px 16px; border-radius: 8px; border: 0; font-size: 0.84rem; font-weight: 600; cursor: pointer; background: transparent; color: #334155; }
+    .unit-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+    .grid-main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .col-6 { grid-column: span 6 / span 6; }
+    @media (max-width: 900px) { .col-6 { grid-column: span 12 / span 12; } }
+
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); padding: 20px; }
+    .card-stack { display: flex; flex-direction: column; gap: 20px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px; }
+    .link-btn { background: none; border: 0; padding: 0; font-size: 0.75rem; font-weight: 600; color: #1d4ed8; cursor: pointer; }
+    .link-btn:hover { text-decoration: underline; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .field-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 6px; }
+    .seg-group { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: #f1f5f9; }
+    .seg-btn { padding: 6px 8px; border-radius: 8px; border: 0; font-size: 0.78rem; font-weight: 600; cursor: pointer; background: transparent; color: #334155; }
+    .seg-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+    .num-input { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; padding: 8px 12px; font-size: 0.875rem; font-weight: 700; color: #0f172a; }
+    .num-input.accent-num { width: 96px; text-align: right; color: #1d4ed8; }
+    .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-inline { display: flex; align-items: center; gap: 6px; }
+    .unit-tag { font-size: 0.78rem; font-weight: 600; color: #475569; }
+    .rel-box { position: relative; }
+    .rel-suffix { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.78rem; font-weight: 600; color: #475569; pointer-events: none; }
+    .scale-ticks { display: flex; justify-content: space-between; font-size: 0.72rem; color: #475569; }
+
+    input[type="range"].oryo-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 9999px; background: #cbd5e1; outline: none; margin-top: 8px; }
+    input[type="range"].oryo-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 9999px; background: linear-gradient(135deg, #0284c7, #4f46e5); cursor: pointer; border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35); }
+
+    .action-stack { display: flex; flex-direction: column; gap: 10px; }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .action-row { grid-template-columns: 1fr; } }
+
+    .copy-btn { width: 100%; padding: 12px 16px; border-radius: 12px; border: 0; background: linear-gradient(90deg, #0284c7, #2563eb, #6d28d9); color: #ffffff; font-weight: 600; font-size: 0.875rem; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .ai-btn { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #1d4ed8; background: #ffffff; color: #1d4ed8; font-weight: 700; font-size: 0.875rem; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; }
+    .ai-btn:hover { background: #eff6ff; }
+    .ai-helper { font-size: 0.76rem; color: #475569; line-height: 1.45; }
+
+    .score-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .score-num { font-size: 2.5rem; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .badge-cat { padding: 6px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; }
+
+    .spectrum-wrap { margin-top: 16px; }
+    .spectrum-bar { position: relative; height: 14px; border-radius: 9999px; display: flex; background: #e2e8f0; }
+    .seg-u { width: 22%; height: 100%; background: #0284c7; border-radius: 9999px 0 0 9999px; }
+    .seg-n { width: 28%; height: 100%; background: #059669; }
+    .seg-ov { width: 22%; height: 100%; background: #d97706; }
+    .seg-ob { width: 28%; height: 100%; background: #e11d48; border-radius: 0 9999px 9999px 0; }
+
+    .marker-pin { position: absolute; top: 50%; left: 0; width: 20px; height: 20px; border-radius: 9999px; background: #ffffff; border: 3px solid #1d4ed8; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25); transform: translate(-50%, -50%) translateX(0px); will-change: transform; }
+    .advice-box { margin-top: 16px; border-radius: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.84rem; color: #334155; line-height: 1.55; }
+
+    .metrics-3 { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) { .metrics-3 { grid-template-columns: 1fr; } }
+    .metric-box { padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .metric-val { display: block; font-size: 0.875rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+
+    .ref-card { padding: 0; overflow: hidden; }
+    .ref-head { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+    .bmi-row { padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; border-top: 1px solid #f8fafc; }
+    .bmi-row.active-row { background: #eff6ff; font-weight: 600; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-box { border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 9999px; background: #1d4ed8; color: #ffffff; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; }
+    .step-desc { font-size: 0.78rem; color: #475569; margin-top: 6px; line-height: 1.5; }
+
+    .faq-item { border-top: 1px solid #e2e8f0; padding: 14px 0; }
+    .faq-item:first-child { border-top: 0; }
+    .faq-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-size: 0.92rem; font-weight: 700; color: #0f172a; }
+    .faq-summary::-webkit-details-marker { display: none; }
+    .faq-plus { width: 24px; height: 24px; border-radius: 8px; background: #f1f5f9; color: #334155; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-ans { margin-top: 10px; font-size: 0.84rem; color: #475569; line-height: 1.6; }
+
+    .site-footer { background-color: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 22px 0; margin-top: 8px; }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); }
+    .footer-icon { width: 28px; height: 28px; object-fit: contain; }
+    .footer-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 14px; font-size: 0.9rem; color: var(--text-secondary); overflow-x: auto; max-width: 100%; }
+    .footer-nav a { white-space: nowrap; color: inherit; text-decoration: none; }
+    .footer-nav a:hover { color: var(--text-primary); text-decoration: underline; }
+    .footer-copy { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .brand-logo { width: 154px; height: 40px; }
+      .header-badge { display: none; }
+      .footer-nav { gap: 10px; font-size: 0.78rem; }
     }
   </style>
-  
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img src="../../assets/images/logo.png" alt="OryoHub Logo" class="brand-logo" width="170" height="44" fetchpriority="high" decoding="async" />
+      </a>
 
-  <!-- Sticky OryoHub Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand + Home Link -->
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-            <!-- Loads your site logo from assets/images/icon.svg (relative to tools/bmi-calculator/) with SVG fallback -->
-            <img
-              src="../../assets/images/icon.svg"
-              alt="OryoHub Logo"
-              class="w-full h-full object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            />
-            <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="oryoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#38bdf8"/>
-                  <stop offset="50%" stop-color="#2563eb"/>
-                  <stop offset="100%" stop-color="#7c3aed"/>
-                </linearGradient>
-              </defs>
-              <circle cx="32" cy="32" r="22" stroke="url(#oryoGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
-              <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
-            <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ BMI Calculator</span>
-          </div>
-        </a>
-      </div>
-
-      <!-- Right Navigation & Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a
-          href="https://oryohub.com"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span>All Tools</span>
-        </a>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          aria-label="Toggle dark or light theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-        >
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Calculator Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-    <!-- Hero Title Card -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+  <main class="main-wrap">
+    <div class="hero-row">
       <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        <div class="pill-tag">
+          <span style="width:6px;height:6px;border-radius:9999px;background:#0284c7;"></span>
           Health &amp; Fitness Utility
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          BMI Calculator
-        </h1>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Calculate your Body Mass Index, healthy weight range, and BMI Prime in real time.
+        <h1>BMI Calculator</h1>
+        <p class="subtitle">
+          Calculate your Body Mass Index, healthy weight range, and BMI Prime in real time locally in your browser.
+        </p>
+        <p class="aeo-answer" role="note">
+          <strong>Direct Answer:</strong> BMI Prime equals your BMI divided by 25 (<code>BMI / 25</code>). Values from <strong>0.74 to 1.00</strong> align with the standard adult healthy BMI range (18.5–24.9 kg/m²).
         </p>
       </div>
 
-      <!-- Unit System Switcher -->
-      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 self-start sm:self-auto">
-        <button
-          id="metricTabBtn"
-          type="button"
-          class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer"
-        >
-          Metric (kg / cm)
-        </button>
-        <button
-          id="imperialTabBtn"
-          type="button"
-          class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
-        >
-          Imperial (lbs / ft)
-        </button>
+      <div class="unit-switch" role="group" aria-label="Unit System">
+        <button id="metricTabBtn" type="button" class="unit-btn active">Metric (kg / cm)</button>
+        <button id="imperialTabBtn" type="button" class="unit-btn">Imperial (lbs / ft)</button>
       </div>
     </div>
 
-    <!-- Main 2-Column Calculator Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Left Column: Inputs (6 cols) -->
-      <section aria-label="Body measurements" class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Enter Your Measurements</h2>
-          <button
-            id="resetBtn"
-            type="button"
-            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
-          >
-            Reset
-          </button>
+    <div class="grid-main">
+      <section aria-label="Body measurements" class="col-6 card card-stack">
+        <div class="card-header">
+          <h2>Enter Your Measurements</h2>
+          <button id="resetBtn" type="button" class="link-btn">Reset</button>
         </div>
 
-        <!-- Optional Gender & Age Context -->
-        <div class="grid grid-cols-2 gap-3">
+        <div class="two-col">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Gender</label>
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-              <button
-                id="genderMaleBtn"
-                type="button"
-                class="py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer"
-              >
-                Male
-              </button>
-              <button
-                id="genderFemaleBtn"
-                type="button"
-                class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
-              >
-                Female
-              </button>
+            <span class="field-label">Gender</span>
+            <div class="seg-group" role="group" aria-label="Gender">
+              <button id="genderMaleBtn" type="button" class="seg-btn active">Male</button>
+              <button id="genderFemaleBtn" type="button" class="seg-btn">Female</button>
             </div>
           </div>
 
           <div>
-            <label for="ageInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Age (Years)</label>
-            <input
-              id="ageInput"
-              type="number"
-              min="2"
-              max="120"
-              value="24"
-              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <label for="ageInput" class="field-label">Age (Years)</label>
+            <input id="ageInput" type="number" min="2" max="120" value="24" class="num-input font-mono" />
           </div>
         </div>
 
-        <!-- METRIC INPUTS -->
-        <div id="metricInputs" class="space-y-5">
-          <!-- Height (cm) -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="heightCmInput" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Height (cm)</label>
-              <div class="flex items-center gap-1.5">
-                <input
-                  id="heightCmInput"
-                  type="number"
-                  min="50"
-                  max="270"
-                  step="0.5"
-                  value="172"
-                  class="w-24 text-right rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <span class="text-xs font-medium text-slate-400">cm</span>
+        <div id="metricInputs" class="card-stack">
+          <div>
+            <div class="row-top">
+              <label for="heightCmInput" style="font-size:0.875rem;font-weight:600;color:#334155;">Height (cm)</label>
+              <div class="row-inline">
+                <input id="heightCmInput" type="number" min="50" max="270" step="0.5" value="172" class="num-input accent-num font-mono" />
+                <span class="unit-tag">cm</span>
               </div>
             </div>
-            <input id="heightCmSlider" type="range" min="100" max="230" step="1" value="172" class="oryo-slider w-full" />
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>100 cm</span>
-              <span>165 cm</span>
-              <span>230 cm</span>
-            </div>
+            <input id="heightCmSlider" type="range" aria-label="Height in centimeters slider" min="100" max="230" step="1" value="172" class="oryo-slider" />
+            <div class="scale-ticks font-mono"><span>100 cm</span><span>165 cm</span><span>230 cm</span></div>
           </div>
 
-          <!-- Weight (kg) -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="weightKgInput" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Weight (kg)</label>
-              <div class="flex items-center gap-1.5">
-                <input
-                  id="weightKgInput"
-                  type="number"
-                  min="10"
-                  max="350"
-                  step="0.5"
-                  value="68"
-                  class="w-24 text-right rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <span class="text-xs font-medium text-slate-400">kg</span>
+          <div>
+            <div class="row-top">
+              <label for="weightKgInput" style="font-size:0.875rem;font-weight:600;color:#334155;">Weight (kg)</label>
+              <div class="row-inline">
+                <input id="weightKgInput" type="number" min="10" max="350" step="0.5" value="68" class="num-input accent-num font-mono" />
+                <span class="unit-tag">kg</span>
               </div>
             </div>
-            <input id="weightKgSlider" type="range" min="30" max="180" step="0.5" value="68" class="oryo-slider w-full" />
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>30 kg</span>
-              <span>105 kg</span>
-              <span>180 kg</span>
-            </div>
+            <input id="weightKgSlider" type="range" aria-label="Weight in kilograms slider" min="30" max="180" step="0.5" value="68" class="oryo-slider" />
+            <div class="scale-ticks font-mono"><span>30 kg</span><span>105 kg</span><span>180 kg</span></div>
           </div>
         </div>
 
-        <!-- IMPERIAL INPUTS -->
-        <div id="imperialInputs" class="hidden space-y-5">
-          <!-- Height (ft & in) -->
-          <div class="space-y-2">
-            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200">Height (Feet &amp; Inches)</label>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="relative">
-                <input
-                  id="heightFtInput"
-                  type="number"
-                  min="1"
-                  max="8"
-                  value="5"
-                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 pr-10 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">ft</span>
+        <div id="imperialInputs" class="hidden card-stack">
+          <div>
+            <span class="field-label" style="text-transform:none;font-size:0.875rem;letter-spacing:0;">Height (Feet &amp; Inches)</span>
+            <div class="two-col">
+              <div class="rel-box">
+                <label for="heightFtInput" class="field-label" style="margin-bottom:4px;">Feet</label>
+                <input id="heightFtInput" type="number" min="1" max="8" value="5" class="num-input font-mono" style="padding-right:34px;color:#1d4ed8;" />
+                <span class="rel-suffix" style="top:64%;">ft</span>
               </div>
-              <div class="relative">
-                <input
-                  id="heightInInput"
-                  type="number"
-                  min="0"
-                  max="11.9"
-                  step="0.5"
-                  value="8"
-                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 pr-10 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">in</span>
+              <div class="rel-box">
+                <label for="heightInInput" class="field-label" style="margin-bottom:4px;">Inches</label>
+                <input id="heightInInput" type="number" min="0" max="11.9" step="0.5" value="8" class="num-input font-mono" style="padding-right:34px;color:#1d4ed8;" />
+                <span class="rel-suffix" style="top:64%;">in</span>
               </div>
             </div>
           </div>
 
-          <!-- Weight (lbs) -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="weightLbsInput" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Weight (lbs)</label>
-              <div class="flex items-center gap-1.5">
-                <input
-                  id="weightLbsInput"
-                  type="number"
-                  min="25"
-                  max="750"
-                  step="0.5"
-                  value="150"
-                  class="w-24 text-right rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <span class="text-xs font-medium text-slate-400">lbs</span>
+          <div>
+            <div class="row-top">
+              <label for="weightLbsInput" style="font-size:0.875rem;font-weight:600;color:#334155;">Weight (lbs)</label>
+              <div class="row-inline">
+                <input id="weightLbsInput" type="number" min="25" max="750" step="0.5" value="150" class="num-input accent-num font-mono" />
+                <span class="unit-tag">lbs</span>
               </div>
             </div>
-            <input id="weightLbsSlider" type="range" min="65" max="400" step="1" value="150" class="oryo-slider w-full" />
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>65 lbs</span>
-              <span>230 lbs</span>
-              <span>400 lbs</span>
-            </div>
+            <input id="weightLbsSlider" type="range" aria-label="Weight in pounds slider" min="65" max="400" step="1" value="150" class="oryo-slider" />
+            <div class="scale-ticks font-mono"><span>65 lbs</span><span>230 lbs</span><span>400 lbs</span></div>
           </div>
         </div>
 
-        <!-- Quick Copy Result Button -->
-        <div class="pt-2">
-          <button
-            id="copyResultBtn"
-            type="button"
-            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span id="copyResultText">Copy BMI Summary</span>
-          </button>
+        <div class="action-stack">
+          <div class="action-row">
+            <button id="copyResultBtn" type="button" class="copy-btn">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyResultText">Copy BMI Summary</span>
+            </button>
+
+            <a id="geminiSuggestionsBtn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="ai-btn">
+              <span id="geminiSuggestionsText">Copy &amp; Open Gemini</span>
+            </a>
+          </div>
+          <p id="aiStatusNote" class="ai-helper">
+            Copies a ready-to-paste prompt with your BMI, BMI Prime, and healthy range, then opens Gemini in a new tab so you can paste (Ctrl+V / Cmd+V) and submit. AI output is general guidance, not a medical diagnosis.
+          </p>
         </div>
       </section>
 
-      <!-- Right Column: Live BMI Score & Gauge (6 cols) -->
-      <section aria-label="BMI calculation results" class="lg:col-span-6 space-y-6">
-        <!-- Main Score Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
-          <div class="flex items-start justify-between gap-4">
+      <section aria-label="BMI calculation results" class="col-6 card-stack">
+        <div class="card">
+          <div class="score-top">
             <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Your BMI Score</span>
-              <div class="flex items-baseline gap-3 mt-1">
-                <span id="bmiScoreDisplay" class="text-4xl sm:text-5xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white">23.0</span>
-                <span class="text-xs font-medium text-slate-400">kg/m²</span>
+              <span class="field-label">Your BMI Score</span>
+              <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;">
+                <span id="bmiScoreDisplay" class="score-num font-mono">23.0</span>
+                <span class="unit-tag">kg/m²</span>
               </div>
             </div>
-
-            <span
-              id="bmiCategoryBadge"
-              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70"
-            >
-              Normal Weight
-            </span>
+            <span id="bmiCategoryBadge" class="badge-cat" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;">Normal Weight</span>
           </div>
 
-          <!-- Visual BMI Spectrum Bar -->
-          <div class="space-y-2.5 pt-1">
-            <div class="relative h-3.5 rounded-full overflow-visible flex bg-slate-200 dark:bg-slate-800">
-              <!-- Underweight (<18.5) -->
-              <div class="h-full bg-sky-400 rounded-l-full" style="width: 22%;" title="Underweight: < 18.5"></div>
-              <!-- Normal (18.5 - 24.9) -->
-              <div class="h-full bg-emerald-500" style="width: 28%;" title="Normal: 18.5 – 24.9"></div>
-              <!-- Overweight (25 - 29.9) -->
-              <div class="h-full bg-amber-400" style="width: 22%;" title="Overweight: 25.0 – 29.9"></div>
-              <!-- Obese (30+) -->
-              <div class="h-full bg-rose-500 rounded-r-full" style="width: 28%;" title="Obese: ≥ 30.0"></div>
-
-              <!-- Dynamic Marker Pin -->
-              <div
-                id="bmiMarker"
-                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-white dark:bg-slate-950 border-[3px] border-blue-600 shadow-md transition-all duration-200"
-                style="left: 38%;"
-              ></div>
+          <div class="spectrum-wrap">
+            <div class="spectrum-bar" id="spectrumBar">
+              <div class="seg-u" title="Underweight: < 18.5"></div>
+              <div class="seg-n" title="Normal: 18.5 – 24.9"></div>
+              <div class="seg-ov" title="Overweight: 25.0 – 29.9"></div>
+              <div class="seg-ob" title="Obese: ≥ 30.0"></div>
+              <div id="bmiMarker" class="marker-pin" aria-hidden="true"></div>
             </div>
-
-            <div class="flex justify-between text-[11px] font-mono text-slate-400">
-              <span>15</span>
-              <span>18.5</span>
-              <span>25.0</span>
-              <span>30.0</span>
-              <span>40+</span>
-            </div>
+            <div class="scale-ticks font-mono" style="margin-top:8px;"><span>15</span><span>18.5</span><span>25.0</span><span>30.0</span><span>40+</span></div>
           </div>
 
-          <!-- Health Insight Box -->
-          <div id="bmiAdviceBox" class="rounded-xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div id="bmiAdviceBox" class="advice-box">
             Your BMI is within the healthy range (18.5 – 24.9). Maintaining a balanced diet and regular physical activity helps keep your weight steady.
           </div>
 
-          <!-- Key Metrics Breakdown -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Healthy Weight</span>
-              <span id="healthyRangeDisplay" class="block text-sm font-bold font-mono text-slate-800 dark:text-slate-100 mt-1">54.7 – 73.7 kg</span>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">BMI Prime</span>
-              <span id="bmiPrimeDisplay" class="block text-sm font-bold font-mono text-slate-800 dark:text-slate-100 mt-1">0.92</span>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Weight Goal</span>
-              <span id="weightDiffDisplay" class="block text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">In Healthy Range</span>
-            </div>
+          <div class="metrics-3">
+            <div class="metric-box"><span class="field-label" style="margin:0;">Healthy Weight</span><span id="healthyRangeDisplay" class="metric-val font-mono">54.7 – 73.7 kg</span></div>
+            <div class="metric-box"><span class="field-label" style="margin:0;">BMI Prime</span><span id="bmiPrimeDisplay" class="metric-val font-mono">0.92</span></div>
+            <div class="metric-box"><span class="field-label" style="margin:0;">Weight Goal</span><span id="weightDiffDisplay" class="metric-val font-mono" style="color:#047857;">In Healthy Range</span></div>
           </div>
         </div>
 
-        <!-- WHO BMI Categories Reference Table -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">WHO Adult BMI Reference</h3>
-            <span class="text-[11px] text-slate-400">Ages 20+</span>
-          </div>
-          <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
-            <div data-cat="underweight" class="bmi-row px-5 py-2.5 flex items-center justify-between transition-colors">
-              <span class="flex items-center gap-2 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-                Underweight
-              </span>
-              <span class="font-mono text-slate-500 dark:text-slate-400">&lt; 18.5</span>
-            </div>
-            <div data-cat="normal" class="bmi-row px-5 py-2.5 flex items-center justify-between transition-colors">
-              <span class="flex items-center gap-2 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                Normal Weight
-              </span>
-              <span class="font-mono text-slate-500 dark:text-slate-400">18.5 – 24.9</span>
-            </div>
-            <div data-cat="overweight" class="bmi-row px-5 py-2.5 flex items-center justify-between transition-colors">
-              <span class="flex items-center gap-2 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                Overweight
-              </span>
-              <span class="font-mono text-slate-500 dark:text-slate-400">25.0 – 29.9</span>
-            </div>
-            <div data-cat="obese" class="bmi-row px-5 py-2.5 flex items-center justify-between transition-colors">
-              <span class="flex items-center gap-2 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                Obesity (Class I–III)
-              </span>
-              <span class="font-mono text-slate-500 dark:text-slate-400">&ge; 30.0</span>
-            </div>
+        <div class="card ref-card">
+          <div class="ref-head"><h3>WHO Adult BMI Reference</h3><span class="unit-tag">Ages 20+</span></div>
+          <div>
+            <div data-cat="underweight" class="bmi-row"><span style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:9999px;background:#0284c7;"></span>Underweight</span><span class="font-mono" style="color:#475569;">&lt; 18.5</span></div>
+            <div data-cat="normal" class="bmi-row"><span style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:9999px;background:#059669;"></span>Normal Weight</span><span class="font-mono" style="color:#475569;">18.5 – 24.9</span></div>
+            <div data-cat="overweight" class="bmi-row"><span style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:9999px;background:#d97706;"></span>Overweight</span><span class="font-mono" style="color:#475569;">25.0 – 29.9</span></div>
+            <div data-cat="obese" class="bmi-row"><span style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:9999px;background:#e11d48;"></span>Obesity (Class I–III)</span><span class="font-mono" style="color:#475569;">&ge; 30.0</span></div>
           </div>
         </div>
       </section>
     </div>
+
+    <section aria-labelledby="howToUseHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#1d4ed8;margin:0;">Quick Guide</span>
+          <h2 id="howToUseHeading" style="margin-top:4px;">How to Use the BMI Calculator</h2>
+          <p class="subtitle">Calculate your Body Mass Index, ideal healthy weight range, and BMI Prime in four simple steps right inside your browser.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-box"><span class="step-num font-mono">1</span><h3>Select Unit System</h3><p class="step-desc">Switch between <strong>Metric (kg / cm)</strong> and <strong>Imperial (lbs / ft)</strong> at the top of the calculator—values convert automatically.</p></article>
+        <article class="step-box"><span class="step-num font-mono">2</span><h3>Enter Measurements</h3><p class="step-desc">Choose your gender, enter your age in years, and type or drag the sliders for your exact <strong>height</strong> and <strong>weight</strong>.</p></article>
+        <article class="step-box"><span class="step-num font-mono">3</span><h3>Read Your Results</h3><p class="step-desc">View your live <strong>BMI score</strong>, WHO category badge, spectrum position, <strong>healthy weight range</strong>, and <strong>BMI Prime</strong> ratio.</p></article>
+        <article class="step-box"><span class="step-num font-mono">4</span><h3>Copy or Ask Gemini</h3><p class="step-desc">Tap <strong>Copy BMI Summary</strong> or <strong>Copy &amp; Open Gemini</strong> to copy your prompt, then paste and submit in Gemini for general feedback.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faqHeading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="field-label" style="color:#1d4ed8;margin:0;">Help &amp; Health Reference</span>
+          <h2 id="faqHeading" style="margin-top:4px;">Frequently Asked Questions</h2>
+          <p class="subtitle">Tap any question below to expand clear answers about BMI formulas, BMI Prime, and browser privacy.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <details class="faq-item">
+          <summary class="faq-summary"><span>1. How is Body Mass Index (BMI) calculated and what is a healthy BMI range?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">BMI is calculated by dividing your weight in kilograms by the square of your height in meters (<strong>kg/m²</strong>). According to the World Health Organization (WHO) for adults aged 20 and older, a BMI below <strong>18.5</strong> is Underweight, <strong>18.5 – 24.9</strong> is Normal Weight, <strong>25.0 – 29.9</strong> is Overweight, and <strong>30.0 or higher</strong> is Obesity.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary"><span>2. What is BMI Prime and how do I read it?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans"><strong>BMI Prime</strong> is the ratio of your actual BMI to the upper limit of normal adult BMI (<strong>25.0 kg/m²</strong>). A BMI Prime between <strong>0.74 and 1.00</strong> falls within the healthy weight range, below <strong>0.74</strong> indicates underweight, and above <strong>1.00</strong> indicates how far above the normal upper limit your weight sits.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary"><span>3. Are my height, weight, and health details stored on OryoHub servers?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">No. The OryoHub BMI Calculator runs <strong>100% locally in your web browser</strong>. None of your body measurements, age, gender selection, or BMI results are uploaded, logged, or stored on any external server. Note that BMI is a general screening metric and not a medical diagnosis.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <!-- OryoHub Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-2">
-        <span>Part of</span>
-        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
-        <span>• Free Browser Utilities</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/images/icon.png" alt="OryoHub Icon" class="footer-icon" width="28" height="28" loading="lazy" decoding="async" />
+        <span>OryoHub</span>
       </div>
-      <span>For informational purposes only — not medical advice.</span>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
@@ -489,46 +538,40 @@
     (function () {
       'use strict';
 
+      const currentYearEl = document.getElementById('currentYear');
+      if (currentYearEl) currentYearEl.textContent = String(new Date().getFullYear());
+
       const state = {
-        unit: 'metric', // 'metric' | 'imperial'
-        gender: 'male',
-        age: 24,
-        heightCm: 172,
-        weightKg: 68,
-        heightFt: 5,
-        heightIn: 8,
-        weightLbs: 150,
-        lastSummaryText: ''
+        unit: 'metric', gender: 'male', age: 24,
+        heightCm: 172, weightKg: 68, heightFt: 5, heightIn: 8, weightLbs: 150,
+        lastSummaryText: '', lastPromptText: ''
       };
 
       const el = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
         metricTabBtn: document.getElementById('metricTabBtn'),
         imperialTabBtn: document.getElementById('imperialTabBtn'),
         metricInputs: document.getElementById('metricInputs'),
         imperialInputs: document.getElementById('imperialInputs'),
         resetBtn: document.getElementById('resetBtn'),
-
         genderMaleBtn: document.getElementById('genderMaleBtn'),
         genderFemaleBtn: document.getElementById('genderFemaleBtn'),
         ageInput: document.getElementById('ageInput'),
-
         heightCmInput: document.getElementById('heightCmInput'),
         heightCmSlider: document.getElementById('heightCmSlider'),
         weightKgInput: document.getElementById('weightKgInput'),
         weightKgSlider: document.getElementById('weightKgSlider'),
-
         heightFtInput: document.getElementById('heightFtInput'),
         heightInInput: document.getElementById('heightInInput'),
         weightLbsInput: document.getElementById('weightLbsInput'),
         weightLbsSlider: document.getElementById('weightLbsSlider'),
-
         copyResultBtn: document.getElementById('copyResultBtn'),
         copyResultText: document.getElementById('copyResultText'),
-
+        geminiSuggestionsBtn: document.getElementById('geminiSuggestionsBtn'),
+        geminiSuggestionsText: document.getElementById('geminiSuggestionsText'),
+        aiStatusNote: document.getElementById('aiStatusNote'),
         bmiScoreDisplay: document.getElementById('bmiScoreDisplay'),
         bmiCategoryBadge: document.getElementById('bmiCategoryBadge'),
+        spectrumBar: document.getElementById('spectrumBar'),
         bmiMarker: document.getElementById('bmiMarker'),
         bmiAdviceBox: document.getElementById('bmiAdviceBox'),
         healthyRangeDisplay: document.getElementById('healthyRangeDisplay'),
@@ -537,90 +580,63 @@
         bmiRows: document.querySelectorAll('.bmi-row')
       };
 
-      // Theme Setup
-      function initTheme() {
-        try {
-          const saved = localStorage.getItem('oryohub_theme');
-          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            el.html.classList.add('dark');
-          }
-        } catch (_) {}
-      }
-
-      function toggleTheme() {
-        const isDark = el.html.classList.toggle('dark');
-        try {
-          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
-        } catch (_) {}
-      }
-
-      // Unit Switcher
       function setUnit(unit) {
         if (state.unit === unit) return;
-
         if (unit === 'imperial') {
-          // Sync metric -> imperial
           const totalInches = state.heightCm / 2.54;
           state.heightFt = Math.floor(totalInches / 12);
           state.heightIn = +(totalInches % 12).toFixed(1);
           state.weightLbs = +(state.weightKg * 2.20462).toFixed(1);
-
           el.heightFtInput.value = state.heightFt;
           el.heightInInput.value = state.heightIn;
           el.weightLbsInput.value = state.weightLbs;
           el.weightLbsSlider.value = Math.min(400, Math.max(65, Math.round(state.weightLbs)));
         } else {
-          // Sync imperial -> metric
           const totalInches = (state.heightFt * 12) + state.heightIn;
           state.heightCm = +(totalInches * 2.54).toFixed(1);
           state.weightKg = +(state.weightLbs / 2.20462).toFixed(1);
-
           el.heightCmInput.value = state.heightCm;
           el.heightCmSlider.value = Math.min(230, Math.max(100, Math.round(state.heightCm)));
           el.weightKgInput.value = state.weightKg;
           el.weightKgSlider.value = Math.min(180, Math.max(30, state.weightKg));
         }
-
         state.unit = unit;
-        const activeClass = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer';
-        const inactiveClass = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
-
-        el.metricTabBtn.className = unit === 'metric' ? activeClass : inactiveClass;
-        el.imperialTabBtn.className = unit === 'imperial' ? activeClass : inactiveClass;
-
+        el.metricTabBtn.classList.toggle('active', unit === 'metric');
+        el.imperialTabBtn.classList.toggle('active', unit === 'imperial');
         el.metricInputs.classList.toggle('hidden', unit !== 'metric');
         el.imperialInputs.classList.toggle('hidden', unit !== 'imperial');
-
         calculateBMI();
       }
 
       function setGender(gender) {
         state.gender = gender;
-        const activeClass = 'py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer';
-        const inactiveClass = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
-        el.genderMaleBtn.className = gender === 'male' ? activeClass : inactiveClass;
-        el.genderFemaleBtn.className = gender === 'female' ? activeClass : inactiveClass;
+        el.genderMaleBtn.classList.toggle('active', gender === 'male');
+        el.genderFemaleBtn.classList.toggle('active', gender === 'female');
+        calculateBMI();
       }
 
-      // Main BMI Calculation & UI Update
       function calculateBMI() {
         let heightMeters = 0;
         let weightKg = 0;
+        let heightLabel = '';
+        let weightLabel = '';
 
         if (state.unit === 'metric') {
           heightMeters = Math.max(0.3, state.heightCm / 100);
           weightKg = Math.max(5, state.weightKg);
+          heightLabel = `${state.heightCm} cm`;
+          weightLabel = `${state.weightKg} kg`;
         } else {
           const totalInches = Math.max(12, (state.heightFt * 12) + state.heightIn);
           heightMeters = totalInches * 0.0254;
           weightKg = Math.max(5, state.weightLbs * 0.45359237);
+          heightLabel = `${state.heightFt} ft ${state.heightIn} in`;
+          weightLabel = `${state.weightLbs} lbs`;
         }
 
         const bmi = weightKg / (heightMeters * heightMeters);
         const bmiRounded = Number.isFinite(bmi) ? bmi.toFixed(1) : '0.0';
         const bmiPrime = (bmi / 25).toFixed(2);
-
-        // Healthy weight boundaries (BMI 18.5 to 24.9)
         const minHealthyKg = 18.5 * heightMeters * heightMeters;
         const maxHealthyKg = 24.9 * heightMeters * heightMeters;
 
@@ -628,13 +644,13 @@
           el.healthyRangeDisplay.textContent = `${minHealthyKg.toFixed(1)} – ${maxHealthyKg.toFixed(1)} kg`;
           if (weightKg < minHealthyKg) {
             el.weightDiffDisplay.textContent = `+${(minHealthyKg - weightKg).toFixed(1)} kg to normal`;
-            el.weightDiffDisplay.className = 'block text-sm font-bold font-mono text-sky-600 dark:text-sky-400 mt-1';
+            el.weightDiffDisplay.style.color = '#0369a1';
           } else if (weightKg > maxHealthyKg) {
             el.weightDiffDisplay.textContent = `-${(weightKg - maxHealthyKg).toFixed(1)} kg to normal`;
-            el.weightDiffDisplay.className = 'block text-sm font-bold font-mono text-amber-600 dark:text-amber-400 mt-1';
+            el.weightDiffDisplay.style.color = '#b45309';
           } else {
             el.weightDiffDisplay.textContent = 'In Healthy Range';
-            el.weightDiffDisplay.className = 'block text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1';
+            el.weightDiffDisplay.style.color = '#047857';
           }
         } else {
           const minLbs = minHealthyKg * 2.20462;
@@ -643,39 +659,28 @@
           el.healthyRangeDisplay.textContent = `${minLbs.toFixed(1)} – ${maxLbs.toFixed(1)} lbs`;
           if (curLbs < minLbs) {
             el.weightDiffDisplay.textContent = `+${(minLbs - curLbs).toFixed(1)} lbs to normal`;
-            el.weightDiffDisplay.className = 'block text-sm font-bold font-mono text-sky-600 dark:text-sky-400 mt-1';
+            el.weightDiffDisplay.style.color = '#0369a1';
           } else if (curLbs > maxLbs) {
             el.weightDiffDisplay.textContent = `-${(curLbs - maxLbs).toFixed(1)} lbs to normal`;
-            el.weightDiffDisplay.className = 'block text-sm font-bold font-mono text-amber-600 dark:text-amber-400 mt-1';
+            el.weightDiffDisplay.style.color = '#b45309';
           } else {
             el.weightDiffDisplay.textContent = 'In Healthy Range';
-            el.weightDiffDisplay.className = 'block text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1';
+            el.weightDiffDisplay.style.color = '#047857';
           }
         }
 
-        // Categorize BMI
-        let catKey = 'normal';
-        let catLabel = 'Normal Weight';
-        let badgeStyle = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/70';
+        let catKey = 'normal', catLabel = 'Normal Weight', bg = '#ecfdf5', fg = '#047857', border = '#a7f3d0';
         let advice = 'Your BMI is within the healthy range (18.5 – 24.9). Maintaining a balanced diet and regular physical activity helps keep your weight steady.';
-
         if (bmi < 18.5) {
-          catKey = 'underweight';
-          catLabel = 'Underweight';
-          badgeStyle = 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-200/80 dark:border-sky-800/70';
+          catKey = 'underweight'; catLabel = 'Underweight'; bg = '#f0f9ff'; fg = '#0369a1'; border = '#bae6fd';
           advice = 'A BMI below 18.5 falls into the underweight range. Consider nutrient-dense meals and strength training, or consult a healthcare provider for personalized nutrition goals.';
         } else if (bmi >= 25 && bmi < 30) {
-          catKey = 'overweight';
-          catLabel = 'Overweight';
-          badgeStyle = 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200/80 dark:border-amber-800/70';
+          catKey = 'overweight'; catLabel = 'Overweight'; bg = '#fffbeb'; fg = '#b45309'; border = '#fde68a';
           advice = 'A BMI between 25.0 and 29.9 falls into the overweight category. Note that BMI does not distinguish between muscle mass and body fat.';
         } else if (bmi >= 30) {
-          catKey = 'obese';
-          catLabel = 'Obesity';
-          badgeStyle = 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/70';
+          catKey = 'obese'; catLabel = 'Obesity'; bg = '#fff1f2'; fg = '#be123c'; border = '#fecdd3';
           advice = 'A BMI of 30.0 or higher falls into the obesity range. Gradual, sustainable nutrition adjustments and regular cardiovascular activity can support long-term health.';
         }
-
         if (state.age < 20) {
           advice += ' Note: For children and teens under 20, BMI is interpreted using age- and sex-specific growth percentiles.';
         }
@@ -683,157 +688,116 @@
         el.bmiScoreDisplay.textContent = bmiRounded;
         el.bmiPrimeDisplay.textContent = bmiPrime;
         el.bmiCategoryBadge.textContent = catLabel;
-        el.bmiCategoryBadge.className = `px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border ${badgeStyle}`;
+        el.bmiCategoryBadge.style.backgroundColor = bg;
+        el.bmiCategoryBadge.style.color = fg;
+        el.bmiCategoryBadge.style.borderColor = border;
         el.bmiAdviceBox.textContent = advice;
 
-        // Position Marker on Spectrum Bar (mapped across BMI 14 to 40)
         let pct = 0;
-        if (bmi <= 18.5) {
-          pct = Math.max(2, ((bmi - 14) / (18.5 - 14)) * 22);
-        } else if (bmi <= 25) {
-          pct = 22 + ((bmi - 18.5) / (25 - 18.5)) * 28;
-        } else if (bmi <= 30) {
-          pct = 50 + ((bmi - 25) / (30 - 25)) * 22;
-        } else {
-          pct = Math.min(98, 72 + ((bmi - 30) / (40 - 30)) * 28);
+        if (bmi <= 18.5) pct = Math.max(2, ((bmi - 14) / (18.5 - 14)) * 22);
+        else if (bmi <= 25) pct = 22 + ((bmi - 18.5) / (25 - 18.5)) * 28;
+        else if (bmi <= 30) pct = 50 + ((bmi - 25) / (30 - 25)) * 22;
+        else pct = Math.min(98, 72 + ((bmi - 30) / (40 - 30)) * 28);
+
+        const barWidth = el.spectrumBar ? el.spectrumBar.clientWidth : 0;
+        el.bmiMarker.style.transform = `translate(-50%, -50%) translateX(${(barWidth * (pct / 100)).toFixed(1)}px)`;
+        el.bmiRows.forEach((row) => row.classList.toggle('active-row', row.dataset.cat === catKey));
+
+        state.lastSummaryText = `BMI Result (OryoHub): ${bmiRounded} kg/m² (${catLabel}) | BMI Prime: ${bmiPrime} | Healthy Weight Range: ${el.healthyRangeDisplay.textContent}`;
+        state.lastPromptText = [
+          'Review my BMI screening details and share practical lifestyle suggestions (general info, not medical advice):',
+          `- Gender: ${state.gender === 'male' ? 'Male' : 'Female'}`,
+          `- Age: ${state.age} years`,
+          `- Height: ${heightLabel}`,
+          `- Weight: ${weightLabel}`,
+          `- BMI: ${bmiRounded} kg/m² (${catLabel})`,
+          `- BMI Prime: ${bmiPrime}`,
+          `- Healthy Weight Range: ${el.healthyRangeDisplay.textContent}`,
+          `- Weight Goal Note: ${el.weightDiffDisplay.textContent}`
+        ].join('\n');
+      }
+
+      function copyText(text) {
+        if (!text) return Promise.resolve(false);
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
         }
-        el.bmiMarker.style.left = `${pct.toFixed(1)}%`;
-
-        // Highlight active row in WHO table
-        el.bmiRows.forEach((row) => {
-          if (row.dataset.cat === catKey) {
-            row.classList.add('bg-blue-50/70', 'dark:bg-blue-950/30', 'font-semibold');
-          } else {
-            row.classList.remove('bg-blue-50/70', 'dark:bg-blue-950/30', 'font-semibold');
-          }
-        });
-
-        state.lastSummaryText = `BMI Result (OryoHub): ${bmiRounded} kg/m² (${catLabel}) | Healthy Weight Range: ${el.healthyRangeDisplay.textContent}`;
+        return Promise.resolve(fallbackCopy(text));
       }
 
-      function resetAll() {
-        state.age = 24;
-        state.heightCm = 172;
-        state.weightKg = 68;
-        state.heightFt = 5;
-        state.heightIn = 8;
-        state.weightLbs = 150;
-
-        el.ageInput.value = 24;
-        el.heightCmInput.value = 172;
-        el.heightCmSlider.value = 172;
-        el.weightKgInput.value = 68;
-        el.weightKgSlider.value = 68;
-
-        el.heightFtInput.value = 5;
-        el.heightInInput.value = 8;
-        el.weightLbsInput.value = 150;
-        el.weightLbsSlider.value = 150;
-
-        setGender('male');
-        calculateBMI();
-      }
-
-      function copySummary() {
-        if (!state.lastSummaryText) return;
+      function fallbackCopy(text) {
         const textarea = document.createElement('textarea');
-        textarea.value = state.lastSummaryText;
+        textarea.value = text;
         textarea.setAttribute('readonly', '');
         textarea.style.position = 'fixed';
         textarea.style.left = '-9999px';
         document.body.appendChild(textarea);
         textarea.select();
-        try {
-          document.execCommand('copy');
-          el.copyResultText.textContent = 'Copied to Clipboard!';
-          setTimeout(() => {
-            el.copyResultText.textContent = 'Copy BMI Summary';
-          }, 1800);
-        } catch (_) {}
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
         document.body.removeChild(textarea);
+        return ok;
       }
 
-      // Bind Events
-      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      function resetAll() {
+        state.age = 24; state.heightCm = 172; state.weightKg = 68; state.heightFt = 5; state.heightIn = 8; state.weightLbs = 150;
+        el.ageInput.value = 24; el.heightCmInput.value = 172; el.heightCmSlider.value = 172; el.weightKgInput.value = 68; el.weightKgSlider.value = 68;
+        el.heightFtInput.value = 5; el.heightInInput.value = 8; el.weightLbsInput.value = 150; el.weightLbsSlider.value = 150;
+        setGender('male');
+      }
+
       el.metricTabBtn.addEventListener('click', () => setUnit('metric'));
       el.imperialTabBtn.addEventListener('click', () => setUnit('imperial'));
       el.genderMaleBtn.addEventListener('click', () => setGender('male'));
       el.genderFemaleBtn.addEventListener('click', () => setGender('female'));
       el.resetBtn.addEventListener('click', resetAll);
-      el.copyResultBtn.addEventListener('click', copySummary);
 
-      el.ageInput.addEventListener('input', (e) => {
-        state.age = Math.max(2, Math.min(120, Number(e.target.value) || 24));
-        calculateBMI();
-      });
-
-      // Metric Listeners
-      el.heightCmInput.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!Number.isNaN(val) && val > 0) {
-          state.heightCm = val;
-          el.heightCmSlider.value = Math.min(230, Math.max(100, val));
-          calculateBMI();
+      el.copyResultBtn.addEventListener('click', async () => {
+        const ok = await copyText(state.lastPromptText || state.lastSummaryText);
+        if (ok) {
+          el.copyResultText.textContent = 'Copied Prompt!';
+          el.aiStatusNote.textContent = 'Summary prompt copied to your clipboard. Click "Copy & Open Gemini" to launch Gemini and paste it.';
+          setTimeout(() => { el.copyResultText.textContent = 'Copy BMI Summary'; }, 1800);
         }
       });
 
-      el.heightCmSlider.addEventListener('input', (e) => {
-        state.heightCm = parseFloat(e.target.value);
-        el.heightCmInput.value = state.heightCm;
-        calculateBMI();
-      });
-
-      el.weightKgInput.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!Number.isNaN(val) && val > 0) {
-          state.weightKg = val;
-          el.weightKgSlider.value = Math.min(180, Math.max(30, val));
-          calculateBMI();
+      el.geminiSuggestionsBtn.addEventListener('click', async (e) => {
+        const ok = await copyText(state.lastPromptText || state.lastSummaryText);
+        if (ok) {
+          el.geminiSuggestionsText.textContent = 'Copied — Opening Gemini...';
+          el.aiStatusNote.textContent = 'Prompt copied. In the new Gemini tab, press Ctrl+V (or Cmd+V) and submit for general feedback.';
+          setTimeout(() => { el.geminiSuggestionsText.textContent = 'Copy & Open Gemini'; }, 2400);
+        } else {
+          e.preventDefault();
+          el.aiStatusNote.textContent = 'Clipboard access was blocked by your browser. Copy your values manually, then open https://gemini.google.com/ to paste them.';
         }
       });
 
-      el.weightKgSlider.addEventListener('input', (e) => {
-        state.weightKg = parseFloat(e.target.value);
-        el.weightKgInput.value = state.weightKg;
-        calculateBMI();
-      });
+      el.ageInput.addEventListener('input', (e) => { state.age = Math.max(2, Math.min(120, Number(e.target.value) || 24)); calculateBMI(); });
+      el.heightCmInput.addEventListener('input', (e) => { const val = parseFloat(e.target.value); if (!Number.isNaN(val) && val > 0) { state.heightCm = val; el.heightCmSlider.value = Math.min(230, Math.max(100, val)); calculateBMI(); } });
+      el.heightCmSlider.addEventListener('input', (e) => { state.heightCm = parseFloat(e.target.value); el.heightCmInput.value = state.heightCm; calculateBMI(); });
+      el.weightKgInput.addEventListener('input', (e) => { const val = parseFloat(e.target.value); if (!Number.isNaN(val) && val > 0) { state.weightKg = val; el.weightKgSlider.value = Math.min(180, Math.max(30, val)); calculateBMI(); } });
+      el.weightKgSlider.addEventListener('input', (e) => { state.weightKg = parseFloat(e.target.value); el.weightKgInput.value = state.weightKg; calculateBMI(); });
+      el.heightFtInput.addEventListener('input', (e) => { const val = parseFloat(e.target.value); if (!Number.isNaN(val) && val >= 0) { state.heightFt = val; calculateBMI(); } });
+      el.heightInInput.addEventListener('input', (e) => { const val = parseFloat(e.target.value); if (!Number.isNaN(val) && val >= 0) { state.heightIn = val; calculateBMI(); } });
+      el.weightLbsInput.addEventListener('input', (e) => { const val = parseFloat(e.target.value); if (!Number.isNaN(val) && val > 0) { state.weightLbs = val; el.weightLbsSlider.value = Math.min(400, Math.max(65, val)); calculateBMI(); } });
+      el.weightLbsSlider.addEventListener('input', (e) => { state.weightLbs = parseFloat(e.target.value); el.weightLbsInput.value = state.weightLbs; calculateBMI(); });
 
-      // Imperial Listeners
-      el.heightFtInput.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!Number.isNaN(val) && val >= 0) {
-          state.heightFt = val;
-          calculateBMI();
-        }
-      });
-
-      el.heightInInput.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!Number.isNaN(val) && val >= 0) {
-          state.heightIn = val;
-          calculateBMI();
-        }
-      });
-
-      el.weightLbsInput.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!Number.isNaN(val) && val > 0) {
-          state.weightLbs = val;
-          el.weightLbsSlider.value = Math.min(400, Math.max(65, val));
-          calculateBMI();
-        }
-      });
-
-      el.weightLbsSlider.addEventListener('input', (e) => {
-        state.weightLbs = parseFloat(e.target.value);
-        el.weightLbsInput.value = state.weightLbs;
-        calculateBMI();
-      });
-
-      // Init
-      initTheme();
+      window.addEventListener('resize', calculateBMI);
       calculateBMI();
     })();
+  </script>
+
+  <!-- Deferred GTM so it does not block initial rendering -->
+  <script>
+    window.addEventListener('load', function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+      document.head.appendChild(s);
+    });
   </script>
 </body>
 </html>

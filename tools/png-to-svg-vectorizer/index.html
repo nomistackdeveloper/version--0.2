@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PNG to SVG Vectorizer — Free Client-Side Image Vector Converter | OryoHub</title>
-  <meta name="description" content="Convert PNG images to scalable SVG vectors locally in your browser on OryoHub with color palette controls, smoothing, path simplification, live comparison slider, and zero server uploads." />
-  <meta name="keywords" content="png to svg vectorizer, png to svg converter, image to svg, vectorize png online, color quantization, client-side svg generator, oryohub" />
+  <title>PNG to SVG Vectorizer — Chroma Key BG Remover &amp; HD Vector Converter | OryoHub</title>
+  <meta name="description" content="Remove image backgrounds with Chroma Key (green screen, white, or eyedropper) and convert PNG images to crisp HD SVG vectors locally in your browser with zero uploads." />
+  <meta name="keywords" content="png to svg vectorizer, chroma key background remover, remove background png to svg, green screen remover, crisp png to svg, client-side svg generator, oryohub" />
   <meta name="author" content="OryoHub" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://oryohub.com/tools/png-to-svg-vectorizer/" />
+  <link rel="alternate" hreflang="en" href="https://oryohub.com/tools/png-to-svg-vectorizer/" />
+  <link rel="alternate" hreflang="x-default" href="https://oryohub.com/tools/png-to-svg-vectorizer/" />
 
   <!-- Open Graph / Social Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://oryohub.com/tools/png-to-svg-vectorizer/" />
-  <meta property="og:title" content="PNG to SVG Vectorizer — Free Client-Side SVG Converter | OryoHub" />
-  <meta property="og:description" content="Trace and vectorize PNG images into clean SVG paths or blocks locally in your browser with zero uploads." />
+  <meta property="og:title" content="PNG to SVG Vectorizer — Chroma Key &amp; HD SVG Converter | OryoHub" />
+  <meta property="og:description" content="Remove solid backgrounds with Chroma Key and vectorize PNG images into clean HD SVG paths locally in your browser." />
   <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PNG to SVG Vectorizer — OryoHub" />
-  <meta name="twitter:description" content="Convert PNG images to SVG vectors locally in your browser with zero server uploads." />
+  <meta name="twitter:description" content="Chroma Key background removal + crisp HD PNG to SVG conversion locally in your browser." />
   <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
 
   <!-- Brand Icons -->
@@ -40,12 +43,15 @@
       "@graph": [
         {
           "@type": "WebApplication",
+          "@id": "https://oryohub.com/tools/png-to-svg-vectorizer/#webapp",
           "name": "PNG to SVG Vectorizer — OryoHub",
           "url": "https://oryohub.com/tools/png-to-svg-vectorizer/",
           "applicationCategory": "MultimediaApplication",
           "operatingSystem": "Any",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
           "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
-          "description": "Free client-side PNG to SVG vectorizer using HTML5 Canvas pixel sampling, color quantization, contour path tracing, and path simplification.",
+          "description": "Free client-side HD PNG to SVG vectorizer with Chroma Key background removal, eyedropper color sampling, anti-aliasing border cleanup, and contour path tracing.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -53,66 +59,69 @@
           },
           "publisher": {
             "@type": "Organization",
+            "@id": "https://oryohub.com/#organization",
             "name": "OryoHub",
-            "url": "https://oryohub.com"
+            "url": "https://oryohub.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://oryohub.com/assets/images/icon.png"
+            }
           }
         },
         {
           "@type": "HowTo",
-          "name": "How to Use the PNG to SVG Vectorizer on OryoHub",
-          "description": "Convert a PNG image into a scalable SVG file in four quick steps.",
+          "@id": "https://oryohub.com/tools/png-to-svg-vectorizer/#howto",
+          "name": "How to Remove Backgrounds with Chroma Key and Vectorize PNG to SVG",
+          "description": "Remove a solid background with Chroma Key and convert the PNG into a crisp HD SVG in four steps.",
           "step": [
-            {
-              "@type": "HowToStep",
-              "position": 1,
-              "name": "Upload a PNG or Load the Sample",
-              "text": "Drag and drop a PNG file or click the upload box to choose one, or click Try Sample PNG to test immediately."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 2,
-              "name": "Adjust Color Palette and Tracing Controls",
-              "text": "Tune Color Palette count, Detail & Smoothing, Path Simplification, Tracing Resolution, transparency handling, and Smooth Contours or Pixel/Grid Blocks."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 3,
-              "name": "Inspect with the Comparison Slider or Split View",
-              "text": "Compare the original PNG against the generated SVG using the interactive slider, split view, or SVG-only preview with zoom controls."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 4,
-              "name": "Copy Markup or Download the SVG",
-              "text": "Click Download SVG File or Export .svg to save your vector file, or Copy SVG to copy the markup directly."
-            }
+            { "@type": "HowToStep", "position": 1, "name": "Upload a PNG or Load the Sample", "text": "Drag and drop a PNG file, click the upload box, or click Try Sample PNG." },
+            { "@type": "HowToStep", "position": 2, "name": "Enable Chroma Key & Pick Background Color", "text": "Turn on Chroma Key, choose White, Green Screen, Blue Screen, or click Pick From Image to sample your exact background." },
+            { "@type": "HowToStep", "position": 3, "name": "Tune Tolerance, Feather & Vector Controls", "text": "Adjust Tolerance and Edge Feather to remove halos, then keep Edge De-Blur Cleanup and Hairline Seam Seal active." },
+            { "@type": "HowToStep", "position": 4, "name": "Inspect and Export SVG", "text": "Verify transparent borders in the Comparison Slider and download or copy your SVG." }
           ]
         },
         {
           "@type": "FAQPage",
+          "@id": "https://oryohub.com/tools/png-to-svg-vectorizer/#faq",
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Are my PNG images uploaded to a server during vectorization?",
+              "name": "How do I remove a green screen, white, or solid background before converting PNG to SVG?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. All pixel sampling, color quantization, contour tracing, and SVG generation run 100% locally in your web browser with zero server uploads."
+                "text": "Enable Chroma Key in the settings panel, pick White, Green Screen, or Blue Screen—or click Pick From Image and click your background—then tune Tolerance and Edge Feather."
               }
             },
             {
               "@type": "Question",
-              "name": "Which PNG images vectorize best with this tool?",
+              "name": "Does Chroma Key background removal run locally without server uploads?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Icons, logos, badges, flat illustrations, and graphics with defined edges and distinct colors vectorize cleanly, whereas high-detail photographic gradients produce many shapes."
+                "text": "Yes. Chroma Key keying, edge feathering, color quantization, and SVG tracing all run 100% locally in your browser."
               }
             },
             {
               "@type": "Question",
-              "name": "What is the difference between Smooth Contours and Pixel/Grid Blocks?",
+              "name": "How do I fix blurry color edges when converting PNG to SVG?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Smooth Contours traces color boundaries into SVG path elements with optional curve smoothing and path simplification, while Pixel/Grid Blocks merges horizontal runs of matching cells into SVG rect elements."
+                "text": "Keep Edge De-Blur Cleanup and Hairline Seam Seal enabled to snap blended border pixels and close sub-pixel gaps between touching SVG shapes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between PNG to SVG and SVG to PNG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PNG to SVG traces raster pixels into infinite-resolution vector paths, while SVG to PNG rasterizes vector markup into fixed-pixel images."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I edit the generated SVG in Figma, Adobe Illustrator, or Inkscape?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every exported file is standard SVG markup with viewBox coordinates and grouped color layers."
               }
             }
           ]
@@ -136,7 +145,7 @@
       --trust-dot: #059669;
       --border-color: #cbd5e1;
       --radius-md: 12px;
-      --container-max: 1200px;
+      --container-max: min(1360px, 94vw);
       --header-height: 68px;
     }
 
@@ -154,445 +163,122 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .hidden { display: none !important; }
 
     .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
     .container {
       width: 100%;
       max-width: var(--container-max);
       margin-inline: auto;
-      padding-inline: 16px;
+      padding-inline: clamp(16px, 2vw, 32px);
     }
 
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      min-height: var(--header-height);
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: var(--header-height);
-      padding-block: 8px;
-    }
-
+    .site-header { position: sticky; top: 0; z-index: 50; min-height: var(--header-height); background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--header-height); padding-block: 8px; }
     .brand-link { display: inline-flex; align-items: center; flex-shrink: 0; }
-
-    .brand-logo {
-      width: 170px;
-      height: 44px;
-      object-fit: contain;
-      object-position: left center;
-      display: block;
-    }
-
+    .brand-logo { width: 170px; height: 44px; object-fit: contain; object-position: left center; display: block; }
     .header-actions { display: flex; align-items: center; gap: 10px; }
 
-    .pill-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background-color: var(--bg-muted);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 0.84rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
+    .pill-btn { padding: 6px 14px; border-radius: 999px; background-color: var(--bg-muted); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.84rem; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; }
     .pill-btn:hover { background-color: #e2e8f0; }
 
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background-color: var(--trust-bg);
-      border: 1px solid var(--trust-border);
-      color: var(--trust-text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .header-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background-color: var(--trust-bg); border: 1px solid var(--trust-border); color: var(--trust-text); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--trust-dot); flex-shrink: 0; }
 
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--trust-dot);
-      flex-shrink: 0;
-    }
-
-    /* Main Wrap */
     .main-wrap {
       flex: 1;
-      max-width: 1120px;
       width: 100%;
+      max-width: var(--container-max);
       margin-inline: auto;
-      padding: 24px 16px 32px;
+      padding: clamp(20px, 2.5vw, 36px) clamp(16px, 2vw, 32px) 44px;
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
-    .hero-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
+    @media (min-width: 1600px) {
+      :root { --container-max: 1440px; }
     }
 
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      margin-bottom: 8px;
-    }
+    .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .pill-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; margin-bottom: 8px; }
 
-    h1 { margin: 0; font-size: 1.875rem; font-weight: 800; color: #0f172a; }
-    h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a; }
-    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    h1 { margin: 0; font-size: clamp(1.85rem, 2.6vw, 2.4rem); font-weight: 800; color: #0f172a; }
+    h2 { margin: 0; font-size: 1.18rem; font-weight: 800; color: #0f172a; }
+    h3 { margin: 0; font-size: 0.96rem; font-weight: 700; color: #0f172a; }
     p { margin: 0; }
 
-    .subtitle { font-size: 0.875rem; color: #475569; margin-top: 4px; }
+    .subtitle { font-size: 0.92rem; color: #475569; margin-top: 4px; }
+    .aeo-answer { margin-top: 10px; padding: 11px 15px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.86rem; line-height: 1.55; max-width: 960px; }
 
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      padding: 20px;
-    }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); padding: clamp(18px, 2vw, 24px); }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px; }
+    .field-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
 
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 14px;
-    }
+    .status-banner { border-radius: 12px; padding: 12px 16px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e40af; }
+    .status-banner.is-success { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    .status-banner.is-error { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+    .banner-close { background: none; border: 0; color: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; padding: 2px 6px; }
 
-    .field-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #475569;
-    }
-
-    /* Banner */
-    .status-banner {
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border: 1px solid #bfdbfe;
-      background: #eff6ff;
-      color: #1e40af;
-    }
-
-    .status-banner.is-success {
-      border-color: #a7f3d0;
-      background: #ecfdf5;
-      color: #065f46;
-    }
-
-    .status-banner.is-error {
-      border-color: #fecdd3;
-      background: #fff1f2;
-      color: #9f1239;
-    }
-
-    .banner-close {
-      background: none;
-      border: 0;
-      color: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-
-    /* Dropzone */
-    .dropzone {
-      border: 2px dashed #cbd5e1;
-      border-radius: 14px;
-      padding: 28px 18px;
-      text-align: center;
-      background: #f8fafc;
-      cursor: pointer;
-    }
-
-    .dropzone:hover,
-    .dropzone.drag-active {
-      border-color: #1d4ed8;
-      background: #eff6ff;
-    }
-
+    .dropzone { border: 2px dashed #cbd5e1; border-radius: 14px; padding: 28px 18px; text-align: center; background: #f8fafc; cursor: pointer; }
+    .dropzone:hover, .dropzone.drag-active { border-color: #1d4ed8; background: #eff6ff; }
     .drop-title { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-top: 10px; }
     .drop-sub { font-size: 0.8rem; color: #475569; margin-top: 4px; }
 
-    .meta-bar {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.82rem;
-    }
-
+    .meta-bar { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; }
     .meta-items { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .meta-muted { color: #475569; }
     .meta-ok { color: #047857; font-weight: 700; }
+    .link-danger { background: none; border: 0; color: #be123c; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .link-accent { background: none; border: 0; color: #1d4ed8; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
 
-    .link-danger {
-      background: none;
-      border: 0;
-      color: #be123c;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .link-accent {
-      background: none;
-      border: 0;
-      color: #1d4ed8;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Studio Grid */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 24px;
-      align-items: start;
-    }
-
+    .studio-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
     .col-4 { grid-column: span 4 / span 4; }
     .col-8 { grid-column: span 8 / span 8; }
+    @media (max-width: 1024px) { .col-4, .col-8 { grid-column: span 12 / span 12; } }
 
-    @media (max-width: 960px) {
-      .col-4, .col-8 { grid-column: span 12 / span 12; }
-    }
-
-    .control-group { margin-top: 16px; }
+    .control-group { margin-top: 14px; }
     .control-group:first-of-type { margin-top: 12px; }
+    .control-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; font-weight: 600; color: #334155; }
+    .val-chip { padding: 2px 8px; border-radius: 6px; background: #eff6ff; color: #1d4ed8; font-size: 0.75rem; font-weight: 700; }
 
-    .control-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #334155;
-    }
+    input[type="range"].studio-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 9999px; background: #cbd5e1; outline: none; margin-top: 8px; }
+    input[type="range"].studio-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 9999px; background: #1d4ed8; border: 2px solid #ffffff; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25); cursor: pointer; }
+    .scale-ticks { display: flex; justify-content: space-between; font-size: 0.7rem; color: #475569; margin-top: 4px; }
 
-    .val-chip {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
+    .opts-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 10px; }
+    .check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.84rem; font-weight: 600; color: #334155; cursor: pointer; }
+    .select-input { width: 100%; margin-top: 6px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; padding: 8px 10px; font-size: 0.84rem; font-weight: 600; color: #0f172a; }
 
-    input[type="range"].studio-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 9999px;
-      background: #cbd5e1;
-      outline: none;
-      margin-top: 8px;
-    }
+    .chroma-panel { margin-top: 10px; padding: 12px; border-radius: 12px; border: 1px solid #dbeafe; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
+    .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .preset-btn { padding: 6px 4px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .preset-btn.active { border-color: #1d4ed8; background: #eff6ff; color: #1d4ed8; }
+    .preset-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.25); flex-shrink: 0; }
+    .picker-row { display: flex; align-items: center; gap: 8px; }
+    .color-input { width: 42px; height: 34px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px; background: #ffffff; cursor: pointer; }
+    .pick-btn { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #1d4ed8; background: #ffffff; color: #1d4ed8; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .pick-btn.active { background: #1d4ed8; color: #ffffff; }
 
-    input[type="range"].studio-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #1d4ed8;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-      cursor: pointer;
-    }
+    .swatches-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; min-height: 28px; }
+    .swatch-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.72rem; color: #0f172a; }
+    .swatch-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.2); flex-shrink: 0; }
 
-    .scale-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      color: #475569;
-      margin-top: 4px;
-    }
+    .primary-btn { width: 100%; margin-top: 18px; padding: 12px 16px; border-radius: 12px; border: 0; background: linear-gradient(90deg, #0284c7, #2563eb, #6d28d9); color: #ffffff; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .primary-btn:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
 
-    .opts-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #334155;
-      cursor: pointer;
-    }
-
-    .select-input {
-      width: 100%;
-      margin-top: 6px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #0f172a;
-    }
-
-    .swatches-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-      min-height: 28px;
-    }
-
-    .swatch-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 0.72rem;
-      color: #0f172a;
-    }
-
-    .swatch-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(15, 23, 42, 0.2);
-      flex-shrink: 0;
-    }
-
-    .primary-btn {
-      width: 100%;
-      margin-top: 18px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 0;
-      background: linear-gradient(90deg, #0284c7, #2563eb, #6d28d9);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .primary-btn:disabled {
-      background: #cbd5e1;
-      color: #475569;
-      cursor: not-allowed;
-    }
-
-    /* Preview Area */
     .right-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-
-    .seg-tabs {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 10px;
-      background: #e2e8f0;
-      gap: 2px;
-    }
-
-    .seg-tab {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 0;
-      background: transparent;
-      color: #334155;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .seg-tab.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
+    .seg-tabs { display: inline-flex; padding: 4px; border-radius: 10px; background: #e2e8f0; gap: 2px; }
+    .seg-tab { padding: 6px 12px; border-radius: 8px; border: 0; background: transparent; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .seg-tab.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
     .zoom-bar { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
-
-    .icon-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .icon-btn { padding: 5px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .icon-btn:hover { background: #e2e8f0; }
 
     .checkerboard {
@@ -606,235 +292,50 @@
       background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
     }
 
-    .empty-box {
-      height: 320px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-    }
+    .empty-box { height: 340px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+    .slider-stage-box { position: relative; height: clamp(360px, 44vh, 520px); border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; user-select: none; touch-action: none; }
+    .slider-stage-box.picking-mode { cursor: crosshair; outline: 2px solid #1d4ed8; }
+    .zoom-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform-origin: center center; }
+    .svg-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .svg-wrap svg { width: 100%; height: 100%; max-width: 100%; max-height: 100%; display: block; shape-rendering: geometricPrecision; }
+    .png-clip-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; clip-path: inset(0 50% 0 0); }
+    .png-preview-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .divider-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #1d4ed8; transform: translateX(-50%); pointer-events: none; z-index: 10; }
+    .divider-handle { pointer-events: auto; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; border-radius: 50%; background: #1d4ed8; color: #ffffff; border: 2px solid #ffffff; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; cursor: ew-resize; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25); }
+    .corner-tag { position: absolute; top: 10px; padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; color: #ffffff; z-index: 10; }
 
-    .slider-stage-box {
-      position: relative;
-      height: 360px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      overflow: hidden;
-      user-select: none;
-      touch-action: none;
-    }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 680px) { .split-grid { grid-template-columns: 1fr; } }
+    .split-pane { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    .split-head { padding: 8px 12px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; }
+    .split-body { height: 300px; display: flex; align-items: center; justify-content: center; padding: 14px; overflow: hidden; }
 
-    .zoom-stage {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-origin: center center;
-    }
+    .code-pre { margin: 12px 0 0; background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 14px; font-size: 0.76rem; line-height: 1.55; max-height: 260px; overflow: auto; }
+    .small-btn { padding: 6px 12px; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .small-btn.primary { border: 0; background: #1d4ed8; color: #ffffff; }
+    .small-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .svg-wrap {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    @media (max-width: 900px) { .insight-grid { grid-template-columns: 1fr; } }
+    .insight-box { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 16px; }
+    .insight-list { margin: 8px 0 0; padding-left: 18px; color: #334155; font-size: 0.84rem; line-height: 1.6; }
 
-    .svg-wrap svg {
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      display: block;
-    }
-
-    .png-clip-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      clip-path: inset(0 50% 0 0);
-    }
-
-    .png-preview-img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .divider-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: #1d4ed8;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .divider-handle {
-      pointer-events: auto;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #1d4ed8;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: ew-resize;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-    }
-
-    .corner-tag {
-      position: absolute;
-      top: 10px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #ffffff;
-      z-index: 10;
-    }
-
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 680px) {
-      .split-grid { grid-template-columns: 1fr; }
-    }
-
-    .split-pane {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .split-head {
-      padding: 8px 12px;
-      background: #f1f5f9;
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .split-body {
-      height: 280px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow: hidden;
-    }
-
-    .code-pre {
-      margin: 12px 0 0;
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.76rem;
-      line-height: 1.55;
-      max-height: 260px;
-      overflow: auto;
-    }
-
-    .small-btn {
-      padding: 6px 12px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .small-btn.primary {
-      border: 0;
-      background: #1d4ed8;
-      color: #ffffff;
-    }
-
-    .small-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* Reserved AdSense Boxes (Commented out in HTML until approved) */
-    .ad-slot {
-      width: 100%;
-      min-height: 90px;
-      border-radius: 12px;
-      border: 1px dashed #cbd5e1;
-      background: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #64748b;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 12px;
-      text-align: center;
-    }
-
-    /* How To Use Steps */
     .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-    @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) { .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
-
     .step-box { border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
-    .step-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 24px; height: 24px; border-radius: 9999px;
-      background: #1d4ed8; color: #ffffff; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
-    }
-    .step-desc { font-size: 0.78rem; color: #475569; margin-top: 6px; line-height: 1.5; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 9999px; background: #1d4ed8; color: #ffffff; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; }
+    .step-desc { font-size: 0.8rem; color: #475569; margin-top: 6px; line-height: 1.55; }
 
-    /* FAQ */
-    .faq-item { border-top: 1px solid #e2e8f0; padding: 14px 0; }
-    .faq-item:first-child { border-top: 0; }
-    .faq-summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-top: 12px; }
+    @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; background: #f8fafc; }
+    .faq-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-size: 0.92rem; font-weight: 700; color: #0f172a; }
     .faq-summary::-webkit-details-marker { display: none; }
-    .faq-plus {
-      width: 24px; height: 24px; border-radius: 8px; background: #f1f5f9; color: #334155;
-      display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
-    }
+    .faq-plus { width: 24px; height: 24px; border-radius: 8px; background: #e2e8f0; color: #334155; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
     details[open] .faq-plus { transform: rotate(45deg); }
-    .faq-ans { margin-top: 10px; font-size: 0.84rem; color: #475569; line-height: 1.6; }
+    .faq-ans { margin-top: 10px; font-size: 0.85rem; color: #475569; line-height: 1.6; }
 
-    /* Footer */
     .site-footer { background-color: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 22px 0; margin-top: 8px; }
     .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
     .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); }
@@ -855,15 +356,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
-        <img
-          src="../../assets/images/logo.png"
-          alt="OryoHub Logo"
-          class="brand-logo"
-          width="170"
-          height="44"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <img src="../../assets/images/logo.png" alt="OryoHub Logo" class="brand-logo" width="170" height="44" fetchpriority="high" decoding="async" />
       </a>
 
       <div class="header-actions">
@@ -881,11 +374,14 @@
       <div>
         <div class="pill-tag">
           <span style="width:6px;height:6px;border-radius:9999px;background:#0284c7;"></span>
-          Design &amp; Vector Utility
+          Chroma Key &amp; HD Vector Utility
         </div>
         <h1>PNG to SVG Vectorizer</h1>
         <p class="subtitle">
-          Convert PNG images into scalable SVG vectors locally in your browser with color quantization and contour tracing.
+          Remove solid backgrounds with Chroma Key (green screen, white, or eyedropper) and vectorize PNG images into crisp HD SVG paths locally.
+        </p>
+        <p class="aeo-answer" role="note">
+          <strong>Direct Answer:</strong> Turn on <strong>Chroma Key BG Removal</strong>, choose a preset (White, Green Screen, Blue Screen, Black) or click <strong>Pick From Image</strong>, adjust <strong>Tolerance</strong> and <strong>Edge Feather</strong>, and keep <strong>Edge De-Blur Cleanup</strong> enabled for sharp transparent SVGs.
         </p>
       </div>
 
@@ -897,21 +393,14 @@
       <button id="closeBannerBtn" type="button" aria-label="Dismiss message" class="banner-close">&times;</button>
     </div>
 
-    <!-- Upload Dropzone & File Metadata -->
     <section aria-label="Upload PNG image" class="card">
-      <div
-        id="dropzone"
-        tabindex="0"
-        role="button"
-        aria-label="Upload PNG image by clicking or dragging and dropping"
-        class="dropzone"
-      >
+      <div id="dropzone" tabindex="0" role="button" aria-label="Upload PNG image by clicking or dragging and dropping" class="dropzone">
         <input id="fileInput" type="file" accept="image/png,image/*" class="hidden" />
         <svg width="36" height="36" fill="none" stroke="#1d4ed8" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
         </svg>
         <p class="drop-title">Drop your PNG image here, or <span style="color:#1d4ed8;text-decoration:underline;">browse files</span></p>
-        <p class="drop-sub">Supports transparent &amp; opaque PNGs &bull; Processed 100% locally in your browser</p>
+        <p class="drop-sub">Supports transparent, green-screen &amp; solid-BG PNGs up to 1024px HD &bull; 100% local</p>
       </div>
 
       <div id="fileMetaBar" class="meta-bar hidden">
@@ -922,32 +411,55 @@
           <span id="metaSvgStats" class="meta-ok">-</span>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
-          <span id="processingIndicator" class="hidden link-accent">Vectorizing...</span>
+          <span id="processingIndicator" class="hidden link-accent">Vectorizing HD...</span>
           <button id="clearFileBtn" type="button" class="link-danger">Reset</button>
         </div>
       </div>
     </section>
 
-    <!-- AD BOX 1: Below Upload / Above Studio (Uncomment after Google AdSense approval)
-    <div class="ad-slot" aria-label="Advertisement">
-      <ins class="adsbygoogle"
-           style="display:block;width:100%"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="1111111111"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-    -->
-
-    <!-- Main Studio Grid -->
     <div class="studio-grid">
-      <aside aria-label="Vectorization settings" class="col-4 card">
+      <aside aria-label="Vectorization and Chroma Key settings" class="col-4 card">
         <div class="card-header">
           <h2>Vectorization Settings</h2>
-          <button id="resetSettingsBtn" type="button" class="link-accent">Defaults</button>
+          <button id="resetSettingsBtn" type="button" class="link-accent">HD Defaults</button>
+        </div>
+
+        <!-- Chroma Key Section -->
+        <div class="opts-box" style="margin-top:12px;padding-top:0;border-top:0;">
+          <label class="check-row">
+            <span>Chroma Key (Remove Background)</span>
+            <input id="chromaEnabledCheckbox" type="checkbox" />
+          </label>
+
+          <div id="chromaControlsPanel" class="chroma-panel hidden">
+            <div class="preset-row" role="group" aria-label="Chroma Key presets">
+              <button type="button" class="preset-btn" data-key="#ffffff"><span class="preset-dot" style="background:#ffffff;"></span>White</button>
+              <button type="button" class="preset-btn active" data-key="#00ff00"><span class="preset-dot" style="background:#00ff00;"></span>Green</button>
+              <button type="button" class="preset-btn" data-key="#0000ff"><span class="preset-dot" style="background:#0000ff;"></span>Blue</button>
+              <button type="button" class="preset-btn" data-key="#000000"><span class="preset-dot" style="background:#000000;"></span>Black</button>
+            </div>
+
+            <div class="picker-row">
+              <input id="chromaColorInput" type="color" value="#00ff00" class="color-input" aria-label="Key color picker" />
+              <button id="pickColorBtn" type="button" class="pick-btn">Pick From Image</button>
+            </div>
+
+            <div class="control-group" style="margin-top:2px;">
+              <div class="control-top">
+                <label for="chromaToleranceInput">Tolerance</label>
+                <span id="chromaToleranceValue" class="val-chip font-mono">32%</span>
+              </div>
+              <input id="chromaToleranceInput" type="range" min="1" max="80" step="1" value="32" class="studio-slider" />
+            </div>
+
+            <div class="control-group" style="margin-top:2px;">
+              <div class="control-top">
+                <label for="chromaFeatherInput">Edge Feather / Spill Fix</label>
+                <span id="chromaFeatherValue" class="val-chip font-mono">12%</span>
+              </div>
+              <input id="chromaFeatherInput" type="range" min="0" max="40" step="1" value="12" class="studio-slider" />
+            </div>
+          </div>
         </div>
 
         <div class="control-group">
@@ -962,19 +474,19 @@
         <div class="control-group">
           <div class="control-top">
             <label for="smoothingInput">Detail &amp; Smoothing</label>
-            <span id="smoothingValue" class="val-chip font-mono">Medium (45%)</span>
+            <span id="smoothingValue" class="val-chip font-mono">Crisp (20%)</span>
           </div>
-          <input id="smoothingInput" type="range" min="0" max="100" step="5" value="45" class="studio-slider" />
+          <input id="smoothingInput" type="range" min="0" max="100" step="5" value="20" class="studio-slider" />
           <div class="scale-ticks font-mono"><span>Crisp</span><span>Balanced</span><span>Smooth</span></div>
         </div>
 
         <div class="control-group">
           <div class="control-top">
             <label for="simplificationInput">Path Simplification</label>
-            <span id="simplificationValue" class="val-chip font-mono">35%</span>
+            <span id="simplificationValue" class="val-chip font-mono">20%</span>
           </div>
-          <input id="simplificationInput" type="range" min="0" max="90" step="5" value="35" class="studio-slider" />
-          <div class="scale-ticks font-mono"><span>0%</span><span>45%</span><span>90%</span></div>
+          <input id="simplificationInput" type="range" min="0" max="90" step="5" value="20" class="studio-slider" />
+          <div class="scale-ticks font-mono"><span>0% (Pure)</span><span>45%</span><span>90%</span></div>
         </div>
 
         <div class="control-group">
@@ -983,10 +495,20 @@
             <span id="traceScaleValue" class="val-chip font-mono">100%</span>
           </div>
           <input id="traceScaleInput" type="range" min="25" max="100" step="5" value="100" class="studio-slider" />
-          <div class="scale-ticks font-mono"><span>25%</span><span>65%</span><span>100%</span></div>
+          <div class="scale-ticks font-mono"><span>25%</span><span>65%</span><span>100% HD</span></div>
         </div>
 
         <div class="opts-box">
+          <label class="check-row">
+            <span>Edge De-Blur Cleanup</span>
+            <input id="edgeCleanupCheckbox" type="checkbox" checked />
+          </label>
+
+          <label class="check-row">
+            <span>Hairline Seam Seal</span>
+            <input id="seamSealCheckbox" type="checkbox" checked />
+          </label>
+
           <label class="check-row">
             <span>Preserve Transparency</span>
             <input id="preserveAlphaCheckbox" type="checkbox" checked />
@@ -1016,7 +538,7 @@
           </div>
         </div>
 
-        <button id="downloadSvgBtn" type="button" disabled class="primary-btn">Download SVG File</button>
+        <button id="downloadSvgBtn" type="button" disabled class="primary-btn">Download HD SVG File</button>
       </aside>
 
       <div class="right-stack col-8">
@@ -1039,7 +561,7 @@
           <div style="margin-top:16px;">
             <div id="emptyPreviewState" class="empty-box checkerboard">
               <p style="font-size:0.9rem;font-weight:700;color:#0f172a;">No image loaded yet</p>
-              <p class="drop-sub">Upload a PNG above or click <strong>Try Sample PNG</strong> to test live vectorization.</p>
+              <p class="drop-sub">Upload a PNG above or click <strong>Try Sample PNG</strong> to test Chroma Key + HD vectorization.</p>
             </div>
 
             <div id="sliderViewContainer" class="hidden slider-stage-box checkerboard">
@@ -1047,7 +569,7 @@
                 <div id="sliderSvgLayer" class="svg-wrap"></div>
                 <div id="sliderPngClipLayer" class="png-clip-layer">
                   <div class="svg-wrap">
-                    <img id="sliderPngImg" src="" alt="Original PNG" class="png-preview-img" />
+                    <img id="sliderPngImg" src="" alt="Processed PNG" class="png-preview-img" />
                   </div>
                 </div>
               </div>
@@ -1056,24 +578,24 @@
                 <div id="sliderHandle" class="divider-handle" title="Drag to compare">&harr;</div>
               </div>
 
-              <span class="corner-tag" style="left:10px;background:rgba(15,23,42,0.8);">PNG Original</span>
-              <span class="corner-tag" style="right:10px;background:#1d4ed8;">SVG Vector</span>
+              <span class="corner-tag" style="left:10px;background:rgba(15,23,42,0.8);">PNG (Keyed)</span>
+              <span class="corner-tag" style="right:10px;background:#1d4ed8;">HD SVG Vector</span>
             </div>
 
             <div id="splitViewContainer" class="hidden split-grid">
               <div class="split-pane">
                 <div class="split-head">
-                  <span>Original PNG</span>
+                  <span>Processed PNG</span>
                   <span id="splitPngBadge" class="font-mono meta-muted">PNG</span>
                 </div>
                 <div class="split-body checkerboard">
-                  <img id="splitPngImg" src="" alt="Original PNG side by side" class="png-preview-img" />
+                  <img id="splitPngImg" src="" alt="Processed PNG side by side" class="png-preview-img" />
                 </div>
               </div>
 
               <div class="split-pane">
                 <div class="split-head">
-                  <span style="color:#1d4ed8;">Converted SVG</span>
+                  <span style="color:#1d4ed8;">Converted HD SVG</span>
                   <span id="splitSvgBadge" class="font-mono meta-muted">SVG</span>
                 </div>
                 <div class="split-body checkerboard">
@@ -1083,8 +605,39 @@
             </div>
 
             <div id="svgOnlyContainer" class="hidden slider-stage-box checkerboard">
-              <span class="corner-tag" style="left:10px;background:#1d4ed8;">SVG Vector Preview</span>
+              <span class="corner-tag" style="left:10px;background:#1d4ed8;">HD SVG Vector Preview</span>
               <div id="svgOnlyLayer" class="svg-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Dynamic vector report" class="card">
+          <div class="card-header">
+            <div>
+              <span class="field-label" style="color:#1d4ed8;">Dynamic Vector Intelligence</span>
+              <h2 style="margin-top:4px;">Result Analysis &amp; Chroma Key Notes</h2>
+            </div>
+            <span id="vectorProfileBadge" class="pill-tag" style="margin:0;">Ready for Sample / Upload</span>
+          </div>
+
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h3>Output Diagnostics</h3>
+              <ul id="diagnosticsList" class="insight-list">
+                <li>Load a PNG or sample emblem to inspect Chroma Key removal, edge cleanup, and SVG size.</li>
+              </ul>
+            </div>
+            <div class="insight-box">
+              <h3>Sharpness &amp; Key Tuning</h3>
+              <ul id="tuningList" class="insight-list">
+                <li>Use Pick From Image on green/white backgrounds for clean cutouts before vectorizing.</li>
+              </ul>
+            </div>
+            <div class="insight-box">
+              <h3>Best Next Workflow</h3>
+              <ul id="workflowList" class="insight-list">
+                <li>Check the checkerboard preview for leftover halos, then export .svg.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -1110,91 +663,56 @@
       </div>
     </div>
 
-    <!-- AD BOX 2: Between Studio and How-to-Use (Uncomment after Google AdSense approval)
-    <div class="ad-slot" aria-label="Advertisement">
-      <ins class="adsbygoogle"
-           style="display:block;width:100%"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="2222222222"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-    -->
-
     <section aria-labelledby="howToUseHeading" class="card">
       <div class="card-header">
         <div>
           <span class="field-label" style="color:#1d4ed8;">Quick Guide</span>
-          <h2 id="howToUseHeading" style="margin-top:4px;">How to Use the PNG to SVG Vectorizer</h2>
-          <p class="subtitle">Trace and convert PNG graphics into scalable SVG markup locally in four simple steps.</p>
+          <h2 id="howToUseHeading" style="margin-top:4px;">How to Use Chroma Key + PNG to SVG Vectorizer</h2>
+          <p class="subtitle">Remove solid backgrounds and trace clean, scalable SVG vectors in four steps.</p>
         </div>
       </div>
 
       <div class="steps-grid">
-        <article class="step-box">
-          <span class="step-num font-mono">1</span>
-          <h3>Upload or Try Sample</h3>
-          <p class="step-desc">Drop or select a PNG file, or tap <strong>Try Sample PNG</strong> to load a built-in emblem right away.</p>
-        </article>
-        <article class="step-box">
-          <span class="step-num font-mono">2</span>
-          <h3>Tune Vector Controls</h3>
-          <p class="step-desc">Adjust <strong>Color Palette</strong>, <strong>Detail &amp; Smoothing</strong>, <strong>Path Simplification</strong>, and <strong>Tracing Resolution</strong>.</p>
-        </article>
-        <article class="step-box">
-          <span class="step-num font-mono">3</span>
-          <h3>Compare &amp; Zoom</h3>
-          <p class="step-desc">Drag the <strong>Comparison Slider</strong> or switch to <strong>Split View</strong> / <strong>SVG Only</strong> and zoom in to inspect edges.</p>
-        </article>
-        <article class="step-box">
-          <span class="step-num font-mono">4</span>
-          <h3>Download or Copy SVG</h3>
-          <p class="step-desc">Click <strong>Download SVG File</strong> or <strong>Export .svg</strong> to save the file, or <strong>Copy SVG</strong> to copy code.</p>
-        </article>
+        <article class="step-box"><span class="step-num font-mono">1</span><h3>Upload or Try Sample</h3><p class="step-desc">Drop a PNG or click <strong>Try Sample PNG</strong> to test live background removal.</p></article>
+        <article class="step-box"><span class="step-num font-mono">2</span><h3>Key Out Background</h3><p class="step-desc">Enable <strong>Chroma Key</strong>, choose White/Green/Blue, or click <strong>Pick From Image</strong>.</p></article>
+        <article class="step-box"><span class="step-num font-mono">3</span><h3>Refine Edges</h3><p class="step-desc">Tune <strong>Tolerance</strong>, <strong>Edge Feather</strong>, and <strong>Edge De-Blur Cleanup</strong> on the checkerboard.</p></article>
+        <article class="step-box"><span class="step-num font-mono">4</span><h3>Export Pure SVG</h3><p class="step-desc">Download your transparent <strong>.svg</strong> file or copy the markup for web/design tools.</p></article>
       </div>
     </section>
 
     <section aria-labelledby="faqHeading" class="card">
       <div class="card-header">
         <div>
-          <span class="field-label" style="color:#1d4ed8;">Help &amp; Vector Reference</span>
+          <span class="field-label" style="color:#1d4ed8;">Help &amp; AI Answer Reference</span>
           <h2 id="faqHeading" style="margin-top:4px;">Frequently Asked Questions</h2>
-          <p class="subtitle">Tap any question below to expand answers about local privacy, best source graphics, and output modes.</p>
+          <p class="subtitle">Answers covering Chroma Key removal, color spill, blurry edges, and local privacy.</p>
         </div>
       </div>
 
-      <div style="margin-top:8px;">
+      <div class="faq-grid">
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>1. Are my PNG images uploaded to OryoHub servers?</span>
-            <span class="faq-plus font-mono" aria-hidden="true">+</span>
-          </summary>
-          <p class="faq-ans">
-            No. All pixel sampling, color quantization, contour tracing, and SVG creation run <strong>100% locally in your browser</strong> with zero server uploads.
-          </p>
+          <summary class="faq-summary"><span>1. How do I remove a green screen or white background?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">Enable <strong>Chroma Key (Remove Background)</strong>, select <strong>Green</strong> or <strong>White</strong> (or use <strong>Pick From Image</strong>), and adjust <strong>Tolerance</strong> until the background clears.</p>
         </details>
 
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>2. What kinds of PNG images give the cleanest SVG results?</span>
-            <span class="faq-plus font-mono" aria-hidden="true">+</span>
-          </summary>
-          <p class="faq-ans">
-            Icons, logos, badges, and flat graphics with crisp edges and limited colors produce clean vectors. Complex photos with heavy gradients create many more shapes.
-          </p>
+          <summary class="faq-summary"><span>2. What does Edge Feather / Spill Fix do?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">It softens the transition band around the keyed color and reduces color spill on subject edges before SVG tracing.</p>
         </details>
 
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>3. What is the difference between Smooth Contours and Pixel/Grid Blocks?</span>
-            <span class="faq-plus font-mono" aria-hidden="true">+</span>
-          </summary>
-          <p class="faq-ans">
-            <strong>Smooth Contours</strong> traces color regions into <strong>&lt;path&gt;</strong> shapes with corner smoothing and simplification, while <strong>Pixel/Grid Blocks</strong> merges horizontal runs of matching cells into <strong>&lt;rect&gt;</strong> blocks.
-          </p>
+          <summary class="faq-summary"><span>3. Are images uploaded to any server?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">No. Chroma Key processing, anti-aliasing cleanup, and SVG generation all run 100% locally in your browser.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary"><span>4. Why keep Edge De-Blur Cleanup &amp; Seam Seal on?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">They snap stray border pixels to dominant colors and add a tiny matching-color stroke so adjacent SVG shapes have zero gaps.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary"><span>5. Can I edit the output in Figma or Illustrator?</span><span class="faq-plus font-mono" aria-hidden="true">+</span></summary>
+          <p class="faq-ans">Yes. The exported SVG uses standard <code>viewBox</code> coordinates and grouped color layers.</p>
         </details>
       </div>
     </section>
@@ -1203,15 +721,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img
-          src="../../assets/images/icon.png"
-          alt="OryoHub Icon"
-          class="footer-icon"
-          width="28"
-          height="28"
-          loading="lazy"
-          decoding="async"
-        />
+        <img src="../../assets/images/icon.png" alt="OryoHub Icon" class="footer-icon" width="28" height="28" loading="lazy" decoding="async" />
         <span>OryoHub</span>
       </div>
 
@@ -1234,29 +744,24 @@
       'use strict';
 
       const currentYearEl = document.getElementById('currentYear');
-      if (currentYearEl) {
-        currentYearEl.textContent = String(new Date().getFullYear());
-      }
+      if (currentYearEl) currentYearEl.textContent = String(new Date().getFullYear());
 
       const state = {
-        fileName: '',
-        pngBytes: 0,
-        imgWidth: 0,
-        imgHeight: 0,
-        pngDataUrl: '',
-        rgbaData: null,
-        svgString: '',
-        palette: [],
-        viewMode: 'slider',
-        sliderPos: 50,
-        zoom: 1,
-        isDraggingSlider: false,
-        debounceTimer: null,
+        fileName: '', pngBytes: 0, imgWidth: 0, imgHeight: 0, pngDataUrl: '',
+        sourceRgba: null, processedRgba: null, svgString: '', palette: [],
+        viewMode: 'slider', sliderPos: 50, zoom: 1, isDraggingSlider: false,
+        isPickingColor: false, debounceTimer: null,
         settings: {
+          chromaEnabled: false,
+          chromaColor: '#00ff00',
+          chromaTolerance: 32,
+          chromaFeather: 12,
           colorCount: 8,
-          smoothing: 45,
-          simplification: 35,
+          smoothing: 20,
+          simplification: 20,
           traceScale: 100,
+          edgeCleanup: true,
+          seamSeal: true,
           preserveAlpha: true,
           roundCorners: true,
           renderStyle: 'contours'
@@ -1278,6 +783,15 @@
         processingIndicator: document.getElementById('processingIndicator'),
         clearFileBtn: document.getElementById('clearFileBtn'),
         resetSettingsBtn: document.getElementById('resetSettingsBtn'),
+        chromaEnabledCheckbox: document.getElementById('chromaEnabledCheckbox'),
+        chromaControlsPanel: document.getElementById('chromaControlsPanel'),
+        chromaColorInput: document.getElementById('chromaColorInput'),
+        pickColorBtn: document.getElementById('pickColorBtn'),
+        chromaToleranceInput: document.getElementById('chromaToleranceInput'),
+        chromaToleranceValue: document.getElementById('chromaToleranceValue'),
+        chromaFeatherInput: document.getElementById('chromaFeatherInput'),
+        chromaFeatherValue: document.getElementById('chromaFeatherValue'),
+        presetBtns: document.querySelectorAll('.preset-btn'),
         colorCountInput: document.getElementById('colorCountInput'),
         colorCountValue: document.getElementById('colorCountValue'),
         smoothingInput: document.getElementById('smoothingInput'),
@@ -1286,6 +800,8 @@
         simplificationValue: document.getElementById('simplificationValue'),
         traceScaleInput: document.getElementById('traceScaleInput'),
         traceScaleValue: document.getElementById('traceScaleValue'),
+        edgeCleanupCheckbox: document.getElementById('edgeCleanupCheckbox'),
+        seamSealCheckbox: document.getElementById('seamSealCheckbox'),
         preserveAlphaCheckbox: document.getElementById('preserveAlphaCheckbox'),
         roundCornersCheckbox: document.getElementById('roundCornersCheckbox'),
         renderStyleSelect: document.getElementById('renderStyleSelect'),
@@ -1314,6 +830,10 @@
         splitSvgBadge: document.getElementById('splitSvgBadge'),
         svgOnlyContainer: document.getElementById('svgOnlyContainer'),
         svgOnlyLayer: document.getElementById('svgOnlyLayer'),
+        vectorProfileBadge: document.getElementById('vectorProfileBadge'),
+        diagnosticsList: document.getElementById('diagnosticsList'),
+        tuningList: document.getElementById('tuningList'),
+        workflowList: document.getElementById('workflowList'),
         svgCodeOutput: document.getElementById('svgCodeOutput'),
         codeLineCount: document.getElementById('codeLineCount'),
         copyCodeBtn: document.getElementById('copyCodeBtn'),
@@ -1329,80 +849,62 @@
         el.statusBannerText.textContent = message;
       }
 
-      function hideBanner() {
-        el.statusBanner.classList.add('hidden');
-      }
+      function hideBanner() { el.statusBanner.classList.add('hidden'); }
 
       function formatBytes(bytes) {
         if (!bytes || bytes <= 0) return '0 B';
-        const k = 1024;
-        const sizes = ['B', 'KB', 'MB'];
+        const k = 1024, sizes = ['B', 'KB', 'MB'];
         const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
         return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
       }
 
+      function hexToRgb(hex) {
+        const clean = (hex || '#00ff00').replace('#', '');
+        const num = parseInt(clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function rgbToHex(r, g, b) {
+        return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+      }
+
       function roundRectPath(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
+        ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
       }
 
       function createSamplePngDataUrl() {
         const canvas = document.createElement('canvas');
-        canvas.width = 240;
-        canvas.height = 240;
+        canvas.width = 480; canvas.height = 480;
         const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, 240, 240);
+        // Green-screen background so Chroma Key is immediately demonstrable
+        ctx.fillStyle = '#00ff00';
+        ctx.fillRect(0, 0, 480, 480);
 
-        ctx.fillStyle = '#1d4ed8';
-        roundRectPath(ctx, 24, 24, 192, 192, 44);
-        ctx.fill();
-
-        ctx.fillStyle = '#0284c7';
-        ctx.beginPath();
-        ctx.arc(120, 112, 54, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.moveTo(120, 72);
-        ctx.lineTo(152, 112);
-        ctx.lineTo(120, 152);
-        ctx.lineTo(88, 112);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#facc15';
-        roundRectPath(ctx, 68, 174, 104, 16, 8);
-        ctx.fill();
-
+        ctx.fillStyle = '#1d4ed8'; roundRectPath(ctx, 48, 48, 384, 384, 88); ctx.fill();
+        ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(240, 224, 108, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(240, 144); ctx.lineTo(304, 224); ctx.lineTo(240, 304); ctx.lineTo(176, 224); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#facc15'; roundRectPath(ctx, 136, 348, 208, 32, 16); ctx.fill();
         return canvas.toDataURL('image/png');
       }
 
       function loadSamplePng() {
         const dataUrl = createSamplePngDataUrl();
         const approxBytes = Math.round((dataUrl.length - 'data:image/png;base64,'.length) * 0.75);
-        loadImageFromDataUrl(dataUrl, 'vector-badge-sample.png', approxBytes);
-        showBanner('Loaded sample PNG emblem. Adjust sliders to customize vectorization.', 'info');
+        state.settings.chromaEnabled = true;
+        state.settings.chromaColor = '#00ff00';
+        syncSettingsUI();
+        loadImageFromDataUrl(dataUrl, 'chroma-green-badge-sample.png', approxBytes);
+        showBanner('Loaded green-screen sample with Chroma Key enabled. Toggle or pick any color to test.', 'info');
       }
 
       function handleFileSelect(file) {
         if (!file) return;
         const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
-        if (!file.type.startsWith('image/')) {
-          showBanner('Please select a valid PNG image file.', 'error');
-          return;
-        }
-        if (!isPng) {
-          showBanner('Non-PNG image detected—converting via Canvas anyway.', 'info');
-        } else {
-          hideBanner();
-        }
-
+        if (!file.type.startsWith('image/')) { showBanner('Please select a valid PNG image file.', 'error'); return; }
+        if (!isPng) showBanner('Non-PNG image detected—converting via HD Canvas pipeline.', 'info');
+        else hideBanner();
         const reader = new FileReader();
         reader.onerror = () => showBanner('Could not read the selected file.', 'error');
         reader.onload = (event) => loadImageFromDataUrl(event.target.result, file.name, file.size);
@@ -1414,43 +916,34 @@
         img.onerror = () => showBanner('Failed to decode the image.', 'error');
         img.onload = () => {
           try {
-            const maxDim = 512;
+            const maxDim = 1024;
             let targetW = img.naturalWidth || img.width;
             let targetH = img.naturalHeight || img.height;
-            if (targetW <= 0 || targetH <= 0) {
-              showBanner('Image has invalid dimensions.', 'error');
-              return;
-            }
+            if (targetW <= 0 || targetH <= 0) { showBanner('Image has invalid dimensions.', 'error'); return; }
             if (targetW > maxDim || targetH > maxDim) {
               const ratio = Math.min(maxDim / targetW, maxDim / targetH);
               targetW = Math.max(1, Math.round(targetW * ratio));
               targetH = Math.max(1, Math.round(targetH * ratio));
             }
-
             const ctx = el.workCanvas.getContext('2d', { willReadFrequently: true });
-            el.workCanvas.width = targetW;
-            el.workCanvas.height = targetH;
+            ctx.imageSmoothingEnabled = false;
+            el.workCanvas.width = targetW; el.workCanvas.height = targetH;
             ctx.clearRect(0, 0, targetW, targetH);
             ctx.drawImage(img, 0, 0, targetW, targetH);
             const imageData = ctx.getImageData(0, 0, targetW, targetH);
 
             state.fileName = name.replace(/\.[^/.]+$/, '') || 'vectorized';
-            state.pngBytes = byteSize;
-            state.imgWidth = targetW;
-            state.imgHeight = targetH;
+            state.pngBytes = byteSize; state.imgWidth = targetW; state.imgHeight = targetH;
             state.pngDataUrl = dataUrl;
-            state.rgbaData = imageData.data;
+            state.sourceRgba = new Uint8ClampedArray(imageData.data);
 
-            el.sliderPngImg.src = dataUrl;
-            el.splitPngImg.src = dataUrl;
             el.metaFileName.textContent = name;
             el.metaDimensions.textContent = `${targetW} × ${targetH}px`;
             el.metaPngSize.textContent = `PNG: ${formatBytes(byteSize)}`;
             el.fileMetaBar.classList.remove('hidden');
             el.emptyPreviewState.classList.add('hidden');
-
             switchViewMode(state.viewMode);
-            scheduleConversion(0);
+            applyChromaAndVectorize();
           } catch (err) {
             showBanner(`Error reading image pixels: ${err.message}`, 'error');
           }
@@ -1458,77 +951,146 @@
         img.src = dataUrl;
       }
 
+      function applyChromaKey(srcRgba, width, height, hexColor, tolerancePct, featherPct) {
+        const out = new Uint8ClampedArray(srcRgba);
+        const [kr, kg, kb] = hexToRgb(hexColor);
+        const maxDist = 441.67; // sqrt(255^2 * 3)
+        const innerRadius = (tolerancePct / 100) * maxDist;
+        const outerRadius = innerRadius + (featherPct / 100) * maxDist * 0.65;
+        let keyedPixels = 0;
+
+        for (let i = 0; i < out.length; i += 4) {
+          const r = out[i], g = out[i + 1], b = out[i + 2], a = out[i + 3];
+          if (a === 0) continue;
+          const dist = Math.hypot(r - kr, g - kg, b - kb);
+
+          if (dist <= innerRadius) {
+            out[i + 3] = 0;
+            keyedPixels++;
+          } else if (outerRadius > innerRadius && dist < outerRadius) {
+            const factor = (dist - innerRadius) / (outerRadius - innerRadius);
+            out[i + 3] = Math.round(a * factor);
+            // Light spill suppression on green/blue edges
+            if (g > r && g > b && kg > kr && kg > kb) {
+              out[i + 1] = Math.min(g, Math.round((r + b) * 0.55 + g * 0.45));
+            }
+          }
+        }
+        return { rgba: out, keyedPixels };
+      }
+
+      function updateProcessedPreviewDataUrl() {
+        if (!state.sourceRgba || !state.imgWidth || !state.imgHeight) return;
+        const previewCanvas = document.createElement('canvas');
+        previewCanvas.width = state.imgWidth;
+        previewCanvas.height = state.imgHeight;
+        const ctx = previewCanvas.getContext('2d');
+        const imgData = new ImageData(new Uint8ClampedArray(state.processedRgba), state.imgWidth, state.imgHeight);
+        ctx.putImageData(imgData, 0, 0);
+        const url = previewCanvas.toDataURL('image/png');
+        el.sliderPngImg.src = url;
+        el.splitPngImg.src = url;
+      }
+
+      function applyChromaAndVectorize() {
+        if (!state.sourceRgba) return;
+        let keyedPixels = 0;
+        if (state.settings.chromaEnabled) {
+          const keyed = applyChromaKey(
+            state.sourceRgba,
+            state.imgWidth,
+            state.imgHeight,
+            state.settings.chromaColor,
+            state.settings.chromaTolerance,
+            state.settings.chromaFeather
+          );
+          state.processedRgba = keyed.rgba;
+          keyedPixels = keyed.keyedPixels;
+        } else {
+          state.processedRgba = new Uint8ClampedArray(state.sourceRgba);
+        }
+        updateProcessedPreviewDataUrl();
+        runVectorization(keyedPixels);
+      }
+
       function clearLoadedImage() {
-        state.fileName = '';
-        state.pngBytes = 0;
-        state.imgWidth = 0;
-        state.imgHeight = 0;
-        state.pngDataUrl = '';
-        state.rgbaData = null;
-        state.svgString = '';
-        state.palette = [];
-
-        el.fileInput.value = '';
-        el.fileMetaBar.classList.add('hidden');
-        el.emptyPreviewState.classList.remove('hidden');
-        el.sliderViewContainer.classList.add('hidden');
-        el.splitViewContainer.classList.add('hidden');
-        el.svgOnlyContainer.classList.add('hidden');
-
-        el.sliderSvgLayer.innerHTML = '';
-        el.splitSvgLayer.innerHTML = '';
-        el.svgOnlyLayer.innerHTML = '';
+        state.fileName = ''; state.pngBytes = 0; state.imgWidth = 0; state.imgHeight = 0;
+        state.pngDataUrl = ''; state.sourceRgba = null; state.processedRgba = null;
+        state.svgString = ''; state.palette = []; state.isPickingColor = false;
+        el.pickColorBtn.classList.remove('active');
+        el.sliderViewContainer.classList.remove('picking-mode');
+        el.fileInput.value = ''; el.fileMetaBar.classList.add('hidden'); el.emptyPreviewState.classList.remove('hidden');
+        el.sliderViewContainer.classList.add('hidden'); el.splitViewContainer.classList.add('hidden'); el.svgOnlyContainer.classList.add('hidden');
+        el.sliderSvgLayer.innerHTML = ''; el.splitSvgLayer.innerHTML = ''; el.svgOnlyLayer.innerHTML = '';
         el.svgCodeOutput.textContent = '<!-- Upload a PNG image to generate SVG markup -->';
         el.codeLineCount.textContent = '0 lines';
         el.paletteSwatches.innerHTML = '<span class="meta-muted" style="font-size:0.78rem;">Upload a PNG to inspect colors</span>';
         el.paletteCountLabel.textContent = '0 colors';
-        el.downloadSvgBtn.disabled = true;
-        el.copyCodeBtn.disabled = true;
-        el.downloadSvgCodeBtn.disabled = true;
+        el.vectorProfileBadge.textContent = 'Ready for Sample / Upload';
+        el.diagnosticsList.innerHTML = '<li>Load a PNG or sample emblem to inspect Chroma Key removal, edge cleanup, and SVG size.</li>';
+        el.downloadSvgBtn.disabled = true; el.copyCodeBtn.disabled = true; el.downloadSvgCodeBtn.disabled = true;
         hideBanner();
       }
 
       function scheduleConversion(delay) {
-        if (!state.rgbaData) return;
+        if (!state.sourceRgba) return;
         el.processingIndicator.classList.remove('hidden');
         if (state.debounceTimer) clearTimeout(state.debounceTimer);
         state.debounceTimer = setTimeout(() => {
-          runVectorization();
+          applyChromaAndVectorize();
           el.processingIndicator.classList.add('hidden');
         }, delay || 80);
       }
 
-      function rgbToHex(r, g, b) {
-        return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+      function cleanAntiAliasedBorders(grid, w, h) {
+        const copy = new Int16Array(grid);
+        let cleaned = 0;
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const pos = y * w + x;
+            const cur = copy[pos];
+            if (cur === -1) continue;
+            const counts = new Map();
+            let sameCount = 0;
+            for (let dy = -1; dy <= 1; dy++) {
+              for (let dx = -1; dx <= 1; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                const nVal = copy[(y + dy) * w + (x + dx)];
+                if (nVal === cur) sameCount++;
+                else if (nVal >= 0) counts.set(nVal, (counts.get(nVal) || 0) + 1);
+              }
+            }
+            if (sameCount <= 2 && counts.size > 0) {
+              let bestCol = cur, bestCnt = 0;
+              for (const [col, cnt] of counts.entries()) {
+                if (cnt > bestCnt) { bestCnt = cnt; bestCol = col; }
+              }
+              if (bestCnt >= 4 && bestCol !== cur) { grid[pos] = bestCol; cleaned++; }
+            }
+          }
+        }
+        return cleaned;
       }
 
-      function quantizePixels(rgba, srcW, srcH, scaleRatio, colorCount, preserveAlpha) {
+      function quantizePixels(rgba, srcW, srcH, scaleRatio, colorCount, preserveAlpha, edgeCleanup) {
         const w = Math.max(4, Math.round(srcW * scaleRatio));
         const h = Math.max(4, Math.round(srcH * scaleRatio));
         const grid = new Int16Array(w * h);
         const opaqueSamples = [];
-        const alphaThreshold = preserveAlpha ? 96 : -1;
+        const alphaThreshold = preserveAlpha ? 128 : -1;
 
         for (let y = 0; y < h; y++) {
           const sy = Math.min(srcH - 1, Math.floor(((y + 0.5) * srcH) / h));
           for (let x = 0; x < w; x++) {
             const sx = Math.min(srcW - 1, Math.floor(((x + 0.5) * srcW) / w));
             const idx = (sy * srcW + sx) * 4;
-            const r = rgba[idx];
-            const g = rgba[idx + 1];
-            const b = rgba[idx + 2];
-            const a = rgba[idx + 3];
-
+            const r = rgba[idx], g = rgba[idx + 1], b = rgba[idx + 2], a = rgba[idx + 3];
             if (preserveAlpha && a < alphaThreshold) {
               grid[y * w + x] = -1;
             } else {
               if (!preserveAlpha && a < 255) {
                 const alphaNorm = a / 255;
-                opaqueSamples.push([
-                  Math.round(r * alphaNorm + 255 * (1 - alphaNorm)),
-                  Math.round(g * alphaNorm + 255 * (1 - alphaNorm)),
-                  Math.round(b * alphaNorm + 255 * (1 - alphaNorm))
-                ]);
+                opaqueSamples.push([Math.round(r * alphaNorm + 255 * (1 - alphaNorm)), Math.round(g * alphaNorm + 255 * (1 - alphaNorm)), Math.round(b * alphaNorm + 255 * (1 - alphaNorm))]);
               } else {
                 opaqueSamples.push([r, g, b]);
               }
@@ -1536,49 +1098,43 @@
             }
           }
         }
-
-        if (opaqueSamples.length === 0) {
-          return { width: w, height: h, grid, palette: [] };
-        }
+        if (opaqueSamples.length === 0) return { width: w, height: h, grid, palette: [], cleanedCount: 0 };
 
         const k = Math.min(colorCount, opaqueSamples.length);
-        const centroids = [];
-        const step = Math.max(1, Math.floor(opaqueSamples.length / k));
-        for (let i = 0; i < k; i++) {
-          const sample = opaqueSamples[Math.min(opaqueSamples.length - 1, i * step)];
-          centroids.push([sample[0], sample[1], sample[2]]);
-        }
-
-        const maxSamples = 2500;
+        const maxSamples = 4000;
         const sampleStride = Math.max(1, Math.floor(opaqueSamples.length / maxSamples));
         const trainingSet = [];
-        for (let i = 0; i < opaqueSamples.length; i += sampleStride) {
-          trainingSet.push(opaqueSamples[i]);
+        for (let i = 0; i < opaqueSamples.length; i += sampleStride) trainingSet.push(opaqueSamples[i]);
+
+        const centroids = [trainingSet[Math.floor(trainingSet.length / 2)].slice()];
+        while (centroids.length < k) {
+          let farthestPt = trainingSet[0], farthestDist = -1;
+          for (let i = 0; i < trainingSet.length; i += 2) {
+            const pt = trainingSet[i];
+            let minD = Infinity;
+            for (let c = 0; c < centroids.length; c++) {
+              const dr = pt[0] - centroids[c][0], dg = pt[1] - centroids[c][1], db = pt[2] - centroids[c][2];
+              const d = dr * dr * 2 + dg * dg * 4 + db * db * 3;
+              if (d < minD) minD = d;
+            }
+            if (minD > farthestDist) { farthestDist = minD; farthestPt = pt; }
+          }
+          centroids.push(farthestPt.slice());
         }
 
-        for (let iter = 0; iter < 7; iter++) {
+        for (let iter = 0; iter < 10; iter++) {
           const sums = Array.from({ length: k }, () => [0, 0, 0, 0]);
           for (let s = 0; s < trainingSet.length; s++) {
             const [r, g, b] = trainingSet[s];
-            let bestIdx = 0;
-            let bestDist = Infinity;
+            let bestIdx = 0, bestDist = Infinity;
             for (let c = 0; c < k; c++) {
               const [cr, cg, cb] = centroids[c];
-              const dr = r - cr;
-              const dg = g - cg;
-              const db = b - cb;
+              const dr = r - cr, dg = g - cg, db = b - cb;
               const dist = dr * dr * 2 + dg * dg * 4 + db * db * 3;
-              if (dist < bestDist) {
-                bestDist = dist;
-                bestIdx = c;
-              }
+              if (dist < bestDist) { bestDist = dist; bestIdx = c; }
             }
-            sums[bestIdx][0] += r;
-            sums[bestIdx][1] += g;
-            sums[bestIdx][2] += b;
-            sums[bestIdx][3] += 1;
+            sums[bestIdx][0] += r; sums[bestIdx][1] += g; sums[bestIdx][2] += b; sums[bestIdx][3] += 1;
           }
-
           for (let c = 0; c < k; c++) {
             if (sums[c][3] > 0) {
               centroids[c][0] = Math.round(sums[c][0] / sums[c][3]);
@@ -1595,62 +1151,38 @@
             if (grid[pos] === -1) continue;
             const sx = Math.min(srcW - 1, Math.floor(((x + 0.5) * srcW) / w));
             const idx = (sy * srcW + sx) * 4;
-            let r = rgba[idx];
-            let g = rgba[idx + 1];
-            let b = rgba[idx + 2];
+            let r = rgba[idx], g = rgba[idx + 1], b = rgba[idx + 2];
             const a = rgba[idx + 3];
-
             if (!preserveAlpha && a < 255) {
               const alphaNorm = a / 255;
               r = Math.round(r * alphaNorm + 255 * (1 - alphaNorm));
               g = Math.round(g * alphaNorm + 255 * (1 - alphaNorm));
               b = Math.round(b * alphaNorm + 255 * (1 - alphaNorm));
             }
-
-            let bestIdx = 0;
-            let bestDist = Infinity;
+            let bestIdx = 0, bestDist = Infinity;
             for (let c = 0; c < k; c++) {
               const [cr, cg, cb] = centroids[c];
-              const dr = r - cr;
-              const dg = g - cg;
-              const db = b - cb;
+              const dr = r - cr, dg = g - cg, db = b - cb;
               const dist = dr * dr * 2 + dg * dg * 4 + db * db * 3;
-              if (dist < bestDist) {
-                bestDist = dist;
-                bestIdx = c;
-              }
+              if (dist < bestDist) { bestDist = dist; bestIdx = c; }
             }
             grid[pos] = bestIdx;
           }
         }
 
+        const cleanedCount = edgeCleanup ? cleanAntiAliasedBorders(grid, w, h) : 0;
         const counts = new Array(k).fill(0);
-        for (let i = 0; i < grid.length; i++) {
-          if (grid[i] >= 0) counts[grid[i]]++;
-        }
+        for (let i = 0; i < grid.length; i++) if (grid[i] >= 0) counts[grid[i]]++;
 
         const palette = centroids
-          .map((rgb, idx) => ({
-            origIndex: idx,
-            r: rgb[0],
-            g: rgb[1],
-            b: rgb[2],
-            hex: rgbToHex(rgb[0], rgb[1], rgb[2]),
-            count: counts[idx]
-          }))
+          .map((rgb, idx) => ({ origIndex: idx, r: rgb[0], g: rgb[1], b: rgb[2], hex: rgbToHex(rgb[0], rgb[1], rgb[2]), count: counts[idx] }))
           .filter((item) => item.count > 0)
           .sort((a, b) => b.count - a.count);
 
         const remap = new Int16Array(k).fill(-1);
-        palette.forEach((item, sortedIdx) => {
-          remap[item.origIndex] = sortedIdx;
-        });
-
-        for (let i = 0; i < grid.length; i++) {
-          if (grid[i] >= 0) grid[i] = remap[grid[i]];
-        }
-
-        return { width: w, height: h, grid, palette };
+        palette.forEach((item, sortedIdx) => { remap[item.origIndex] = sortedIdx; });
+        for (let i = 0; i < grid.length; i++) if (grid[i] >= 0) grid[i] = remap[grid[i]];
+        return { width: w, height: h, grid, palette, cleanedCount };
       }
 
       function extractColorPolygons(grid, w, h, colorIdx) {
@@ -1661,7 +1193,6 @@
           edgeMap.get(key).push({ x1, y1, x2, y2, used: false });
         }
         const isMatch = (x, y) => x >= 0 && y >= 0 && x < w && y < h && grid[y * w + x] === colorIdx;
-
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             if (!isMatch(x, y)) continue;
@@ -1671,27 +1202,21 @@
             if (!isMatch(x - 1, y)) addEdge(x, y + 1, x, y);
           }
         }
-
         const polygons = [];
         for (const [, edges] of edgeMap.entries()) {
           for (const edge of edges) {
             if (edge.used) continue;
             edge.used = true;
             const ring = [{ x: edge.x1, y: edge.y1 }];
-            let curX = edge.x2;
-            let curY = edge.y2;
-            let guard = 0;
+            let curX = edge.x2, curY = edge.y2, guard = 0;
             const maxSteps = w * h * 4 + 16;
-
             while (!(curX === edge.x1 && curY === edge.y1) && guard++ < maxSteps) {
               ring.push({ x: curX, y: curY });
               const nextList = edgeMap.get(`${curX},${curY}`);
               if (!nextList) break;
               const nextEdge = nextList.find((e) => !e.used);
               if (!nextEdge) break;
-              nextEdge.used = true;
-              curX = nextEdge.x2;
-              curY = nextEdge.y2;
+              nextEdge.used = true; curX = nextEdge.x2; curY = nextEdge.y2;
             }
             if (ring.length >= 4) polygons.push(ring);
           }
@@ -1700,8 +1225,7 @@
       }
 
       function perpendicularDistance(pt, lineStart, lineEnd) {
-        const dx = lineEnd.x - lineStart.x;
-        const dy = lineEnd.y - lineStart.y;
+        const dx = lineEnd.x - lineStart.x, dy = lineEnd.y - lineStart.y;
         if (dx === 0 && dy === 0) return Math.hypot(pt.x - lineStart.x, pt.y - lineStart.y);
         const num = Math.abs(dy * pt.x - dx * pt.y + lineEnd.x * lineStart.y - lineEnd.y * lineStart.x);
         return num / Math.hypot(dx, dy);
@@ -1709,38 +1233,22 @@
 
       function rdpOpen(pts, epsilon) {
         if (pts.length <= 2) return pts;
-        let maxDist = 0;
-        let index = 0;
-        const start = pts[0];
-        const end = pts[pts.length - 1];
+        let maxDist = 0, index = 0;
+        const start = pts[0], end = pts[pts.length - 1];
         for (let i = 1; i < pts.length - 1; i++) {
           const d = perpendicularDistance(pts[i], start, end);
-          if (d > maxDist) {
-            maxDist = d;
-            index = i;
-          }
+          if (d > maxDist) { maxDist = d; index = i; }
         }
-        if (maxDist > epsilon) {
-          return rdpOpen(pts.slice(0, index + 1), epsilon).slice(0, -1).concat(rdpOpen(pts.slice(index), epsilon));
-        }
-        return [start, end];
+        return maxDist > epsilon ? rdpOpen(pts.slice(0, index + 1), epsilon).slice(0, -1).concat(rdpOpen(pts.slice(index), epsilon)) : [start, end];
       }
 
       function rdpClosed(pts, epsilon) {
         if (pts.length <= 3) return pts;
-        let idxA = 0;
-        let idxB = Math.floor(pts.length / 2);
-        let maxDist = -1;
+        let idxA = 0, idxB = Math.floor(pts.length / 2), maxDist = -1;
         for (let i = 0; i < pts.length; i++) {
           for (let j = i + 1; j < pts.length; j++) {
-            const dx = pts[i].x - pts[j].x;
-            const dy = pts[i].y - pts[j].y;
-            const d = dx * dx + dy * dy;
-            if (d > maxDist) {
-              maxDist = d;
-              idxA = i;
-              idxB = j;
-            }
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = dx * dx + dy * dy;
+            if (d > maxDist) { maxDist = d; idxA = i; idxB = j; }
           }
         }
         const half1 = rdpOpen(pts.slice(idxA, idxB + 1), epsilon);
@@ -1752,127 +1260,108 @@
 
       function simplifyPolygon(points, simplificationPct) {
         if (points.length <= 4) return points;
-        const collinearCleaned = [];
-        const n = points.length;
+        const collinearCleaned = [], n = points.length;
         for (let i = 0; i < n; i++) {
-          const prev = points[(i - 1 + n) % n];
-          const curr = points[i];
-          const next = points[(i + 1) % n];
+          const prev = points[(i - 1 + n) % n], curr = points[i], next = points[(i + 1) % n];
           const cross = (curr.x - prev.x) * (next.y - curr.y) - (curr.y - prev.y) * (next.x - curr.x);
           if (Math.abs(cross) > 1e-6) collinearCleaned.push(curr);
         }
-        if (collinearCleaned.length <= 4 || simplificationPct <= 0) {
-          return collinearCleaned.length >= 3 ? collinearCleaned : points;
-        }
-        const epsilon = 0.25 + (simplificationPct / 90) * 3.2;
+        if (collinearCleaned.length <= 4 || simplificationPct <= 0) return collinearCleaned.length >= 3 ? collinearCleaned : points;
+        const epsilon = 0.2 + (simplificationPct / 90) * 2.8;
         const simplified = rdpClosed(collinearCleaned, epsilon);
         return simplified.length >= 3 ? simplified : collinearCleaned;
       }
 
       function polygonToSvgPath(points, scaleToSource, smoothingPct, roundCorners) {
         if (!points || points.length < 3) return '';
-        const pts = points.map((p) => ({
-          x: +(p.x * scaleToSource).toFixed(2),
-          y: +(p.y * scaleToSource).toFixed(2)
-        }));
-        if (!roundCorners || smoothingPct <= 5) {
-          return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).concat('Z').join(' ');
-        }
-        const factor = Math.min(0.42, (smoothingPct / 100) * 0.45);
-        const len = pts.length;
-        const segStarts = [];
-        const segEnds = [];
+        const pts = points.map((p) => ({ x: +(p.x * scaleToSource).toFixed(2), y: +(p.y * scaleToSource).toFixed(2) }));
+        if (!roundCorners || smoothingPct <= 5) return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).concat('Z').join(' ');
+        const factor = Math.min(0.35, (smoothingPct / 100) * 0.38), len = pts.length, segStarts = [], segEnds = [];
         for (let i = 0; i < len; i++) {
-          const prev = pts[(i - 1 + len) % len];
-          const curr = pts[i];
-          const next = pts[(i + 1) % len];
-          segStarts.push({
-            x: +(curr.x - (curr.x - prev.x) * factor).toFixed(2),
-            y: +(curr.y - (curr.y - prev.y) * factor).toFixed(2)
-          });
-          segEnds.push({
-            x: +(curr.x + (next.x - curr.x) * factor).toFixed(2),
-            y: +(curr.y + (next.y - curr.y) * factor).toFixed(2)
-          });
+          const prev = pts[(i - 1 + len) % len], curr = pts[i], next = pts[(i + 1) % len];
+          segStarts.push({ x: +(curr.x - (curr.x - prev.x) * factor).toFixed(2), y: +(curr.y - (curr.y - prev.y) * factor).toFixed(2) });
+          segEnds.push({ x: +(curr.x + (next.x - curr.x) * factor).toFixed(2), y: +(curr.y + (next.y - curr.y) * factor).toFixed(2) });
         }
         let d = `M${segEnds[0].x} ${segEnds[0].y}`;
         for (let i = 1; i <= len; i++) {
-          const idx = i % len;
-          const corner = pts[idx];
+          const idx = i % len, corner = pts[idx];
           d += ` L${segStarts[idx].x} ${segStarts[idx].y} Q${corner.x} ${corner.y} ${segEnds[idx].x} ${segEnds[idx].y}`;
         }
         return `${d} Z`;
       }
 
-      function runVectorization() {
-        if (!state.rgbaData) return;
+      function updateVectorIntelligence(shapeCount, svgByteSize, colorCount, mode, cleanedCount, keyedPixels) {
+        const ratio = state.pngBytes > 0 ? ((svgByteSize / state.pngBytes) * 100).toFixed(0) : '100';
+        const profile = state.settings.chromaEnabled ? 'Chroma-Keyed HD Vector' : shapeCount > 1500 ? 'High-Density Vector' : 'Crisp Pure Emblem';
+        el.vectorProfileBadge.textContent = profile;
+        el.diagnosticsList.innerHTML = [
+          `<li>Generated <strong>${shapeCount}</strong> ${mode === 'blocks' ? 'rect blocks' : 'path contours'} across <strong>${colorCount}</strong> colors.</li>`,
+          `<li>Chroma Key: <strong>${state.settings.chromaEnabled ? `ON (${state.settings.chromaColor.toUpperCase()}, ${keyedPixels} px keyed)` : 'OFF'}</strong>.</li>`,
+          `<li>Cleaned <strong>${cleanedCount}</strong> border pixels &bull; SVG <strong>${formatBytes(svgByteSize)}</strong> (${ratio}%).</li>`
+        ].join('');
+        el.tuningList.innerHTML = [
+          '<li>Click <strong>Pick From Image</strong> on the preview to sample exact background shades.</li>',
+          '<li>Keep <strong>Edge De-Blur Cleanup</strong> &amp; <strong>Hairline Seam Seal</strong> enabled.</li>'
+        ].join('');
+        el.workflowList.innerHTML = [
+          '<li>Zoom to 200–300% over color transitions to verify zero haloing.</li>',
+          '<li>Export .svg for Figma, Illustrator, Inkscape, or inline HTML.</li>'
+        ].join('');
+      }
+
+      function runVectorization(keyedPixels) {
+        if (!state.processedRgba) return;
         try {
           const t0 = performance.now();
-          const { colorCount, smoothing, simplification, traceScale, preserveAlpha, roundCorners, renderStyle } = state.settings;
-          const quantized = quantizePixels(state.rgbaData, state.imgWidth, state.imgHeight, traceScale / 100, colorCount, preserveAlpha);
+          const { colorCount, smoothing, simplification, traceScale, edgeCleanup, seamSeal, preserveAlpha, roundCorners, renderStyle } = state.settings;
+          const quantized = quantizePixels(state.processedRgba, state.imgWidth, state.imgHeight, traceScale / 100, colorCount, preserveAlpha, edgeCleanup);
           state.palette = quantized.palette;
           renderPaletteSwatches(quantized.palette);
 
-          const srcW = state.imgWidth;
-          const srcH = state.imgHeight;
-          const cellW = srcW / quantized.width;
-          const cellH = srcH / quantized.height;
+          const srcW = state.imgWidth, srcH = state.imgHeight;
+          const cellW = srcW / quantized.width, cellH = srcH / quantized.height;
           const svgElements = [];
           let shapeCount = 0;
 
           if (renderStyle === 'blocks') {
             for (let c = 0; c < quantized.palette.length; c++) {
-              const color = quantized.palette[c];
-              const rects = [];
+              const color = quantized.palette[c], rects = [];
+              const strokeAttr = seamSeal ? ` stroke="${color.hex}" stroke-width="0.25"` : '';
               for (let y = 0; y < quantized.height; y++) {
                 let x = 0;
                 while (x < quantized.width) {
                   if (quantized.grid[y * quantized.width + x] === c) {
                     const startX = x;
                     while (x < quantized.width && quantized.grid[y * quantized.width + x] === c) x++;
-                    const rx = +(startX * cellW).toFixed(2);
-                    const ry = +(y * cellH).toFixed(2);
-                    const rw = +((x - startX) * cellW).toFixed(2);
-                    const rh = +cellH.toFixed(2);
-                    const radiusAttr = roundCorners && smoothing > 15
-                      ? ` rx="${+Math.min(rw, rh, (smoothing / 100) * Math.min(rw, rh) * 0.4).toFixed(2)}"`
-                      : '';
+                    const rx = +(startX * cellW).toFixed(2), ry = +(y * cellH).toFixed(2);
+                    const rw = +((x - startX) * cellW).toFixed(2), rh = +cellH.toFixed(2);
+                    const radiusAttr = roundCorners && smoothing > 15 ? ` rx="${+Math.min(rw, rh, (smoothing / 100) * Math.min(rw, rh) * 0.4).toFixed(2)}"` : '';
                     rects.push(`    <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}"${radiusAttr} />`);
                     shapeCount++;
-                  } else {
-                    x++;
-                  }
+                  } else { x++; }
                 }
               }
-              if (rects.length > 0) svgElements.push(`  <g fill="${color.hex}">\n${rects.join('\n')}\n  </g>`);
+              if (rects.length > 0) svgElements.push(`  <g fill="${color.hex}"${strokeAttr}>\n${rects.join('\n')}\n  </g>`);
             }
           } else {
             for (let c = 0; c < quantized.palette.length; c++) {
-              const color = quantized.palette[c];
-              const polygons = extractColorPolygons(quantized.grid, quantized.width, quantized.height, c);
-              const paths = [];
+              const color = quantized.palette[c], polygons = extractColorPolygons(quantized.grid, quantized.width, quantized.height, c), paths = [];
+              const strokeAttr = seamSeal ? ` stroke="${color.hex}" stroke-width="0.35" stroke-linejoin="round"` : '';
               for (const poly of polygons) {
                 const simplified = simplifyPolygon(poly, simplification);
                 const d = polygonToSvgPath(simplified, cellW, smoothing, roundCorners);
-                if (d) {
-                  paths.push(`    <path d="${d}" />`);
-                  shapeCount++;
-                }
+                if (d) { paths.push(`    <path d="${d}" />`); shapeCount++; }
               }
-              if (paths.length > 0) svgElements.push(`  <g fill="${color.hex}" fill-rule="evenodd">\n${paths.join('\n')}\n  </g>`);
+              if (paths.length > 0) svgElements.push(`  <g fill="${color.hex}" fill-rule="evenodd"${strokeAttr}>\n${paths.join('\n')}\n  </g>`);
             }
           }
 
-          const svgMarkup = [
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${srcW} ${srcH}" width="${srcW}" height="${srcH}">`,
-            ...svgElements,
-            `</svg>`
-          ].join('\n');
-
+          const svgMarkup = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${srcW} ${srcH}" width="${srcW}" height="${srcH}" shape-rendering="geometricPrecision">`, ...svgElements, `</svg>`].join('\n');
           state.svgString = svgMarkup;
           const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
           const svgByteSize = new Blob([svgMarkup], { type: 'image/svg+xml' }).size;
           renderSvgOutputs(svgMarkup, shapeCount, svgByteSize, elapsedMs);
+          updateVectorIntelligence(shapeCount, svgByteSize, quantized.palette.length, renderStyle, quantized.cleanedCount, keyedPixels || 0);
         } catch (err) {
           showBanner(`Vectorization error: ${err.message}`, 'error');
         }
@@ -1885,34 +1374,18 @@
           return;
         }
         el.paletteCountLabel.textContent = `${palette.length} ${palette.length === 1 ? 'color' : 'colors'}`;
-        el.paletteSwatches.innerHTML = palette
-          .map(
-            (col) => `
-              <span class="swatch-chip font-mono" title="${col.hex.toUpperCase()} (${col.count} px)">
-                <span class="swatch-dot" style="background-color:${col.hex};"></span>
-                <span>${col.hex.toUpperCase()}</span>
-              </span>
-            `
-          )
-          .join('');
+        el.paletteSwatches.innerHTML = palette.map((col) => `<span class="swatch-chip font-mono" title="${col.hex.toUpperCase()} (${col.count} px)"><span class="swatch-dot" style="background-color:${col.hex};"></span><span>${col.hex.toUpperCase()}</span></span>`).join('');
       }
 
       function renderSvgOutputs(svgMarkup, shapeCount, svgByteSize, elapsedMs) {
-        el.sliderSvgLayer.innerHTML = svgMarkup;
-        el.splitSvgLayer.innerHTML = svgMarkup;
-        el.svgOnlyLayer.innerHTML = svgMarkup;
-
+        el.sliderSvgLayer.innerHTML = svgMarkup; el.splitSvgLayer.innerHTML = svgMarkup; el.svgOnlyLayer.innerHTML = svgMarkup;
         el.svgCodeOutput.textContent = svgMarkup;
         const lines = svgMarkup.split('\n').length;
         el.codeLineCount.textContent = `${lines} ${lines === 1 ? 'line' : 'lines'}`;
-
         el.metaSvgStats.textContent = `SVG: ${formatBytes(svgByteSize)} • ${shapeCount} shapes • ${elapsedMs}ms`;
         el.splitSvgBadge.textContent = `${shapeCount} shapes (${formatBytes(svgByteSize)})`;
         el.splitPngBadge.textContent = `${state.imgWidth}×${state.imgHeight}`;
-
-        el.downloadSvgBtn.disabled = false;
-        el.copyCodeBtn.disabled = false;
-        el.downloadSvgCodeBtn.disabled = false;
+        el.downloadSvgBtn.disabled = false; el.copyCodeBtn.disabled = false; el.downloadSvgCodeBtn.disabled = false;
       }
 
       function switchViewMode(mode) {
@@ -1920,8 +1393,7 @@
         el.modeSliderBtn.classList.toggle('active', mode === 'slider');
         el.modeSplitBtn.classList.toggle('active', mode === 'split');
         el.modeSvgOnlyBtn.classList.toggle('active', mode === 'svg-only');
-
-        if (!state.rgbaData) return;
+        if (!state.sourceRgba) return;
         el.emptyPreviewState.classList.add('hidden');
         el.sliderViewContainer.classList.toggle('hidden', mode !== 'slider');
         el.splitViewContainer.classList.toggle('hidden', mode !== 'split');
@@ -1943,85 +1415,76 @@
       }
 
       function setZoom(newZoom) {
-        state.zoom = Math.max(0.5, Math.min(3, +newZoom.toFixed(2)));
+        state.zoom = Math.max(0.5, Math.min(4, +newZoom.toFixed(2)));
         el.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
         const transformVal = `scale(${state.zoom})`;
-        el.sliderZoomStage.style.transform = transformVal;
-        el.splitPngImg.style.transform = transformVal;
-        el.splitSvgLayer.style.transform = transformVal;
-        el.svgOnlyLayer.style.transform = transformVal;
+        el.sliderZoomStage.style.transform = transformVal; el.splitPngImg.style.transform = transformVal;
+        el.splitSvgLayer.style.transform = transformVal; el.svgOnlyLayer.style.transform = transformVal;
       }
 
       function describeSmoothing(val) {
-        if (val <= 15) return `Crisp (${val}%)`;
+        if (val <= 20) return `Crisp (${val}%)`;
         if (val <= 55) return `Medium (${val}%)`;
         return `Smooth (${val}%)`;
       }
 
+      function syncPresetButtons() {
+        const cur = state.settings.chromaColor.toLowerCase();
+        el.presetBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.key.toLowerCase() === cur));
+      }
+
       function syncSettingsUI() {
         const s = state.settings;
-        el.colorCountInput.value = s.colorCount;
-        el.colorCountValue.textContent = String(s.colorCount);
-        el.smoothingInput.value = s.smoothing;
-        el.smoothingValue.textContent = describeSmoothing(s.smoothing);
-        el.simplificationInput.value = s.simplification;
-        el.simplificationValue.textContent = `${s.simplification}%`;
-        el.traceScaleInput.value = s.traceScale;
-        el.traceScaleValue.textContent = `${s.traceScale}%`;
-        el.preserveAlphaCheckbox.checked = s.preserveAlpha;
-        el.roundCornersCheckbox.checked = s.roundCorners;
+        el.chromaEnabledCheckbox.checked = s.chromaEnabled;
+        el.chromaControlsPanel.classList.toggle('hidden', !s.chromaEnabled);
+        el.chromaColorInput.value = s.chromaColor;
+        el.chromaToleranceInput.value = s.chromaTolerance;
+        el.chromaToleranceValue.textContent = `${s.chromaTolerance}%`;
+        el.chromaFeatherInput.value = s.chromaFeather;
+        el.chromaFeatherValue.textContent = `${s.chromaFeather}%`;
+        syncPresetButtons();
+
+        el.colorCountInput.value = s.colorCount; el.colorCountValue.textContent = String(s.colorCount);
+        el.smoothingInput.value = s.smoothing; el.smoothingValue.textContent = describeSmoothing(s.smoothing);
+        el.simplificationInput.value = s.simplification; el.simplificationValue.textContent = `${s.simplification}%`;
+        el.traceScaleInput.value = s.traceScale; el.traceScaleValue.textContent = `${s.traceScale}%`;
+        el.edgeCleanupCheckbox.checked = s.edgeCleanup; el.seamSealCheckbox.checked = s.seamSeal;
+        el.preserveAlphaCheckbox.checked = s.preserveAlpha; el.roundCornersCheckbox.checked = s.roundCorners;
         el.renderStyleSelect.value = s.renderStyle;
       }
 
       function resetSettingsToDefaults() {
         state.settings = {
-          colorCount: 8,
-          smoothing: 45,
-          simplification: 35,
-          traceScale: 100,
-          preserveAlpha: true,
-          roundCorners: true,
-          renderStyle: 'contours'
+          chromaEnabled: false, chromaColor: '#00ff00', chromaTolerance: 32, chromaFeather: 12,
+          colorCount: 8, smoothing: 20, simplification: 20, traceScale: 100,
+          edgeCleanup: true, seamSeal: true, preserveAlpha: true, roundCorners: true, renderStyle: 'contours'
         };
+        state.isPickingColor = false;
+        el.pickColorBtn.classList.remove('active');
+        el.sliderViewContainer.classList.remove('picking-mode');
         syncSettingsUI();
         scheduleConversion(0);
       }
 
       function onCopiedSuccess() {
         el.copyBtnText.textContent = 'Copied!';
-        setTimeout(() => {
-          el.copyBtnText.textContent = 'Copy SVG';
-        }, 1800);
-        showBanner('SVG markup copied to clipboard.', 'success');
+        setTimeout(() => { el.copyBtnText.textContent = 'Copy SVG'; }, 1800);
+        showBanner('HD SVG markup copied to clipboard.', 'success');
       }
 
       function fallbackCopy(text) {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          if (document.execCommand('copy')) {
-            onCopiedSuccess();
-          } else {
-            showBanner('Unable to copy automatically. Select the code block to copy manually.', 'error');
-          }
-        } catch (err) {
-          showBanner(`Copy failed: ${err.message}`, 'error');
-        }
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand('copy')) onCopiedSuccess(); else showBanner('Unable to copy automatically. Select the code block to copy manually.', 'error'); }
+        catch (err) { showBanner(`Copy failed: ${err.message}`, 'error'); }
         document.body.removeChild(ta);
       }
 
       function copySvgCode() {
         if (!state.svgString) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(state.svgString).then(onCopiedSuccess).catch(() => fallbackCopy(state.svgString));
-        } else {
-          fallbackCopy(state.svgString);
-        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(state.svgString).then(onCopiedSuccess).catch(() => fallbackCopy(state.svgString));
+        else fallbackCopy(state.svgString);
       }
 
       function downloadSvgFile() {
@@ -2030,11 +1493,8 @@
           const blob = new Blob([state.svgString], { type: 'image/svg+xml;charset=utf-8' });
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
-          link.href = url;
-          link.download = `${state.fileName || 'vectorized'}.svg`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+          link.href = url; link.download = `${state.fileName || 'vectorized'}.svg`;
+          document.body.appendChild(link); link.click(); document.body.removeChild(link);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           showBanner(`Downloaded ${link.download}`, 'success');
         } catch (err) {
@@ -2046,115 +1506,109 @@
       el.closeBannerBtn.addEventListener('click', hideBanner);
       el.clearFileBtn.addEventListener('click', clearLoadedImage);
       el.resetSettingsBtn.addEventListener('click', resetSettingsToDefaults);
-
       el.dropzone.addEventListener('click', () => el.fileInput.click());
-      el.dropzone.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          el.fileInput.click();
+      el.dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.fileInput.click(); } });
+      el.fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]); });
+      ['dragenter', 'dragover'].forEach((evtName) => el.dropzone.addEventListener(evtName, (e) => { e.preventDefault(); e.stopPropagation(); el.dropzone.classList.add('drag-active'); }));
+      ['dragleave', 'drop'].forEach((evtName) => el.dropzone.addEventListener(evtName, (e) => { e.preventDefault(); e.stopPropagation(); el.dropzone.classList.remove('drag-active'); }));
+      el.dropzone.addEventListener('drop', (e) => { const files = e.dataTransfer && e.dataTransfer.files; if (files && files[0]) handleFileSelect(files[0]); });
+
+      el.chromaEnabledCheckbox.addEventListener('change', (e) => {
+        state.settings.chromaEnabled = e.target.checked;
+        el.chromaControlsPanel.classList.toggle('hidden', !e.target.checked);
+        if (!e.target.checked) {
+          state.isPickingColor = false;
+          el.pickColorBtn.classList.remove('active');
+          el.sliderViewContainer.classList.remove('picking-mode');
         }
+        scheduleConversion(40);
       });
 
-      el.fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]);
-      });
-
-      ['dragenter', 'dragover'].forEach((evtName) => {
-        el.dropzone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          el.dropzone.classList.add('drag-active');
+      el.presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.settings.chromaColor = btn.dataset.key;
+          el.chromaColorInput.value = btn.dataset.key;
+          syncPresetButtons();
+          scheduleConversion(40);
         });
       });
 
-      ['dragleave', 'drop'].forEach((evtName) => {
-        el.dropzone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          el.dropzone.classList.remove('drag-active');
-        });
+      el.chromaColorInput.addEventListener('input', (e) => {
+        state.settings.chromaColor = e.target.value;
+        syncPresetButtons();
+        scheduleConversion(60);
       });
 
-      el.dropzone.addEventListener('drop', (e) => {
-        const files = e.dataTransfer && e.dataTransfer.files;
-        if (files && files[0]) handleFileSelect(files[0]);
+      el.pickColorBtn.addEventListener('click', () => {
+        if (!state.sourceRgba) { showBanner('Upload a PNG first to pick a background color.', 'error'); return; }
+        state.isPickingColor = !state.isPickingColor;
+        el.pickColorBtn.classList.toggle('active', state.isPickingColor);
+        el.sliderViewContainer.classList.toggle('picking-mode', state.isPickingColor);
+        if (state.viewMode !== 'slider') switchViewMode('slider');
+        showBanner(state.isPickingColor ? 'Click anywhere on the preview image to sample the Chroma Key color.' : 'Eyedropper cancelled.', 'info');
       });
 
-      el.colorCountInput.addEventListener('input', (e) => {
-        state.settings.colorCount = Number(e.target.value);
-        el.colorCountValue.textContent = String(state.settings.colorCount);
-        scheduleConversion(90);
+      el.chromaToleranceInput.addEventListener('input', (e) => {
+        state.settings.chromaTolerance = Number(e.target.value);
+        el.chromaToleranceValue.textContent = `${state.settings.chromaTolerance}%`;
+        scheduleConversion(70);
       });
 
-      el.smoothingInput.addEventListener('input', (e) => {
-        state.settings.smoothing = Number(e.target.value);
-        el.smoothingValue.textContent = describeSmoothing(state.settings.smoothing);
-        scheduleConversion(80);
+      el.chromaFeatherInput.addEventListener('input', (e) => {
+        state.settings.chromaFeather = Number(e.target.value);
+        el.chromaFeatherValue.textContent = `${state.settings.chromaFeather}%`;
+        scheduleConversion(70);
       });
 
-      el.simplificationInput.addEventListener('input', (e) => {
-        state.settings.simplification = Number(e.target.value);
-        el.simplificationValue.textContent = `${state.settings.simplification}%`;
-        scheduleConversion(80);
-      });
-
-      el.traceScaleInput.addEventListener('input', (e) => {
-        state.settings.traceScale = Number(e.target.value);
-        el.traceScaleValue.textContent = `${state.settings.traceScale}%`;
-        scheduleConversion(100);
-      });
-
-      el.preserveAlphaCheckbox.addEventListener('change', (e) => {
-        state.settings.preserveAlpha = e.target.checked;
-        scheduleConversion(40);
-      });
-
-      el.roundCornersCheckbox.addEventListener('change', (e) => {
-        state.settings.roundCorners = e.target.checked;
-        scheduleConversion(40);
-      });
-
-      el.renderStyleSelect.addEventListener('change', (e) => {
-        state.settings.renderStyle = e.target.value;
-        scheduleConversion(40);
-      });
+      el.colorCountInput.addEventListener('input', (e) => { state.settings.colorCount = Number(e.target.value); el.colorCountValue.textContent = String(state.settings.colorCount); scheduleConversion(90); });
+      el.smoothingInput.addEventListener('input', (e) => { state.settings.smoothing = Number(e.target.value); el.smoothingValue.textContent = describeSmoothing(state.settings.smoothing); scheduleConversion(80); });
+      el.simplificationInput.addEventListener('input', (e) => { state.settings.simplification = Number(e.target.value); el.simplificationValue.textContent = `${state.settings.simplification}%`; scheduleConversion(80); });
+      el.traceScaleInput.addEventListener('input', (e) => { state.settings.traceScale = Number(e.target.value); el.traceScaleValue.textContent = `${state.settings.traceScale}%`; scheduleConversion(100); });
+      el.edgeCleanupCheckbox.addEventListener('change', (e) => { state.settings.edgeCleanup = e.target.checked; scheduleConversion(40); });
+      el.seamSealCheckbox.addEventListener('change', (e) => { state.settings.seamSeal = e.target.checked; scheduleConversion(40); });
+      el.preserveAlphaCheckbox.addEventListener('change', (e) => { state.settings.preserveAlpha = e.target.checked; scheduleConversion(40); });
+      el.roundCornersCheckbox.addEventListener('change', (e) => { state.settings.roundCorners = e.target.checked; scheduleConversion(40); });
+      el.renderStyleSelect.addEventListener('change', (e) => { state.settings.renderStyle = e.target.value; scheduleConversion(40); });
 
       el.modeSliderBtn.addEventListener('click', () => switchViewMode('slider'));
       el.modeSplitBtn.addEventListener('click', () => switchViewMode('split'));
       el.modeSvgOnlyBtn.addEventListener('click', () => switchViewMode('svg-only'));
-
       el.zoomInBtn.addEventListener('click', () => setZoom(state.zoom + 0.25));
       el.zoomOutBtn.addEventListener('click', () => setZoom(state.zoom - 0.25));
       el.zoomResetBtn.addEventListener('click', () => setZoom(1));
 
       el.sliderViewContainer.addEventListener('mousedown', (e) => {
+        if (state.isPickingColor && state.sourceRgba) {
+          const rect = el.sliderPngImg.getBoundingClientRect();
+          if (rect.width && rect.height) {
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+            if (nx >= 0 && nx <= 1 && ny >= 0 && ny <= 1) {
+              const px = Math.min(state.imgWidth - 1, Math.floor(nx * state.imgWidth));
+              const py = Math.min(state.imgHeight - 1, Math.floor(ny * state.imgHeight));
+              const idx = (py * state.imgWidth + px) * 4;
+              const pickedHex = rgbToHex(state.sourceRgba[idx], state.sourceRgba[idx + 1], state.sourceRgba[idx + 2]);
+              state.settings.chromaEnabled = true;
+              state.settings.chromaColor = pickedHex;
+              state.isPickingColor = false;
+              el.pickColorBtn.classList.remove('active');
+              el.sliderViewContainer.classList.remove('picking-mode');
+              syncSettingsUI();
+              applyChromaAndVectorize();
+              showBanner(`Sampled Chroma Key color ${pickedHex.toUpperCase()} and updated SVG.`, 'success');
+              return;
+            }
+          }
+        }
         state.isDraggingSlider = true;
         updateSliderFromClientX(e.clientX);
       });
 
-      window.addEventListener('mousemove', (e) => {
-        if (!state.isDraggingSlider) return;
-        updateSliderFromClientX(e.clientX);
-      });
-
-      window.addEventListener('mouseup', () => {
-        state.isDraggingSlider = false;
-      });
-
-      el.sliderViewContainer.addEventListener('touchstart', (e) => {
-        if (!e.touches || !e.touches[0]) return;
-        state.isDraggingSlider = true;
-        updateSliderFromClientX(e.touches[0].clientX);
-      }, { passive: true });
-
-      window.addEventListener('touchmove', (e) => {
-        if (!state.isDraggingSlider || !e.touches || !e.touches[0]) return;
-        updateSliderFromClientX(e.touches[0].clientX);
-      }, { passive: true });
-
-      window.addEventListener('touchend', () => {
-        state.isDraggingSlider = false;
-      });
+      window.addEventListener('mousemove', (e) => { if (state.isDraggingSlider) updateSliderFromClientX(e.clientX); });
+      window.addEventListener('mouseup', () => { state.isDraggingSlider = false; });
+      el.sliderViewContainer.addEventListener('touchstart', (e) => { if (e.touches && e.touches[0]) { state.isDraggingSlider = true; updateSliderFromClientX(e.touches[0].clientX); } }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (state.isDraggingSlider && e.touches && e.touches[0]) updateSliderFromClientX(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', () => { state.isDraggingSlider = false; });
 
       el.copyCodeBtn.addEventListener('click', copySvgCode);
       el.downloadSvgBtn.addEventListener('click', downloadSvgFile);
